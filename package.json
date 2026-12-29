@@ -2,5 +2,5 @@
   "name": "softcapgames-website",
   "private": true,
   "type": "module",
-  "scripts": { "build": "node build.mjs", "test": "node --test" }
+  "scripts": { "fetch": "node fetch.mjs", "build": "node fetch.mjs && node build.mjs", "test": "node --test" }
 }

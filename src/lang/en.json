@@ -36,6 +36,7 @@
   },
   "play": "Play now",
   "project": "Project on GitHub",
+  "page": { "more": "More about the game", "all": "All games", "highlights": "New in the game", "updated": "Last updated on {date}" },
   "languagesLabel": "Languages",
   "languageNames": { "de": "German", "en": "English", "es": "Spanish", "fr": "French", "pl": "Polish", "pt": "Portuguese", "tr": "Turkish", "ru": "Russian" },
   "games": {
@@ -48,10 +49,7 @@
     },
     "not-next-to-kevin": {
       "short": "Not Next to Kevin",
-      "title": "Not Next to Kevin",
-      "text": "Everyone gets a desk, everyone has wishes, and exactly one seating plan works. There is a new puzzle every day, then free play for as long as you like. An introduction helps you get started.",
-      "facts": ["Logic puzzle", "Single-player", "Beta, playable daily"],
-      "alt": "Hand-drawn office plan: Gisela, Kevin and Ingrid are seated, more desks are still free."
+      "title": "Not Next to Kevin"
     },
     "parzelle-17": {
       "short": "Parzelle 17",
