@@ -67,3 +67,8 @@ test('games on our own domain use the address of their name and are covered by t
     for (const code of LANGUAGES) assert.ok(built[`${code}/privacy/index.html`].includes(new URL(game.url).host), `${code}: ${game.id}`);
   }
 });
+
+test('the privacy notice covers the room server of Ministry of Everything', () => {
+  for (const [code, title] of [['de', 'Verbundene Geräte in Amt für Alles'], ['en', 'Connected devices in Ministry of Everything']])
+    assert.ok(built[`${code}/privacy/index.html`].includes(`<h2>${title}</h2>`), code);
+});
