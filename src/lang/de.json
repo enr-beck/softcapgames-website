@@ -12,6 +12,28 @@
     "capHint": "Die Kappe ist ein Controller: Das Kreuz wählt, Grün startet, Blau würfelt."
   },
   "controls": { "previous": "Voriges Spiel", "next": "Nächstes Spiel", "play": "Ausgewähltes Spiel starten", "random": "Zufälliges Spiel", "first": "Zurück zum ersten Spiel", "wink": "Zwinkern", "top": "Nach oben" },
+  "secret": {
+    "stop": "Beenden",
+    "levels": ["Spiele-Chaos", "Retro-Modus", "Feierabend"],
+    "chaos": {
+      "headline": "Kleine Spiele mit viel Kevin",
+      "rejected": "Abgelehnt",
+      "approved": "Genehmigt",
+      "titles": {
+        "cubicle-survivors": "Feierabend: Kevin Survivors",
+        "not-next-to-kevin": "Nur neben Kevin",
+        "parzelle-17": "Parzelle Kevin",
+        "ministry-of-everything": "Amt für Kevin",
+        "quadrant-reign": "Quadrant Kevin",
+        "forge-table": "Kevins Table"
+      }
+    },
+    "night": {
+      "headline": "Feierabend.",
+      "text": "Bitte morgen wiederkommen.",
+      "hint": "Psst. Ein Klick weckt das Maskottchen auf."
+    }
+  },
   "play": "Jetzt spielen",
   "project": "Projekt auf GitHub",
   "languagesLabel": "Sprachen",

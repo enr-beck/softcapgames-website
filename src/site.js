@@ -57,9 +57,32 @@ const actions = {
   list: () => openList(!dock.classList.contains('open')),
 };
 
+// The code that every controller knows, on the cap or on the keyboard. Each time it brings the next level of src/secret.js.
+const CODE = 'up up down down left right left right b a';
+let pressed = [];
+
+function press(name) {
+  const target = $(name.length === 1 ? `[data-press="${name}"] .key` : '.cross');
+  const [x, y] = { up: [0, -3], down: [0, 3], left: [-3, 0], right: [3, 0] }[name] ?? [0, 0];
+  target.animate([{ transform: name.length === 1 ? 'scale(.75)' : `translate(${x}px, ${y}px)` }, { transform: 'none' }], 180);
+  dispatchEvent(new Event('controller-press'));
+  pressed = [...pressed, name].slice(-10);
+  if (pressed.join(' ') !== CODE) return false;
+  pressed = [];
+  import('./secret.js').then((secret) => secret.next());
+  return true;
+}
+document.addEventListener('keydown', (event) => {
+  if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+  const name = event.key.replace('Arrow', '').toLowerCase();
+  if (CODE.split(' ').includes(name)) press(name);
+});
+
 for (const control of document.querySelectorAll('[data-action]')) {
   const run = (event) => {
     event.preventDefault();
+    // The last button of the code does not start a game as well
+    if (control.dataset.press && press(control.dataset.press)) return;
     actions[control.dataset.action]();
   };
   control.addEventListener('click', run);
