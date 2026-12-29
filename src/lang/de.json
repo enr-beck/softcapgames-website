@@ -49,8 +49,8 @@
     "not-next-to-kevin": {
       "short": "Nicht neben Kevin",
       "title": "Nicht neben Kevin",
-      "text": "Alle bekommen einen Schreibtisch, alle haben Wünsche, und genau ein Sitzplan geht auf. Jeden Tag gibt es ein neues Rätsel.",
-      "facts": ["Logikrätsel", "Allein", "Früher Prototyp"],
+      "text": "Alle bekommen einen Schreibtisch, alle haben Wünsche, und genau ein Sitzplan geht auf. Jeden Tag gibt es ein neues Rätsel, danach freies Spiel, so lange du willst. Eine Einführung hilft beim Einstieg.",
+      "facts": ["Logikrätsel", "Allein", "Beta, täglich spielbar"],
       "alt": "Gezeichneter Büroplan: Gisela, Kevin und Ingrid sitzen schon, vier Schreibtische sind noch frei."
     },
     "parzelle-17": {
