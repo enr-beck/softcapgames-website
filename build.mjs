@@ -37,13 +37,20 @@ function mascot(t, first) {
   return `<svg class="mascot" viewBox="20 14 200 208" role="group" aria-label="${esc(t.hero.capLabel)}"><g class="figure"><path d="M47 125H193V160C193 200 160 222 120 222C80 222 47 200 47 160Z" fill="#ffd9b0"/><path class="hair" d="M52 134C48 82 76 54 120 54C164 54 192 82 188 134C168 124 150 128 138 122C116 130 80 122 52 134Z" fill="#a87637"/><path d="M46 154C56 156 60 164 66 172C76 186 98 174 120 178C142 174 164 186 174 172C180 164 184 156 194 154C198 200 164 230 120 230C76 230 42 200 46 154Z" fill="#b98645"/><path d="M100 196Q120 206 140 196" fill="none" stroke="#6d2323" stroke-width="8" stroke-linecap="round"/><ellipse class="eye" cx="94" cy="153" rx="7" ry="9" fill="#1d2440"/><ellipse class="eye wink" cx="146" cy="153" rx="7" ry="9" fill="#1d2440"/><g class="cap"><path d="M44 112C38 54 72 22 120 22C168 22 202 54 196 112C150 94 90 94 44 112Z" fill="#1d2440"/><path class="seam" d="M44 112C90 94 150 94 196 112L198 118C150 100 90 100 42 118Z" fill="#ffc83d"/>${cross}${buttons}<path d="M28 130C46 92 194 92 212 130C216 142 208 148 198 143C150 124 90 124 42 143C32 148 24 142 28 130Z" fill="#f0563f"/></g><g transform="translate(216 146)"><g class="hand"><path d="M6 16L22 31L33 18L17 4Z" fill="#f0563f" stroke="#f0563f" stroke-width="5" stroke-linejoin="round"/><circle r="17" fill="#ffd9b0"/>${[[-5.4, -25, -9], [1.2, -27, 2], [7.2, -24, 12]].map(([y, x2, y2]) => `<path d="M-4 ${y}L${x2} ${y2}" stroke="#e0a878" stroke-width="13" stroke-linecap="round"/><path d="M-2 ${y}L${x2} ${y2}" stroke="#ffd9b0" stroke-width="10" stroke-linecap="round"/>`).join('')}</g></g></g></svg>`;
 }
 
-const imageOf = (game, t) => `../images/${game.localImage ? `${game.id}-${t.code}` : game.id}.webp`;
+// What the home page shows of a game. Games with a page of their own bring their texts, see fetch.mjs.
+function aboutGame(game, t) {
+  const own = game.content?.[t.code];
+  const { short, title, note, ...texts } = t.games[game.id];
+  if (!own) return { short, title, note, ...texts, languages: game.languages, size: game.size, image: `images/${game.localImage ? `${game.id}-${t.code}` : game.id}.webp` };
+  const { file, width, height, alt } = own.picture;
+  return { short, title, note, text: own.text, facts: own.facts, alt, languages: game.content.languages, size: [width, height], image: `images/${game.id}/${file}` };
+}
 const actionOf = (game, t) => (game.selfHosted ? t.project : t.play);
 
 // Shows the game that the cap has selected
 function screen(game, t) {
-  const text = t.games[game.id];
-  return `<div class="screen"><img src="${imageOf(game, t)}" width="${game.size[0]}" height="${game.size[1]}" alt=""><div aria-live="polite"><strong>${esc(text.short)}</strong><span>${esc(text.facts[0])}</span></div><p><a class="button" href="${esc(game.url)}">${esc(actionOf(game, t))}</a><a class="more" href="#${game.id}">${esc(t.hero.more)}</a></p></div>`;
+  const text = aboutGame(game, t);
+  return `<div class="screen"><img src="../${text.image}" width="${text.size[0]}" height="${text.size[1]}" alt=""><div aria-live="polite"><strong>${esc(text.short)}</strong><span>${esc(text.facts[0])}</span></div><p><a class="button" href="${esc(game.url)}">${esc(actionOf(game, t))}</a><a class="more" href="#${game.id}">${esc(t.hero.more)}</a></p></div>`;
 }
 
 // Texts for src/secret.js, the page does not show them
@@ -64,23 +71,47 @@ function dock(games, t) {
 </div></nav>`;
 }
 
-function gameBand(game, t) {
-  const text = t.games[game.id];
+// Heading, facts and button, on the home page (up: '../') and on top of the page of a game
+function gameBand(game, t, { up = '../', heading = 'h2', more = '' } = {}) {
+  const text = aboutGame(game, t);
   const action = actionOf(game, t);
   return `<section class="game" id="${game.id}" data-short="${esc(text.short)}"><div class="wrap">
-<div class="picture"><img src="${imageOf(game, t)}" width="${game.size[0]}" height="${game.size[1]}" loading="lazy" alt="${esc(text.alt)}"></div>
-<div class="words"><h2>${esc(text.title)}</h2><p>${esc(text.text)}</p>
+<div class="picture"><img src="${up}${text.image}" width="${text.size[0]}" height="${text.size[1]}"${heading === 'h2' ? ' loading="lazy"' : ''} alt="${esc(text.alt)}"></div>
+<div class="words"><${heading}>${esc(text.title)}</${heading}><p>${esc(text.text)}</p>
 <ul class="facts">${text.facts.map((fact) => `<li>${esc(fact)}</li>`).join('')}</ul>
-<p class="speaks">${esc(t.languagesLabel)}: ${game.languages.map((code) => esc(t.languageNames[code])).join(', ')}</p>${text.note ? `\n<p class="note">${esc(text.note)}</p>` : ''}
-<a class="button" href="${esc(game.url)}" aria-label="${esc(`${action}: ${text.title}`)}">${esc(action)}</a></div>
+<p class="speaks">${esc(t.languagesLabel)}: ${text.languages.map((code) => esc(t.languageNames[code])).join(', ')}</p>${text.note ? `\n<p class="note">${esc(text.note)}</p>` : ''}
+<p class="actions"><a class="button" href="${esc(game.url)}" aria-label="${esc(`${action}: ${text.title}`)}">${esc(action)}</a>${more}</p></div>
 </div></section>`;
+}
+
+const pageLink = (game, t) => `<a class="more" href="${game.id}/" aria-label="${esc(`${t.page.more}: ${t.games[game.id].title}`)}">${esc(t.page.more)}</a>`;
+
+// The page of a game. Everything but the frame comes from the game itself.
+function gamePage(game, t) {
+  const own = game.content[t.code];
+  const day = (time, options) => `<time datetime="${esc(time)}">${esc(new Date(time).toLocaleDateString(t.code === 'en' ? 'en-GB' : t.code, { timeZone: 'Europe/Berlin', ...options }))}</time>`;
+  const figure = ({ file, width, height, alt, caption }) =>
+    `<figure><img src="../../images/${game.id}/${file}" width="${width}" height="${height}" loading="lazy" alt="${esc(alt === caption ? '' : alt)}"><figcaption>${esc(caption)}</figcaption></figure>`;
+  const updated = esc(t.page.updated).replace('{date}', day(game.content.updated, { dateStyle: 'long' }));
+  const part = (name, content) => `<section class="${name}"><div class="wrap">${content}</div></section>`;
+  const { features, screens, gallery, highlights } = own;
+  return {
+    title: `${t.games[game.id].title} – ${t.siteName}`,
+    description: own.text,
+    image: `images/${game.id}/${own.picture.file}`,
+    main: `<div class="detail" data-game="${game.id}">${gameBand(game, t, { up: '../../', heading: 'h1', more: `<a class="more" href="../">${esc(t.page.all)}</a>` })}
+${part('features', `<ul>${features.map(({ title, text }) => `<li><h2>${esc(title)}</h2><p>${esc(text)}</p></li>`).join('')}</ul>`)}
+${screens.length ? part('screens', screens.map(figure).join('')) : ''}
+${gallery.pictures.length ? part('gallery', `<h2>${esc(gallery.title)}</h2><p>${esc(gallery.text)}</p><div class="pictures">${gallery.pictures.map(figure).join('')}</div>`) : ''}
+${part('news', `${highlights.length ? `<h2>${esc(t.page.highlights)}</h2><ul>${highlights.map(({ time, title, text }) => `<li>${day(time, { dateStyle: 'long' })}<h3>${esc(title)}</h3><p>${esc(text)}</p></li>`).join('')}</ul>` : ''}<p class="updated">${updated}</p>`)}</div>`,
+  };
 }
 
 function homePage(t, games) {
   return {
     title: t.siteName,
     hero: `<div class="wrap hero"><div class="hero-text"><h1>${esc(t.hero.title)}</h1><p>${esc(t.hero.text)}</p>${screen(games[0], t)}<p class="hint">${esc(t.hero.capHint)}</p></div>${mascot(t, games[0])}</div>`,
-    main: `${dock(games, t)}${games.map((game) => gameBand(game, t)).join('\n')}
+    main: `${dock(games, t)}${games.map((game) => gameBand(game, t, { more: game.content ? pageLink(game, t) : '' })).join('\n')}
 <div class="about" id="about"><div class="wrap"><h2>${esc(t.about.title)}</h2><ul>${t.about.items.map((item) => `<li><h3>${esc(item.title)}</h3><p>${esc(item.text)}</p></li>`).join('')}</ul><a class="button" href="https://github.com/enr-beck">${esc(t.about.source)}</a></div></div>${secret(t)}<script type="module" src="../site.js"></script>`,
   };
 }
@@ -100,10 +131,10 @@ function privacyPage(t) {
   };
 }
 
-function layout(t, page, { title, hero = '', main }) {
+function layout(t, page, { title, description = t.metaDescription, image = 'images/cubicle-survivors.webp', hero = '', main }) {
   const up = page === 'home' ? '../' : '../../';
   const home = page === 'home' ? '' : '../';
-  const path = PAGES[page];
+  const path = PAGES[page] ?? `${page}/`;
   const languages = LANGUAGES.map((code) => `<a href="${up}${code}/${path}" lang="${code}" hreflang="${code}"${code === t.code ? ' aria-current="true"' : ''}>${code.toUpperCase()}</a>`).join('');
   return `<!doctype html>
 <html lang="${t.code}">
@@ -111,11 +142,11 @@ function layout(t, page, { title, hero = '', main }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(t.metaDescription)}">
+<meta name="description" content="${esc(description)}">
 <meta name="theme-color" content="#ffc83d">
 <meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(t.metaDescription)}">
-<meta property="og:image" content="${SITE}/images/cubicle-survivors.webp">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:image" content="${SITE}/${image}">
 <link rel="canonical" href="${SITE}/${t.code}/${path}">
 ${LANGUAGES.map((code) => `<link rel="alternate" hreflang="${code}" href="${SITE}/${code}/${path}">`).join('\n')}
 <link rel="icon" href="${up}favicon.svg" type="image/svg+xml">
@@ -136,12 +167,15 @@ ${LANGUAGES.map((code) => `<link rel="alternate" hreflang="${code}" href="${SITE
 `;
 }
 
-export async function pages() {
+// content: folder with what fetch.mjs got from the games
+export async function pages(content = new URL('content/', root)) {
   const games = JSON.parse(await read('src/games.json'));
+  for (const game of games) if (game.page) game.content = JSON.parse(await readFile(new URL(`${game.id}/page.json`, content), 'utf8'));
   const result = {};
   for (const code of LANGUAGES) {
     const t = JSON.parse(await read(`src/lang/${code}.json`));
     result[`${code}/index.html`] = layout(t, 'home', homePage(t, games));
+    for (const game of games) if (game.content) result[`${code}/${game.id}/index.html`] = layout(t, game.id, gamePage(game, t));
     result[`${code}/imprint/index.html`] = layout(t, 'imprint', imprintPage(t));
     result[`${code}/privacy/index.html`] = layout(t, 'privacy', privacyPage(t));
   }
@@ -158,6 +192,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   await rm(dist, { recursive: true, force: true });
   await cp(new URL('public/', root), dist, { recursive: true });
   for (const file of ['style.css', 'start.js', 'imprint.js', 'site.js', 'secret.js', 'secret.css']) await cp(new URL(`src/${file}`, root), new URL(file, dist));
+  for (const { id, page } of JSON.parse(await read('src/games.json')))
+    if (page) await cp(new URL(`content/${id}/`, root), new URL(`images/${id}/`, dist), { recursive: true, filter: (file) => !file.endsWith('.json') });
   for (const [path, html] of Object.entries(await pages())) {
     await mkdir(new URL('./', new URL(path, dist)), { recursive: true });
     await writeFile(new URL(path, dist), html);

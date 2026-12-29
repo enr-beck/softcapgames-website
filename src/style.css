@@ -40,11 +40,13 @@ img, svg { display: block; max-width: 100%; }
 .mascot a { cursor: pointer; }
 .mascot .key { transition: transform .15s; transform-box: fill-box; transform-origin: center; }
 .mascot a:hover .key, .mascot a:focus-visible .key { transform: scale(1.18); }
-.mascot a:focus-visible { outline: none; }
+/* Browsers also frame focusable parts of a drawing after a click. The controls show the focus of the keyboard themselves. */
+.mascot a:focus { outline: none; }
 .mascot a:focus-visible .key { stroke: #fff; stroke-width: 3; }
 
 .mascot .arrow { fill: var(--navy); opacity: .45; transition: opacity .15s; pointer-events: none; }
 .mascot a:hover .arrow, .mascot a:focus-visible .arrow { opacity: 1; }
+.mascot a:focus-visible .arrow { fill: var(--red); }
 .mascot a:active .key { transform: scale(.88); }
 
 /* The mascot arrives as in the intro of the games and stays */
@@ -92,13 +94,34 @@ img, svg { display: block; max-width: 100%; }
 .facts li { display: flex; gap: 12px; }
 .facts li::before { content: ''; flex: none; width: 11px; height: 11px; margin-top: .48em; border-radius: 50%; background: var(--button); }
 .words .speaks, .words .note { font-size: 1rem; }
-#cubicle-survivors { --ground: #17534f; --ink: #fdf8ea; --button: #ffd84d; --button-ink: #17201f; }
-#not-next-to-kevin { --ground: #fdfef8; --ink: #1c2a80; --button: #1c2a80; --button-ink: #fff; background-image: linear-gradient(#b9cdee66 1px, transparent 1px), linear-gradient(90deg, #b9cdee66 1px, transparent 1px); background-size: 28px 28px; }
-#not-next-to-kevin h2 { background: linear-gradient(transparent 45%, #ffe94a 45% 92%, transparent 92%); padding-inline: .15em; margin-inline: -.15em; }
-#parzelle-17 { --ground: #2f5a22; --ink: #fff8e2; --button: #f7c948; --button-ink: #3b2314; }
-#ministry-of-everything { --ground: #fbd3d7; --ink: #4a1712; --button: #752a20; --button-ink: #fff6f0; }
-#quadrant-reign { --ground: #0a1122; --ink: #dcecff; --button: #6fd3ff; --button-ink: #06121f; }
-#forge-table { --ground: #15120e; --ink: #efe7d8; --button: #c9a227; --button-ink: #1a1308; }
+#cubicle-survivors, [data-game="cubicle-survivors"] { --ground: #17534f; --ink: #fdf8ea; --button: #ffd84d; --button-ink: #17201f; }
+#not-next-to-kevin, [data-game="not-next-to-kevin"] { --ground: #fdfef8; --ink: #1c2a80; --button: #1c2a80; --button-ink: #fff; background-image: linear-gradient(#b9cdee66 1px, transparent 1px), linear-gradient(90deg, #b9cdee66 1px, transparent 1px); background-size: 28px 28px; }
+#not-next-to-kevin :is(h1, h2) { background: linear-gradient(transparent 45%, #ffe94a 45% 92%, transparent 92%); padding-inline: .15em; margin-inline: -.15em; }
+#parzelle-17, [data-game="parzelle-17"] { --ground: #2f5a22; --ink: #fff8e2; --button: #f7c948; --button-ink: #3b2314; }
+#ministry-of-everything, [data-game="ministry-of-everything"] { --ground: #fbd3d7; --ink: #4a1712; --button: #752a20; --button-ink: #fff6f0; }
+#quadrant-reign, [data-game="quadrant-reign"] { --ground: #0a1122; --ink: #dcecff; --button: #6fd3ff; --button-ink: #06121f; }
+#forge-table, [data-game="forge-table"] { --ground: #15120e; --ink: #efe7d8; --button: #c9a227; --button-ink: #1a1308; }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; }
+.actions .more { display: grid; place-items: center; min-height: 44px; font-weight: 700; }
+
+/* The page of a game */
+.detail { background-color: var(--ground); color: var(--ink); }
+.detail > .game { background: none; }
+.detail h1 { font-size: clamp(2.2rem, 4.3vw, 3.5rem); }
+.detail section:not(.game) { padding-bottom: clamp(48px, 7vw, 96px); }
+.detail ul { padding: 0; list-style: none; }
+.features ul, .news ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 32px clamp(24px, 4vw, 56px); }
+.features h2, .news h3 { font-size: 1.45rem; font-weight: 600; margin-bottom: 6px; }
+.detail figure { margin: 0; }
+.detail figure img { width: 100%; height: auto; border-radius: 14px; box-shadow: 0 8px 0 -2px #0000002b; }
+.detail figcaption { margin-top: 14px; font-weight: 700; }
+.screens .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 300px)); justify-content: space-between; gap: 32px; }
+.gallery .wrap, .news .wrap { display: grid; gap: 20px; }
+.gallery .pictures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; margin-top: 12px; }
+.news ul { margin-top: 12px; }
+.news time { font-weight: 700; }
+.news li time { display: block; margin-bottom: 4px; font-size: 1rem; }
 
 .about { padding-block: clamp(48px, 7vw, 96px); }
 .about .wrap { display: grid; gap: 36px; justify-items: start; }
@@ -133,6 +156,10 @@ img, svg { display: block; max-width: 100%; }
   .hero-text { padding-block: 24px 8px; }
   .mascot { width: min(100%, 460px); justify-self: center; }
   .about ul { grid-template-columns: minmax(0, 1fr); }
+  .gallery .pictures { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+  /* Swipe through them */
+  .screens .wrap { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 16px; }
+  .screens figure { flex: 0 0 min(76%, 300px); scroll-snap-align: start; }
 }
 @media (max-width: 460px) { .bar .logo img { width: 142px; } .menu a { padding: 0 9px; } .screen { grid-template-columns: 104px minmax(0, 1fr); column-gap: 14px; } .screen img { grid-row: auto; height: 76px; } .screen p { grid-column: 1 / -1; } .hero-text { gap: 16px; } .dock .keys .top { display: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } .figure, .cap, .hand, .eye { animation: none !important; } }
