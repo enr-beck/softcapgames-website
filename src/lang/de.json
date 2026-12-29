@@ -1,16 +1,17 @@
 {
   "code": "de",
   "siteName": "Soft Cap Games",
-  "metaDescription": "Fünf kostenlose Browserspiele über Büros, Gärten, Ämter und den Weltraum. Ohne Werbung und ohne Tracking.",
+  "metaDescription": "Kostenlose Browserspiele, vom Büroalbtraum bis zum Weltraum. Ohne Werbung und ohne Tracking.",
   "skip": "Zum Inhalt",
   "nav": { "label": "Spiele", "language": "Sprache", "home": "Startseite" },
   "hero": {
     "title": "Kleine Spiele mit viel Feierabend",
-    "text": "Fünf Spiele für den Browser: Büroalbtraum, Sitzplan, Schrebergarten, Amt und Weltraum. Kostenlos, ohne Werbung, sofort spielbar. Dazu ein Kartentisch, den ihr selbst betreibt.",
-    "button": "Spiele ansehen",
-    "capLabel": "Maskottchen mit Kappe. Steuerkreuz und Knöpfe führen zu den Spielen.",
-    "capHint": "Die Knöpfe auf der Kappe funktionieren."
+    "text": "Vom Büroalbtraum bis zum Weltraum: kostenlos, ohne Werbung, direkt im Browser.",
+    "more": "Mehr dazu",
+    "capLabel": "Maskottchen mit Kappe. Steuerkreuz und Knöpfe wählen ein Spiel aus.",
+    "capHint": "Die Kappe ist ein Controller: Das Kreuz wählt, Grün startet, Blau würfelt."
   },
+  "controls": { "previous": "Voriges Spiel", "next": "Nächstes Spiel", "play": "Ausgewähltes Spiel starten", "random": "Zufälliges Spiel", "first": "Zurück zum ersten Spiel", "wink": "Zwinkern", "top": "Nach oben" },
   "play": "Jetzt spielen",
   "project": "Projekt auf GitHub",
   "languagesLabel": "Sprachen",

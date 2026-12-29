@@ -1,16 +1,17 @@
 {
   "code": "en",
   "siteName": "Soft Cap Games",
-  "metaDescription": "Five free browser games about offices, gardens, bureaucracy and outer space. No ads, no tracking.",
+  "metaDescription": "Free browser games, from office nightmare to outer space. No ads, no tracking.",
   "skip": "Skip to content",
   "nav": { "label": "Games", "language": "Language", "home": "Home" },
   "hero": {
     "title": "Small games for after work",
-    "text": "Five games for your browser: an office nightmare, a seating plan, an allotment, a public office and outer space. Free, without ads, ready to play. Plus a card table that you host yourselves.",
-    "button": "See the games",
-    "capLabel": "Mascot with a cap. The D-pad and the buttons lead to the games.",
-    "capHint": "The buttons on the cap work."
+    "text": "From office nightmare to outer space: free, without ads, right in your browser.",
+    "more": "More about it",
+    "capLabel": "Mascot with a cap. The D-pad and the buttons select a game.",
+    "capHint": "The cap is a controller: the D-pad selects, green starts, blue rolls the dice."
   },
+  "controls": { "previous": "Previous game", "next": "Next game", "play": "Start the selected game", "random": "Random game", "first": "Back to the first game", "wink": "Wink", "top": "Back to top" },
   "play": "Play now",
   "project": "Project on GitHub",
   "languagesLabel": "Languages",
