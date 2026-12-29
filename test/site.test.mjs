@@ -18,18 +18,24 @@ test('every page shows no missing text', () => {
   for (const [path, html] of Object.entries(built)) assert.doesNotMatch(html, /undefined|\[object/, path);
 });
 
-test('every game has a band, a control on the cap, its link and its image', () => {
+test('every game has a band, its link and its image, and a control on the cap if it can be played right away', () => {
   for (const code of LANGUAGES) {
     const html = built[`${code}/index.html`];
     for (const game of games) {
-      assert.ok(html.includes(`id="${game.id}"`) && html.includes(`<a href="#${game.id}" aria-label`) && html.includes(`href="${game.url}"`), game.id);
+      assert.ok(html.includes(`id="${game.id}"`) && html.includes(`href="${game.url}"`), game.id);
+      assert.equal(html.includes(`<a href="#${game.id}" aria-label`), !game.selfHosted, game.id);
       assert.ok(existsSync(file(`public/images/${game.id}${game.localImage ? `-${code}` : ''}.webp`)), game.id);
     }
   }
 });
 
-test('Forge Table is not mentioned', () => {
-  for (const html of Object.values(built)) assert.doesNotMatch(html, /forge/i);
+test('Forge Table leads to its project instead of promising to be playable right away', () => {
+  for (const code of LANGUAGES) {
+    const t = json(`src/lang/${code}.json`);
+    const band = built[`${code}/index.html`].split('id="forge-table"')[1].split('</section>')[0];
+    assert.ok(band.includes(`>${t.project}</a>`) && !band.includes(t.play), code);
+    assert.ok(band.includes(t.games['forge-table'].note), code);
+  }
 });
 
 test('internal links lead to existing pages and files', () => {

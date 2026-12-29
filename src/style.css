@@ -49,13 +49,14 @@ img, svg { display: block; max-width: 100%; }
 .facts { padding: 0; list-style: none; display: grid; gap: 6px; font-weight: 700; }
 .facts li { display: flex; gap: 12px; }
 .facts li::before { content: ''; flex: none; width: 11px; height: 11px; margin-top: .48em; border-radius: 50%; background: var(--button); }
-.words .speaks { font-size: 1rem; }
+.words .speaks, .words .note { font-size: 1rem; }
 #cubicle-survivors { --ground: #17534f; --ink: #fdf8ea; --button: #ffd84d; --button-ink: #17201f; }
 #not-next-to-kevin { --ground: #fdfef8; --ink: #1c2a80; --button: #1c2a80; --button-ink: #fff; background-image: linear-gradient(#b9cdee66 1px, transparent 1px), linear-gradient(90deg, #b9cdee66 1px, transparent 1px); background-size: 28px 28px; }
 #not-next-to-kevin h2 { background: linear-gradient(transparent 45%, #ffe94a 45% 92%, transparent 92%); padding-inline: .15em; margin-inline: -.15em; }
 #parzelle-17 { --ground: #2f5a22; --ink: #fff8e2; --button: #f7c948; --button-ink: #3b2314; }
 #ministry-of-everything { --ground: #fbd3d7; --ink: #4a1712; --button: #752a20; --button-ink: #fff6f0; }
 #quadrant-reign { --ground: #0a1122; --ink: #dcecff; --button: #6fd3ff; --button-ink: #06121f; }
+#forge-table { --ground: #15120e; --ink: #efe7d8; --button: #c9a227; --button-ink: #1a1308; }
 
 .about { padding-block: clamp(48px, 7vw, 96px); }
 .about .wrap { display: grid; gap: 36px; justify-items: start; }

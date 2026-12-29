@@ -3,5 +3,6 @@
   { "id": "not-next-to-kevin", "url": "https://not-next-to-kevin.softcapgames.com/", "languages": ["de", "en"], "localImage": true, "size": [894, 722] },
   { "id": "parzelle-17", "url": "https://parzelle-17.softcapgames.com/", "languages": ["de", "en"], "localImage": false, "size": [1280, 795] },
   { "id": "ministry-of-everything", "url": "https://enr-beck.github.io/ministry-of-everything/", "languages": ["de", "en"], "localImage": false, "size": [682, 494] },
-  { "id": "quadrant-reign", "url": "https://quadrant-reign.5-222-85-223.sslip.io/", "languages": ["de", "en", "fr", "es", "pl", "pt", "tr", "ru"], "localImage": true, "size": [952, 716] }
+  { "id": "quadrant-reign", "url": "https://quadrant-reign.5-222-85-223.sslip.io/", "languages": ["de", "en", "fr", "es", "pl", "pt", "tr", "ru"], "localImage": true, "size": [952, 716] },
+  { "id": "forge-table", "url": "https://github.com/enr-beck/forge-table", "selfHosted": true, "languages": ["de", "en"], "localImage": false, "size": [1440, 900] }
 ]

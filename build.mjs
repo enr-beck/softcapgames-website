@@ -9,7 +9,7 @@ export const LANGUAGES = ['de', 'en'];
 const PAGES = { home: '', imprint: 'imprint/', privacy: 'privacy/' };
 const esc = (text) => String(text).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
-// The controls on the cap, each leads to a game. The transparent circle makes the button easier to hit.
+// The controls on the cap, each leads to a game that can be played right away. The transparent circle makes the button easier to hit.
 const KEYS = {
   'ministry-of-everything': '<path class="key" d="M75.7 53.0H88.3V65.7H101.0V78.3H88.3V91.0H75.7V78.3H63.0V65.7H75.7Z" fill="#f4f1ea" stroke="#f4f1ea" stroke-width="3.4" stroke-linejoin="round"/>',
   'cubicle-survivors': button(154, 53.5, '#f0563f'),
@@ -30,13 +30,14 @@ function mascot(t) {
 
 function gameBand(game, t) {
   const text = t.games[game.id];
+  const action = game.selfHosted ? t.project : t.play;
   const image = game.localImage ? `${game.id}-${t.code}` : game.id;
   return `<section class="game" id="${game.id}"><div class="wrap">
 <div class="picture"><img src="../images/${image}.webp" width="${game.size[0]}" height="${game.size[1]}" loading="lazy" alt="${esc(text.alt)}"></div>
 <div class="words"><h2>${esc(text.title)}</h2><p>${esc(text.text)}</p>
 <ul class="facts">${text.facts.map((fact) => `<li>${esc(fact)}</li>`).join('')}</ul>
-<p class="speaks">${esc(t.languagesLabel)}: ${game.languages.map((code) => esc(t.languageNames[code])).join(', ')}</p>
-<a class="button" href="${esc(game.url)}" aria-label="${esc(`${t.play}: ${text.title}`)}">${esc(t.play)}</a></div>
+<p class="speaks">${esc(t.languagesLabel)}: ${game.languages.map((code) => esc(t.languageNames[code])).join(', ')}</p>${text.note ? `\n<p class="note">${esc(text.note)}</p>` : ''}
+<a class="button" href="${esc(game.url)}" aria-label="${esc(`${action}: ${text.title}`)}">${esc(action)}</a></div>
 </div></section>`;
 }
 
