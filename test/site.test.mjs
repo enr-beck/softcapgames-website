@@ -40,3 +40,12 @@ test('internal links lead to existing pages and files', () => {
       assert.ok(target in built || sources.has(target) || existsSync(file(`public/${target}`)), `${path}: ${link}`);
     }
 });
+
+test('games on our own domain use the address of their name and are covered by the privacy notice', () => {
+  const own = games.filter((game) => new URL(game.url).host.endsWith('.softcapgames.com'));
+  assert.ok(own.length > 0);
+  for (const game of own) {
+    assert.equal(game.url, `https://${game.id}.softcapgames.com/`);
+    for (const code of LANGUAGES) assert.ok(built[`${code}/privacy/index.html`].includes(new URL(game.url).host), `${code}: ${game.id}`);
+  }
+});
