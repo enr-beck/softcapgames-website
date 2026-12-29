@@ -36,6 +36,7 @@
   },
   "play": "Jetzt spielen",
   "project": "Projekt auf GitHub",
+  "page": { "more": "Mehr zum Spiel", "all": "Alle Spiele", "highlights": "Neu im Spiel", "updated": "Zuletzt aktualisiert am {date}" },
   "languagesLabel": "Sprachen",
   "languageNames": { "de": "Deutsch", "en": "Englisch", "es": "Spanisch", "fr": "Französisch", "pl": "Polnisch", "pt": "Portugiesisch", "tr": "Türkisch", "ru": "Russisch" },
   "games": {
@@ -48,10 +49,7 @@
     },
     "not-next-to-kevin": {
       "short": "Nicht neben Kevin",
-      "title": "Nicht neben Kevin",
-      "text": "Alle bekommen einen Schreibtisch, alle haben Wünsche, und genau ein Sitzplan geht auf. Jeden Tag gibt es ein neues Rätsel, danach freies Spiel, so lange du willst. Eine Einführung hilft beim Einstieg.",
-      "facts": ["Logikrätsel", "Allein", "Beta, täglich spielbar"],
-      "alt": "Gezeichneter Büroplan: Gisela, Kevin und Ingrid sitzen schon, vier Schreibtische sind noch frei."
+      "title": "Nicht neben Kevin"
     },
     "parzelle-17": {
       "short": "Parzelle 17",

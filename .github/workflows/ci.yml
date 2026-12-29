@@ -1,6 +1,8 @@
 name: CI
 
 # Tests every change. On main, the website is then published on the server, see "Publishing" in README.md.
+# Every night, the website is also built again, because the pages of the games come from the games (fetch.mjs).
+# GitHub turns the schedule off after 60 days without a change in this repository: Actions → CI → Enable workflow.
 # Nothing is published until these settings exist (Settings → Secrets and variables → Actions):
 #   variable WEBSITE_HOST         address of the server
 #   secret   WEBSITE_SSH_KEY      private key of the user deploy-website
@@ -10,6 +12,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '23 2 * * *'
 
 permissions:
   contents: read
