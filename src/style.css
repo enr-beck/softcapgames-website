@@ -40,11 +40,13 @@ img, svg { display: block; max-width: 100%; }
 .mascot a { cursor: pointer; }
 .mascot .key { transition: transform .15s; transform-box: fill-box; transform-origin: center; }
 .mascot a:hover .key, .mascot a:focus-visible .key { transform: scale(1.18); }
-.mascot a:focus-visible { outline: none; }
+/* Browsers also frame focusable parts of a drawing after a click. The controls show the focus of the keyboard themselves. */
+.mascot a:focus { outline: none; }
 .mascot a:focus-visible .key { stroke: #fff; stroke-width: 3; }
 
 .mascot .arrow { fill: var(--navy); opacity: .45; transition: opacity .15s; pointer-events: none; }
 .mascot a:hover .arrow, .mascot a:focus-visible .arrow { opacity: 1; }
+.mascot a:focus-visible .arrow { fill: var(--red); }
 .mascot a:active .key { transform: scale(.88); }
 
 /* The mascot arrives as in the intro of the games and stays */
