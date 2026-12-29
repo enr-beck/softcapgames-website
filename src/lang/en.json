@@ -49,8 +49,8 @@
     "not-next-to-kevin": {
       "short": "Not Next to Kevin",
       "title": "Not Next to Kevin",
-      "text": "Everyone gets a desk, everyone has wishes, and exactly one seating plan works. There is a new puzzle every day.",
-      "facts": ["Logic puzzle", "Single-player", "Early prototype"],
+      "text": "Everyone gets a desk, everyone has wishes, and exactly one seating plan works. There is a new puzzle every day, then free play for as long as you like. An introduction helps you get started.",
+      "facts": ["Logic puzzle", "Single-player", "Beta, playable daily"],
       "alt": "Hand-drawn office plan: Gisela, Kevin and Ingrid are seated, more desks are still free."
     },
     "parzelle-17": {
