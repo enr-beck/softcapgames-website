@@ -1,0 +1,83 @@
+{
+  "code": "en",
+  "siteName": "Soft Cap Games",
+  "metaDescription": "Five free browser games about offices, gardens, bureaucracy and outer space. No ads, no tracking.",
+  "skip": "Skip to content",
+  "nav": { "label": "Games", "language": "Language", "home": "Home" },
+  "hero": {
+    "title": "Small games for after work",
+    "text": "Five games for your browser: an office nightmare, a seating plan, an allotment, a public office and outer space. Free, without ads, ready to play.",
+    "button": "See the games",
+    "capLabel": "Mascot with a cap. The D-pad and the buttons lead to the games.",
+    "capHint": "The buttons on the cap work."
+  },
+  "play": "Play now",
+  "languagesLabel": "Languages",
+  "languageNames": { "de": "German", "en": "English", "es": "Spanish", "fr": "French", "pl": "Polish", "pt": "Portuguese", "tr": "Turkish", "ru": "Russian" },
+  "games": {
+    "cubicle-survivors": {
+      "short": "Cubicle Survivors",
+      "title": "Feierabend: Cubicle Survivors",
+      "text": "Hold out from 9 to 5 against living binders, emails and meetings. Then the boss just wants a quick word.",
+      "facts": ["Survivors action game", "Single-player", "19 characters, each with their own weapon"],
+      "alt": "Open-plan office from above: an accountant fends off angry sticky notes, binders and a printer."
+    },
+    "not-next-to-kevin": {
+      "short": "Not Next to Kevin",
+      "title": "Not Next to Kevin",
+      "text": "Everyone gets a desk, everyone has wishes, and exactly one seating plan works. There is a new puzzle every day.",
+      "facts": ["Logic puzzle", "Single-player", "Early prototype"],
+      "alt": "Hand-drawn office plan: Gisela, Kevin and Ingrid are seated, more desks are still free."
+    },
+    "parzelle-17": {
+      "short": "Parzelle 17",
+      "title": "Parzelle 17",
+      "text": "You take over an overgrown plot in the “Abendfrieden e. V.” allotments. Ms Kowalke inspects it in seven days, and she will measure the hedge.",
+      "facts": ["Cosy garden game", "Single-player", "One week or a whole season"],
+      "alt": "Allotment with a shed, a vegetable bed, a hedge with a measuring pole and Ms Kowalke at the fence."
+    },
+    "ministry-of-everything": {
+      "short": "Ministry of Everything",
+      "title": "Ministry of Everything",
+      "text": "One of you sits at the counter and sees who is standing there. The others know the rules. You can only stamp correctly if you talk to each other.",
+      "facts": ["Cooperative party game", "2 to 4 people, each on their own device", "Early prototype"],
+      "alt": "Public office with a wall clock: a witch with a flower crown and a chicken stand at the counter."
+    },
+    "quadrant-reign": {
+      "short": "Quadrant Reign",
+      "title": "Quadrant Reign",
+      "text": "Grow a space empire: settle quadrants, build fleets, research, spy, trade and attack. Play alone against the AI or online against others.",
+      "facts": ["Tick-based strategy game", "Single-player or online", "Account only for online play"],
+      "alt": "Choice of races with drawings of their fleets: Terrans, Draconids, Nyxari and Tech Collective."
+    }
+  },
+  "about": {
+    "title": "Open it and play",
+    "items": [
+      { "title": "Nothing to pay", "text": "All games are free. There are no ads and no purchases." },
+      { "title": "Nothing to install", "text": "A browser is all you need, on a computer or a phone." },
+      { "title": "Nothing to hide", "text": "No tracking, no cookies. The source code is public on GitHub." }
+    ],
+    "source": "Source code on GitHub"
+  },
+  "footer": { "label": "Legal", "imprint": "Imprint", "privacy": "Privacy", "fonts": "Fonts: Fredoka and Nunito (SIL Open Font License)" },
+  "imprint": {
+    "title": "Imprint",
+    "intro": "Provider of this website:",
+    "loading": "Loading details …",
+    "missing": "The operator details have not been added to this server yet.",
+    "noscript": "JavaScript is needed to show the details.",
+    "email": "Email"
+  },
+  "privacy": {
+    "title": "Privacy",
+    "updated": "Last updated: 29 December 2026",
+    "sections": [
+      { "title": "In short", "text": "This website sets no cookies, stores nothing in your browser and does not analyse what you do. The person named in the imprint is responsible." },
+      { "title": "Visiting the website", "text": "Your browser sends data that is technically necessary, above all your IP address, so that the page can be delivered. The web server keeps no access logs. The legal basis is the legitimate interest in delivering the page (Art. 6(1)(f) GDPR)." },
+      { "title": "Hosting", "text": "The website is on a server of Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Germany, in a data centre in Finland. Hetzner processes the data on our behalf (Art. 28 GDPR). All connections are encrypted." },
+      { "title": "Games and other links", "text": "Fonts and images come from this server, and reading this page contacts no other provider. Once you open a game or GitHub, the privacy notice of that site applies. Some of the games are currently hosted on GitHub Pages, a service of GitHub Inc. in the USA." },
+      { "title": "Your rights", "text": "You can ask for access, correction, deletion, restriction and transfer of your data, and object to its processing. Please write to the address in the imprint. You can also complain to a data protection authority." }
+    ]
+  }
+}

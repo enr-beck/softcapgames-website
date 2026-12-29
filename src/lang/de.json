@@ -1,0 +1,83 @@
+{
+  "code": "de",
+  "siteName": "Soft Cap Games",
+  "metaDescription": "Fünf kostenlose Browserspiele über Büros, Gärten, Ämter und den Weltraum. Ohne Werbung und ohne Tracking.",
+  "skip": "Zum Inhalt",
+  "nav": { "label": "Spiele", "language": "Sprache", "home": "Startseite" },
+  "hero": {
+    "title": "Kleine Spiele mit viel Feierabend",
+    "text": "Fünf Spiele für den Browser: Büroalbtraum, Sitzplan, Schrebergarten, Amt und Weltraum. Kostenlos, ohne Werbung, sofort spielbar.",
+    "button": "Spiele ansehen",
+    "capLabel": "Maskottchen mit Kappe. Steuerkreuz und Knöpfe führen zu den Spielen.",
+    "capHint": "Die Knöpfe auf der Kappe funktionieren."
+  },
+  "play": "Jetzt spielen",
+  "languagesLabel": "Sprachen",
+  "languageNames": { "de": "Deutsch", "en": "Englisch", "es": "Spanisch", "fr": "Französisch", "pl": "Polnisch", "pt": "Portugiesisch", "tr": "Türkisch", "ru": "Russisch" },
+  "games": {
+    "cubicle-survivors": {
+      "short": "Feierabend",
+      "title": "Feierabend: Cubicle Survivors",
+      "text": "Halte von 9 bis 17 Uhr durch, gegen lebende Aktenordner, E-Mails und Meetings. Danach will der Chef nur noch kurz mit dir sprechen.",
+      "facts": ["Survivors-Actionspiel", "Allein", "19 Figuren mit eigener Waffe"],
+      "alt": "Großraumbüro von oben: Eine Buchhalterin wehrt sich gegen wütende Haftnotizen, Ordner und einen Drucker."
+    },
+    "not-next-to-kevin": {
+      "short": "Nicht neben Kevin",
+      "title": "Nicht neben Kevin",
+      "text": "Alle bekommen einen Schreibtisch, alle haben Wünsche, und genau ein Sitzplan geht auf. Jeden Tag gibt es ein neues Rätsel.",
+      "facts": ["Logikrätsel", "Allein", "Früher Prototyp"],
+      "alt": "Gezeichneter Büroplan: Gisela, Kevin und Ingrid sitzen schon, vier Schreibtische sind noch frei."
+    },
+    "parzelle-17": {
+      "short": "Parzelle 17",
+      "title": "Parzelle 17",
+      "text": "Du übernimmst eine verwilderte Parzelle in der Kolonie „Abendfrieden e. V.“. In sieben Tagen kommt Frau Kowalke zur Begehung, und sie misst die Hecke nach.",
+      "facts": ["Gemütliches Gartenspiel", "Allein", "Eine Woche oder eine ganze Saison"],
+      "alt": "Schrebergarten mit Laube, Gemüsebeet, Hecke mit Messlatte und Frau Kowalke am Zaun."
+    },
+    "ministry-of-everything": {
+      "short": "Amt für Alles",
+      "title": "Amt für Alles",
+      "text": "Eine Person sitzt am Schalter und sieht, wer da steht. Die anderen kennen die Vorschriften. Richtig stempeln könnt ihr nur, wenn ihr miteinander redet.",
+      "facts": ["Kooperatives Partyspiel", "2 bis 4 Personen, jede am eigenen Gerät", "Früher Prototyp"],
+      "alt": "Amtsstube mit Wanduhr: Am Schalter stehen eine Hexe mit Blumenkranz und ein Huhn."
+    },
+    "quadrant-reign": {
+      "short": "Quadrant Reign",
+      "title": "Quadrant Reign",
+      "text": "Lass ein Weltraumimperium wachsen: Quadranten besiedeln, Flotten bauen, forschen, spionieren, handeln und angreifen. Allein gegen die KI oder online gegen andere.",
+      "facts": ["Tick-basiertes Strategiespiel", "Allein oder online", "Konto nur für das Online-Spiel"],
+      "alt": "Auswahl der Völker mit gezeichneten Flotten: Terraner, Drakoniden, Nyxari und Tech-Kollektiv."
+    }
+  },
+  "about": {
+    "title": "Aufmachen und losspielen",
+    "items": [
+      { "title": "Nichts zu bezahlen", "text": "Alle Spiele sind kostenlos. Es gibt keine Werbung und keine Käufe." },
+      { "title": "Nichts zu installieren", "text": "Ein Browser genügt, am Rechner wie auf dem Handy." },
+      { "title": "Nichts zu verstecken", "text": "Kein Tracking, keine Cookies. Der Quellcode liegt offen auf GitHub." }
+    ],
+    "source": "Quellcode auf GitHub"
+  },
+  "footer": { "label": "Rechtliches", "imprint": "Impressum", "privacy": "Datenschutz", "fonts": "Schriften: Fredoka und Nunito (SIL Open Font License)" },
+  "imprint": {
+    "title": "Impressum",
+    "intro": "Angaben zum Anbieter dieser Website:",
+    "loading": "Angaben werden geladen …",
+    "missing": "Die Angaben zum Betreiber sind auf diesem Server noch nicht hinterlegt.",
+    "noscript": "Zum Anzeigen der Angaben wird JavaScript benötigt.",
+    "email": "E-Mail"
+  },
+  "privacy": {
+    "title": "Datenschutz",
+    "updated": "Stand: 29. Dezember 2026",
+    "sections": [
+      { "title": "Kurz gesagt", "text": "Diese Website setzt keine Cookies, speichert nichts in deinem Browser und wertet dein Verhalten nicht aus. Verantwortlich ist, wer im Impressum steht." },
+      { "title": "Aufruf der Website", "text": "Dein Browser überträgt technisch nötige Daten, vor allem deine IP-Adresse, damit die Seite ausgeliefert werden kann. Der Webserver speichert dazu keine Zugriffsprotokolle. Grundlage ist das berechtigte Interesse an der Auslieferung der Seite (Art. 6 Abs. 1 lit. f DSGVO)." },
+      { "title": "Hosting", "text": "Die Website liegt auf einem Server der Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Deutschland, in einem Rechenzentrum in Finnland. Hetzner verarbeitet die Daten in unserem Auftrag (Art. 28 DSGVO). Alle Verbindungen sind verschlüsselt." },
+      { "title": "Spiele und andere Links", "text": "Schriften und Bilder kommen von diesem Server, beim Lesen dieser Seite wird kein anderer Anbieter aufgerufen. Erst wenn du ein Spiel oder GitHub öffnest, gelten die Datenschutzhinweise der jeweiligen Seite. Ein Teil der Spiele liegt derzeit bei GitHub Pages, einem Dienst der GitHub Inc. in den USA." },
+      { "title": "Deine Rechte", "text": "Du kannst Auskunft, Berichtigung, Löschung, Einschränkung und Übertragung deiner Daten verlangen und der Verarbeitung widersprechen. Schreib dafür an die Adresse im Impressum. Außerdem kannst du dich bei einer Datenschutzbehörde beschweren." }
+    ]
+  }
+}
