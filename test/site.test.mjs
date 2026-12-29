@@ -44,6 +44,12 @@ test('every control has a name and a function', () => {
     for (const [, action] of built[`${code}/index.html`].matchAll(/data-action="(\w+)"/g)) assert.match(script, new RegExp(`^  ${action}[:(]`, 'm'), action);
 });
 
+test('the cap has every button of the code', () => {
+  const code = readFileSync(file('src/site.js'), 'utf8').match(/CODE = '([^']+)'/)[1].split(' ');
+  assert.equal(code.length, 10);
+  for (const name of code) assert.ok(built['de/index.html'].includes(`data-press="${name}"`), name);
+});
+
 test('internal links lead to existing pages and files', () => {
   const sources = new Set(['style.css', 'start.js', 'imprint.js', 'site.js']);
   for (const [path, html] of Object.entries(built))

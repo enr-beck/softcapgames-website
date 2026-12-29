@@ -12,6 +12,28 @@
     "capHint": "The cap is a controller: the D-pad selects, green starts, blue rolls the dice."
   },
   "controls": { "previous": "Previous game", "next": "Next game", "play": "Start the selected game", "random": "Random game", "first": "Back to the first game", "wink": "Wink", "top": "Back to top" },
+  "secret": {
+    "stop": "Stop",
+    "levels": ["Mixed-up games", "Retro mode", "Closing time"],
+    "chaos": {
+      "headline": "Small games with a lot of Kevin",
+      "rejected": "Rejected",
+      "approved": "Approved",
+      "titles": {
+        "cubicle-survivors": "Feierabend: Kevin Survivors",
+        "not-next-to-kevin": "Only Next to Kevin",
+        "parzelle-17": "Parzelle Kevin",
+        "ministry-of-everything": "Ministry of Kevin",
+        "quadrant-reign": "Quadrant Kevin",
+        "forge-table": "Kevin’s Table"
+      }
+    },
+    "night": {
+      "headline": "Closing time.",
+      "text": "Please come back tomorrow.",
+      "hint": "Shh. A click wakes the mascot up."
+    }
+  },
   "play": "Play now",
   "project": "Project on GitHub",
   "languagesLabel": "Languages",

@@ -12,19 +12,26 @@ const esc = (text) => String(text).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 // The cap is a controller: src/site.js gives the controls their function. Without scripts, they are links to the first game.
 // The transparent shapes make them easier to hit.
 const CROSS = 'M75.7 53.0H88.3V65.7H101.0V78.3H88.3V91.0H75.7V78.3H63.0V65.7H75.7Z';
+// Up and left do the same, so do down and right
+const ARMS = [
+  ['previous', 'up', 'M82 72L60 50H104Z', 'M82 55L86 61H78Z'],
+  ['next', 'down', 'M82 72L104 94H60Z', 'M82 89L78 83H86Z'],
+  ['previous', 'left', 'M82 72L60 94V50Z', 'M65 72L71 68V76Z'],
+  ['next', 'right', 'M82 72L104 50V94Z', 'M99 72L93 76V68Z'],
+];
 const BUTTONS = [
   ['wink', 154, 53.5, '#ffc83d'],
-  ['first', 169.5, 69, '#f0563f'],
-  ['play', 154, 84.5, '#4cc46a'],
+  ['first', 169.5, 69, '#f0563f', 'b'],
+  ['play', 154, 84.5, '#4cc46a', 'a'],
   ['random', 138.5, 69, '#4aa8ff'],
 ];
 
 function mascot(t, first) {
-  const control = (action, shape) =>
-    `<a href="#${first.id}" data-action="${action}" aria-label="${esc(t.controls[action])}"><title>${esc(t.controls[action])}</title>${shape}</a>`;
-  const cross = `<g class="cross"><path d="${CROSS}" fill="#f4f1ea" stroke="#f4f1ea" stroke-width="3.4" stroke-linejoin="round"/>${control('previous', '<path class="arm" d="M60 94V50H104Z" fill="transparent"/><path class="arrow" d="M82 55L86 61H78Z"/>')}${control('next', '<path class="arm" d="M104 50V94H60Z" fill="transparent"/><path class="arrow" d="M82 89L78 83H86Z"/>')}</g>`;
-  const buttons = BUTTONS.map(([action, x, y, colour]) =>
-    control(action, `<circle cx="${x}" cy="${y}" r="10.9" fill="transparent"/><circle class="key" cx="${x}" cy="${y}" r="8.5" fill="${colour}"/>`),
+  const control = (action, shape, press = '', twin = false) =>
+    `<a href="#${first.id}" data-action="${action}"${press && ` data-press="${press}"`} ${twin ? 'tabindex="-1" aria-hidden="true"' : `aria-label="${esc(t.controls[action])}"`}><title>${esc(t.controls[action])}</title>${shape}</a>`;
+  const cross = `<g class="cross"><path d="${CROSS}" fill="#f4f1ea" stroke="#f4f1ea" stroke-width="3.4" stroke-linejoin="round"/>${ARMS.map(([action, press, area, arrow], i) => control(action, `<path class="arm" d="${area}" fill="transparent"/><path class="arrow" d="${arrow}"/>`, press, i > 1)).join('')}</g>`;
+  const buttons = BUTTONS.map(([action, x, y, colour, press]) =>
+    control(action, `<circle cx="${x}" cy="${y}" r="10.9" fill="transparent"/><circle class="key" cx="${x}" cy="${y}" r="8.5" fill="${colour}"/>`, press),
   ).join('');
   // Same drawing and movements as the intro in soft-cap-brand, only without its outline
   return `<svg class="mascot" viewBox="20 14 200 208" role="group" aria-label="${esc(t.hero.capLabel)}"><g class="figure"><path d="M47 125H193V160C193 200 160 222 120 222C80 222 47 200 47 160Z" fill="#ffd9b0"/><path class="hair" d="M52 134C48 82 76 54 120 54C164 54 192 82 188 134C168 124 150 128 138 122C116 130 80 122 52 134Z" fill="#a87637"/><path d="M46 154C56 156 60 164 66 172C76 186 98 174 120 178C142 174 164 186 174 172C180 164 184 156 194 154C198 200 164 230 120 230C76 230 42 200 46 154Z" fill="#b98645"/><path d="M100 196Q120 206 140 196" fill="none" stroke="#6d2323" stroke-width="8" stroke-linecap="round"/><ellipse class="eye" cx="94" cy="153" rx="7" ry="9" fill="#1d2440"/><ellipse class="eye wink" cx="146" cy="153" rx="7" ry="9" fill="#1d2440"/><g class="cap"><path d="M44 112C38 54 72 22 120 22C168 22 202 54 196 112C150 94 90 94 44 112Z" fill="#1d2440"/><path class="seam" d="M44 112C90 94 150 94 196 112L198 118C150 100 90 100 42 118Z" fill="#ffc83d"/>${cross}${buttons}<path d="M28 130C46 92 194 92 212 130C216 142 208 148 198 143C150 124 90 124 42 143C32 148 24 142 28 130Z" fill="#f0563f"/></g><g transform="translate(216 146)"><g class="hand"><path d="M6 16L22 31L33 18L17 4Z" fill="#f0563f" stroke="#f0563f" stroke-width="5" stroke-linejoin="round"/><circle r="17" fill="#ffd9b0"/>${[[-5.4, -25, -9], [1.2, -27, 2], [7.2, -24, 12]].map(([y, x2, y2]) => `<path d="M-4 ${y}L${x2} ${y2}" stroke="#e0a878" stroke-width="13" stroke-linecap="round"/><path d="M-2 ${y}L${x2} ${y2}" stroke="#ffd9b0" stroke-width="10" stroke-linecap="round"/>`).join('')}</g></g></g></svg>`;
@@ -37,6 +44,13 @@ const actionOf = (game, t) => (game.selfHosted ? t.project : t.play);
 function screen(game, t) {
   const text = t.games[game.id];
   return `<div class="screen"><img src="${imageOf(game, t)}" width="${game.size[0]}" height="${game.size[1]}" alt=""><div aria-live="polite"><strong>${esc(text.short)}</strong><span>${esc(text.facts[0])}</span></div><p><a class="button" href="${esc(game.url)}">${esc(actionOf(game, t))}</a><a class="more" href="#${game.id}">${esc(t.hero.more)}</a></p></div>`;
+}
+
+// Texts for src/secret.js, the page does not show them
+function secret(t) {
+  const { levels, chaos, night, stop } = t.secret;
+  const data = { levels, chaos, night, stop };
+  return `<template id="secret">${esc(JSON.stringify(data))}</template>`;
 }
 
 // Appears once the mascot is out of sight
@@ -67,7 +81,7 @@ function homePage(t, games) {
     title: t.siteName,
     hero: `<div class="wrap hero"><div class="hero-text"><h1>${esc(t.hero.title)}</h1><p>${esc(t.hero.text)}</p>${screen(games[0], t)}<p class="hint">${esc(t.hero.capHint)}</p></div>${mascot(t, games[0])}</div>`,
     main: `${dock(games, t)}${games.map((game) => gameBand(game, t)).join('\n')}
-<div class="about" id="about"><div class="wrap"><h2>${esc(t.about.title)}</h2><ul>${t.about.items.map((item) => `<li><h3>${esc(item.title)}</h3><p>${esc(item.text)}</p></li>`).join('')}</ul><a class="button" href="https://github.com/enr-beck">${esc(t.about.source)}</a></div></div><script type="module" src="../site.js"></script>`,
+<div class="about" id="about"><div class="wrap"><h2>${esc(t.about.title)}</h2><ul>${t.about.items.map((item) => `<li><h3>${esc(item.title)}</h3><p>${esc(item.text)}</p></li>`).join('')}</ul><a class="button" href="https://github.com/enr-beck">${esc(t.about.source)}</a></div></div>${secret(t)}<script type="module" src="../site.js"></script>`,
   };
 }
 
@@ -143,7 +157,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const dist = new URL('dist/', root);
   await rm(dist, { recursive: true, force: true });
   await cp(new URL('public/', root), dist, { recursive: true });
-  for (const file of ['style.css', 'start.js', 'imprint.js', 'site.js']) await cp(new URL(`src/${file}`, root), new URL(file, dist));
+  for (const file of ['style.css', 'start.js', 'imprint.js', 'site.js', 'secret.js', 'secret.css']) await cp(new URL(`src/${file}`, root), new URL(file, dist));
   for (const [path, html] of Object.entries(await pages())) {
     await mkdir(new URL('./', new URL(path, dist)), { recursive: true });
     await writeFile(new URL(path, dist), html);
