@@ -42,10 +42,7 @@
   "games": {
     "cubicle-survivors": {
       "short": "Cubicle Survivors",
-      "title": "Feierabend: Cubicle Survivors",
-      "text": "Hold out from 9 to 5 against living binders, emails and meetings. Then the boss just wants a quick word.",
-      "facts": ["Survivors action game", "Single-player", "19 characters, each with their own weapon"],
-      "alt": "Open-plan office from above: an accountant fends off angry sticky notes, binders and a printer."
+      "title": "Feierabend: Cubicle Survivors"
     },
     "not-next-to-kevin": {
       "short": "Not Next to Kevin",
@@ -53,17 +50,11 @@
     },
     "parzelle-17": {
       "short": "Parzelle 17",
-      "title": "Parzelle 17",
-      "text": "You take over an overgrown plot in the “Abendfrieden e. V.” allotments. Ms Kowalke inspects it in seven days, and she will measure the hedge.",
-      "facts": ["Cosy garden game", "Single-player", "One week or a whole season"],
-      "alt": "Allotment with a shed, a vegetable bed, a hedge with a measuring pole and Ms Kowalke at the fence."
+      "title": "Parzelle 17"
     },
     "ministry-of-everything": {
       "short": "Ministry of Everything",
-      "title": "Ministry of Everything",
-      "text": "One of you sits at the counter and sees who is standing there. The others know the rules. You can only stamp correctly if you talk to each other.",
-      "facts": ["Cooperative party game", "2 to 4 people, each on their own device", "Early prototype"],
-      "alt": "Public office with a wall clock: a witch with a flower crown and a chicken stand at the counter."
+      "title": "Ministry of Everything"
     },
     "quadrant-reign": {
       "short": "Quadrant Reign",
@@ -75,10 +66,7 @@
     "forge-table": {
       "short": "Forge Table",
       "title": "Forge Table",
-      "text": "A table for trading card games with friends, and the open-source engine Forge knows the rules. One of you starts it on their own computer, the others just open a link.",
-      "facts": ["Card game with your own decks or as a draft", "With friends or against the AI", "Self-hosted, for private groups"],
-      "note": "Unofficial fan project, not approved or endorsed by Wizards of the Coast.",
-      "alt": "Start page of Forge Table in front of a volcanic landscape: choose a deck, then play with friends, against the AI or a draft."
+      "note": "Unofficial fan project, not approved or endorsed by Wizards of the Coast."
     }
   },
   "about": {

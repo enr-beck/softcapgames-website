@@ -116,9 +116,12 @@ img, svg { display: block; max-width: 100%; }
 .detail figure { margin: 0; }
 .detail figure img { width: 100%; height: auto; border-radius: 14px; box-shadow: 0 8px 0 -2px #0000002b; }
 .detail figcaption { margin-top: 14px; font-weight: 700; }
-.screens .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 300px)); justify-content: space-between; gap: 32px; }
+.screens .wrap { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 300px); justify-content: space-evenly; gap: 32px; }
 .gallery .wrap, .news .wrap { display: grid; gap: 20px; }
 .gallery .pictures { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; margin-top: 12px; }
+/* Landscape pictures would be too small in four columns. A single one gets the whole width. */
+.gallery .pictures.wide { grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); }
+.gallery .wide figure:nth-child(odd):last-child:not(:first-child) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 12px); }
 .news ul { margin-top: 12px; }
 .news time { font-weight: 700; }
 .news li time { display: block; margin-bottom: 4px; font-size: 1rem; }
@@ -157,6 +160,8 @@ img, svg { display: block; max-width: 100%; }
   .mascot { width: min(100%, 460px); justify-self: center; }
   .about ul { grid-template-columns: minmax(0, 1fr); }
   .gallery .pictures { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+  .gallery .pictures.wide { grid-template-columns: minmax(0, 1fr); }
+  .gallery .wide figure:nth-child(odd):last-child:not(:first-child) { width: auto; }
   /* Swipe through them */
   .screens .wrap { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 16px; }
   .screens figure { flex: 0 0 min(76%, 300px); scroll-snap-align: start; }
