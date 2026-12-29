@@ -6,12 +6,13 @@
   "nav": { "label": "Spiele", "language": "Sprache", "home": "Startseite" },
   "hero": {
     "title": "Kleine Spiele mit viel Feierabend",
-    "text": "Fünf Spiele für den Browser: Büroalbtraum, Sitzplan, Schrebergarten, Amt und Weltraum. Kostenlos, ohne Werbung, sofort spielbar.",
+    "text": "Fünf Spiele für den Browser: Büroalbtraum, Sitzplan, Schrebergarten, Amt und Weltraum. Kostenlos, ohne Werbung, sofort spielbar. Dazu ein Kartentisch, den ihr selbst betreibt.",
     "button": "Spiele ansehen",
     "capLabel": "Maskottchen mit Kappe. Steuerkreuz und Knöpfe führen zu den Spielen.",
     "capHint": "Die Knöpfe auf der Kappe funktionieren."
   },
   "play": "Jetzt spielen",
+  "project": "Projekt auf GitHub",
   "languagesLabel": "Sprachen",
   "languageNames": { "de": "Deutsch", "en": "Englisch", "es": "Spanisch", "fr": "Französisch", "pl": "Polnisch", "pt": "Portugiesisch", "tr": "Türkisch", "ru": "Russisch" },
   "games": {
@@ -49,13 +50,21 @@
       "text": "Lass ein Weltraumimperium wachsen: Quadranten besiedeln, Flotten bauen, forschen, spionieren, handeln und angreifen. Allein gegen die KI oder online gegen andere.",
       "facts": ["Tick-basiertes Strategiespiel", "Allein oder online", "Konto nur für das Online-Spiel"],
       "alt": "Auswahl der Völker mit gezeichneten Flotten: Terraner, Drakoniden, Nyxari und Tech-Kollektiv."
+    },
+    "forge-table": {
+      "short": "Forge Table",
+      "title": "Forge Table",
+      "text": "Ein Tisch für Sammelkartenspiele mit Freunden, und die freie Engine Forge kennt die Regeln. Einer von euch startet ihn auf dem eigenen Rechner, die anderen öffnen nur einen Link.",
+      "facts": ["Kartenspiel mit eigenen Decks oder als Draft", "Mit Freunden oder gegen die KI", "Zum Selbstbetreiben, für private Runden"],
+      "note": "Inoffizielles Fan-Projekt, von Wizards of the Coast weder genehmigt noch unterstützt.",
+      "alt": "Startseite von Forge Table vor einer Vulkanlandschaft: Deck wählen, dann mit Freunden, gegen die KI oder einen Draft spielen."
     }
   },
   "about": {
     "title": "Aufmachen und losspielen",
     "items": [
       { "title": "Nichts zu bezahlen", "text": "Alle Spiele sind kostenlos. Es gibt keine Werbung und keine Käufe." },
-      { "title": "Nichts zu installieren", "text": "Ein Browser genügt, am Rechner wie auf dem Handy." },
+      { "title": "Nichts zu installieren", "text": "Ein Browser genügt, am Rechner wie auf dem Handy. Nur Forge Table muss bei einem von euch auf dem Rechner laufen." },
       { "title": "Nichts zu verstecken", "text": "Kein Tracking, keine Cookies. Der Quellcode liegt offen auf GitHub." }
     ],
     "source": "Quellcode auf GitHub"

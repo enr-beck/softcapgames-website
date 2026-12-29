@@ -6,12 +6,13 @@
   "nav": { "label": "Games", "language": "Language", "home": "Home" },
   "hero": {
     "title": "Small games for after work",
-    "text": "Five games for your browser: an office nightmare, a seating plan, an allotment, a public office and outer space. Free, without ads, ready to play.",
+    "text": "Five games for your browser: an office nightmare, a seating plan, an allotment, a public office and outer space. Free, without ads, ready to play. Plus a card table that you host yourselves.",
     "button": "See the games",
     "capLabel": "Mascot with a cap. The D-pad and the buttons lead to the games.",
     "capHint": "The buttons on the cap work."
   },
   "play": "Play now",
+  "project": "Project on GitHub",
   "languagesLabel": "Languages",
   "languageNames": { "de": "German", "en": "English", "es": "Spanish", "fr": "French", "pl": "Polish", "pt": "Portuguese", "tr": "Turkish", "ru": "Russian" },
   "games": {
@@ -49,13 +50,21 @@
       "text": "Grow a space empire: settle quadrants, build fleets, research, spy, trade and attack. Play alone against the AI or online against others.",
       "facts": ["Tick-based strategy game", "Single-player or online", "Account only for online play"],
       "alt": "Choice of races with drawings of their fleets: Terrans, Draconids, Nyxari and Tech Collective."
+    },
+    "forge-table": {
+      "short": "Forge Table",
+      "title": "Forge Table",
+      "text": "A table for trading card games with friends, and the open-source engine Forge knows the rules. One of you starts it on their own computer, the others just open a link.",
+      "facts": ["Card game with your own decks or as a draft", "With friends or against the AI", "Self-hosted, for private groups"],
+      "note": "Unofficial fan project, not approved or endorsed by Wizards of the Coast.",
+      "alt": "Start page of Forge Table in front of a volcanic landscape: choose a deck, then play with friends, against the AI or a draft."
     }
   },
   "about": {
     "title": "Open it and play",
     "items": [
       { "title": "Nothing to pay", "text": "All games are free. There are no ads and no purchases." },
-      { "title": "Nothing to install", "text": "A browser is all you need, on a computer or a phone." },
+      { "title": "Nothing to install", "text": "A browser is all you need, on a computer or a phone. Only Forge Table has to run on a computer of one of you." },
       { "title": "Nothing to hide", "text": "No tracking, no cookies. The source code is public on GitHub." }
     ],
     "source": "Source code on GitHub"
