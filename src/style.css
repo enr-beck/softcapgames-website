@@ -137,5 +137,5 @@ img, svg { display: block; max-width: 100%; }
   .mascot { width: min(100%, 460px); justify-self: center; }
   .about ul { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 460px) { .bar .logo img { width: 142px; } .menu a { padding: 0 9px; } .screen { grid-template-columns: 104px minmax(0, 1fr); column-gap: 14px; } .screen img { grid-row: auto; height: 76px; } .screen p { grid-column: 1 / -1; } .hero-text { gap: 16px; } .dock .top { display: none; } }
+@media (max-width: 460px) { .bar .logo img { width: 142px; } .menu a { padding: 0 9px; } .screen { grid-template-columns: 104px minmax(0, 1fr); column-gap: 14px; } .screen img { grid-row: auto; height: 76px; } .screen p { grid-column: 1 / -1; } .hero-text { gap: 16px; } .dock .keys .top { display: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } .figure, .cap, .hand, .eye { animation: none !important; } }
