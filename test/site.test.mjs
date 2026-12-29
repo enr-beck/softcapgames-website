@@ -150,3 +150,8 @@ test('fetching takes all pictures and changes nothing if one is missing', async 
     server.close();
   }
 });
+
+test('the privacy notice covers the room server of Ministry of Everything', () => {
+  for (const [code, title] of [['de', 'Verbundene Geräte in Amt für Alles'], ['en', 'Connected devices in Ministry of Everything']])
+    assert.ok(built[`${code}/privacy/index.html`].includes(`<h2>${title}</h2>`), code);
+});
