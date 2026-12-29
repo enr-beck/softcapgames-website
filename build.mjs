@@ -102,7 +102,7 @@ function gamePage(game, t) {
     main: `<div class="detail" data-game="${game.id}">${gameBand(game, t, { up: '../../', heading: 'h1', more: `<a class="more" href="../">${esc(t.page.all)}</a>` })}
 ${part('features', `<ul>${features.map(({ title, text }) => `<li><h2>${esc(title)}</h2><p>${esc(text)}</p></li>`).join('')}</ul>`)}
 ${screens.length ? part('screens', screens.map(figure).join('')) : ''}
-${gallery.pictures.length ? part('gallery', `<h2>${esc(gallery.title)}</h2><p>${esc(gallery.text)}</p><div class="pictures">${gallery.pictures.map(figure).join('')}</div>`) : ''}
+${gallery.pictures.length ? part('gallery', `<h2>${esc(gallery.title)}</h2><p>${esc(gallery.text)}</p><div class="pictures${gallery.pictures.every(({ width, height }) => width > height * 1.3) ? ' wide' : ''}">${gallery.pictures.map(figure).join('')}</div>`) : ''}
 ${part('news', `${highlights.length ? `<h2>${esc(t.page.highlights)}</h2><ul>${highlights.map(({ time, title, text }) => `<li>${day(time, { dateStyle: 'long' })}<h3>${esc(title)}</h3><p>${esc(text)}</p></li>`).join('')}</ul>` : ''}<p class="updated">${updated}</p>`)}</div>`,
   };
 }
@@ -131,7 +131,7 @@ function privacyPage(t) {
   };
 }
 
-function layout(t, page, { title, description = t.metaDescription, image = 'images/cubicle-survivors.webp', hero = '', main }) {
+function layout(t, page, { title, description = t.metaDescription, image, hero = '', main }) {
   const up = page === 'home' ? '../' : '../../';
   const home = page === 'home' ? '' : '../';
   const path = PAGES[page] ?? `${page}/`;
@@ -174,10 +174,12 @@ export async function pages(content = new URL('content/', root)) {
   const result = {};
   for (const code of LANGUAGES) {
     const t = JSON.parse(await read(`src/lang/${code}.json`));
-    result[`${code}/index.html`] = layout(t, 'home', homePage(t, games));
+    // Shown where a link to the website is shared, the pages of the games have their own
+    const { image } = aboutGame(games[0], t);
+    result[`${code}/index.html`] = layout(t, 'home', { image, ...homePage(t, games) });
     for (const game of games) if (game.content) result[`${code}/${game.id}/index.html`] = layout(t, game.id, gamePage(game, t));
-    result[`${code}/imprint/index.html`] = layout(t, 'imprint', imprintPage(t));
-    result[`${code}/privacy/index.html`] = layout(t, 'privacy', privacyPage(t));
+    result[`${code}/imprint/index.html`] = layout(t, 'imprint', { image, ...imprintPage(t) });
+    result[`${code}/privacy/index.html`] = layout(t, 'privacy', { image, ...privacyPage(t) });
   }
   result['index.html'] = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Soft Cap Games</title>

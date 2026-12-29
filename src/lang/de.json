@@ -42,10 +42,7 @@
   "games": {
     "cubicle-survivors": {
       "short": "Feierabend",
-      "title": "Feierabend: Cubicle Survivors",
-      "text": "Halte von 9 bis 17 Uhr durch, gegen lebende Aktenordner, E-Mails und Meetings. Danach will der Chef nur noch kurz mit dir sprechen.",
-      "facts": ["Survivors-Actionspiel", "Allein", "19 Figuren mit eigener Waffe"],
-      "alt": "Großraumbüro von oben: Eine Buchhalterin wehrt sich gegen wütende Haftnotizen, Ordner und einen Drucker."
+      "title": "Feierabend: Cubicle Survivors"
     },
     "not-next-to-kevin": {
       "short": "Nicht neben Kevin",
@@ -53,17 +50,11 @@
     },
     "parzelle-17": {
       "short": "Parzelle 17",
-      "title": "Parzelle 17",
-      "text": "Du übernimmst eine verwilderte Parzelle in der Kolonie „Abendfrieden e. V.“. In sieben Tagen kommt Frau Kowalke zur Begehung, und sie misst die Hecke nach.",
-      "facts": ["Gemütliches Gartenspiel", "Allein", "Eine Woche oder eine ganze Saison"],
-      "alt": "Schrebergarten mit Laube, Gemüsebeet, Hecke mit Messlatte und Frau Kowalke am Zaun."
+      "title": "Parzelle 17"
     },
     "ministry-of-everything": {
       "short": "Amt für Alles",
-      "title": "Amt für Alles",
-      "text": "Eine Person sitzt am Schalter und sieht, wer da steht. Die anderen kennen die Vorschriften. Richtig stempeln könnt ihr nur, wenn ihr miteinander redet.",
-      "facts": ["Kooperatives Partyspiel", "2 bis 4 Personen, jede am eigenen Gerät", "Früher Prototyp"],
-      "alt": "Amtsstube mit Wanduhr: Am Schalter stehen eine Hexe mit Blumenkranz und ein Huhn."
+      "title": "Amt für Alles"
     },
     "quadrant-reign": {
       "short": "Quadrant Reign",
@@ -75,10 +66,7 @@
     "forge-table": {
       "short": "Forge Table",
       "title": "Forge Table",
-      "text": "Ein Tisch für Sammelkartenspiele mit Freunden, und die freie Engine Forge kennt die Regeln. Einer von euch startet ihn auf dem eigenen Rechner, die anderen öffnen nur einen Link.",
-      "facts": ["Kartenspiel mit eigenen Decks oder als Draft", "Mit Freunden oder gegen die KI", "Zum Selbstbetreiben, für private Runden"],
-      "note": "Inoffizielles Fan-Projekt, von Wizards of the Coast weder genehmigt noch unterstützt.",
-      "alt": "Startseite von Forge Table vor einer Vulkanlandschaft: Deck wählen, dann mit Freunden, gegen die KI oder einen Draft spielen."
+      "note": "Inoffizielles Fan-Projekt, von Wizards of the Coast weder genehmigt noch unterstützt."
     }
   },
   "about": {

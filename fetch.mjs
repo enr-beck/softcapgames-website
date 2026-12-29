@@ -1,5 +1,6 @@
 // Fetches what the games say about themselves into content/: node fetch.mjs
 // Every game with "page" in src/games.json publishes page.json and its pictures under website/, see README.md.
+// "page" is true if that is next to the game, otherwise it is the address of the folder with website/.
 // If anything is missing or wrong, this fails, so nothing is published and the website stays as it is.
 // To try a local build of a game: node fetch.mjs not-next-to-kevin=http://localhost:4175/
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
@@ -83,5 +84,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const root = new URL('./', import.meta.url);
   const local = Object.fromEntries(process.argv.slice(2).map((argument) => argument.split(/=(.*)/)));
   for (const { id, url, page } of JSON.parse(await readFile(new URL('src/games.json', root), 'utf8')))
-    if (page) await fetchGame(id, local[id] ?? url, new URL('content/', root));
+    if (page) await fetchGame(id, local[id] ?? (page === true ? url : page), new URL('content/', root));
 }

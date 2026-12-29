@@ -1,8 +1,8 @@
 [
-  { "id": "cubicle-survivors", "url": "https://cubicle-survivors.softcapgames.com/", "languages": ["de", "en", "es", "fr"], "localImage": false, "size": [1150, 607] },
+  { "id": "cubicle-survivors", "url": "https://cubicle-survivors.softcapgames.com/", "page": true },
   { "id": "not-next-to-kevin", "url": "https://not-next-to-kevin.softcapgames.com/", "page": true },
-  { "id": "parzelle-17", "url": "https://parzelle-17.softcapgames.com/", "languages": ["de", "en"], "localImage": false, "size": [1280, 795] },
-  { "id": "ministry-of-everything", "url": "https://ministry-of-everything.softcapgames.com/", "languages": ["de", "en"], "localImage": false, "size": [682, 494] },
+  { "id": "parzelle-17", "url": "https://parzelle-17.softcapgames.com/", "page": true },
+  { "id": "ministry-of-everything", "url": "https://ministry-of-everything.softcapgames.com/", "page": true },
   { "id": "quadrant-reign", "url": "https://quadrant-reign.5-222-85-223.sslip.io/", "languages": ["de", "en", "fr", "es", "pl", "pt", "tr", "ru"], "localImage": true, "size": [952, 716] },
-  { "id": "forge-table", "url": "https://github.com/enr-beck/forge-table", "selfHosted": true, "languages": ["de", "en"], "localImage": false, "size": [1440, 900] }
+  { "id": "forge-table", "url": "https://github.com/enr-beck/forge-table", "selfHosted": true, "page": "https://raw.githubusercontent.com/enr-beck/forge-table/main/docs/" }
 ]

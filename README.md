@@ -15,7 +15,7 @@ Website of Soft Cap Games: an overview of the games in German and English, with 
 
 What the website says about a game with `page` comes from the game, on its page as well as on the home page. That way it changes together with the game. Only the name stays in `src/lang/`.
 
-The game publishes `website/page.json` and its pictures (WebP) next to itself. `npm run fetch` gets them into `content/`, `checkPage` in `fetch.mjs` describes what has to be in there. CI does so on every change and every night. If something is missing or wrong, the run fails, nothing is published and the website stays as it is.
+The game publishes `website/page.json` and its pictures (WebP) next to itself. Forge Table runs nowhere in public, so its `page` is the address of the folder in its repository instead of `true`. `npm run fetch` gets them into `content/`, `checkPage` in `fetch.mjs` describes what has to be in there. CI does so on every change and every night. If something is missing or wrong, the run fails, nothing is published and the website stays as it is.
 
 | In `page.json` | Content |
 |---|---|
