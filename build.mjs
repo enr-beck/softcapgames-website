@@ -46,11 +46,13 @@ function aboutGame(game, t) {
   return { short, title, note, text: own.text, facts: own.facts, alt, languages: game.content.languages, size: [width, height], image: `images/${game.id}/${file}` };
 }
 const actionOf = (game, t) => (game.selfHosted ? t.project : t.play);
+// Games open in a new tab, the website stays open
+const toGame = (game) => `href="${esc(game.url)}" target="_blank" rel="noopener"`;
 
 // Shows the game that the cap has selected
 function screen(game, t) {
   const text = aboutGame(game, t);
-  return `<div class="screen"><img src="../${text.image}" width="${text.size[0]}" height="${text.size[1]}" alt=""><div aria-live="polite"><strong>${esc(text.short)}</strong><span>${esc(text.facts[0])}</span></div><p><a class="button" href="${esc(game.url)}">${esc(actionOf(game, t))}</a><a class="more" href="#${game.id}">${esc(t.hero.more)}</a></p></div>`;
+  return `<div class="screen"><img src="../${text.image}" width="${text.size[0]}" height="${text.size[1]}" alt=""><div aria-live="polite"><strong>${esc(text.short)}</strong><span>${esc(text.facts[0])}</span></div><p><a class="button" ${toGame(game)}>${esc(actionOf(game, t))}</a><a class="more" href="#${game.id}">${esc(t.hero.more)}</a></p></div>`;
 }
 
 // Texts for src/secret.js, the page does not show them
@@ -67,7 +69,7 @@ function dock(games, t) {
   return `<nav class="dock" aria-label="${esc(t.nav.label)}" inert><div class="wrap">
 <button type="button" class="now" data-action="list" aria-expanded="false" aria-controls="dock-list"><b>${esc(t.games[games[0].id].short)}</b> <span>1/${games.length}</span>${arrow('M4 7L10 13L16 7')}</button>
 <ul id="dock-list">${games.map((game) => `<li><a href="#${game.id}">${esc(t.games[game.id].short)}</a></li>`).join('')}</ul>
-<div class="keys"><span class="pad">${button('previous', t.controls.previous, arrow('M4 13L10 7L16 13'))}${button('next', t.controls.next, arrow('M4 7L10 13L16 7'))}</span>${button('top', t.controls.top, arrow('M10 16V5M5 10L10 5L15 10'))}<a class="play" href="${esc(games[0].url)}" aria-label="${esc(t.controls.play)}" title="${esc(t.controls.play)}">${arrow('M7 4.5L15.5 10L7 15.5Z')}</a></div>
+<div class="keys"><span class="pad">${button('previous', t.controls.previous, arrow('M4 13L10 7L16 13'))}${button('next', t.controls.next, arrow('M4 7L10 13L16 7'))}</span>${button('top', t.controls.top, arrow('M10 16V5M5 10L10 5L15 10'))}<a class="play" ${toGame(games[0])} aria-label="${esc(t.controls.play)}" title="${esc(t.controls.play)}">${arrow('M7 4.5L15.5 10L7 15.5Z')}</a></div>
 </div></nav>`;
 }
 
@@ -80,7 +82,7 @@ function gameBand(game, t, { up = '../', heading = 'h2', more = '' } = {}) {
 <div class="words"><${heading}>${esc(text.title)}</${heading}><p>${esc(text.text)}</p>
 <ul class="facts">${text.facts.map((fact) => `<li>${esc(fact)}</li>`).join('')}</ul>
 <p class="speaks">${esc(t.languagesLabel)}: ${text.languages.map((code) => esc(t.languageNames[code])).join(', ')}</p>${text.note ? `\n<p class="note">${esc(text.note)}</p>` : ''}
-<p class="actions"><a class="button" href="${esc(game.url)}" aria-label="${esc(`${action}: ${text.title}`)}">${esc(action)}</a>${more}</p></div>
+<p class="actions"><a class="button" ${toGame(game)} aria-label="${esc(`${action}: ${text.title}`)}">${esc(action)}</a>${more}</p></div>
 </div></section>`;
 }
 
