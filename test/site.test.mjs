@@ -54,7 +54,7 @@ test('every page shows no missing text', () => {
   for (const [path, html] of Object.entries(built)) assert.doesNotMatch(html, /undefined|\[object/, path);
 });
 
-const tileOf = (html, id) => html.split(`<li class="tile" id="${id}"`)[1].split('</li>')[0];
+const tileOf = (html, id) => html.split(`<li class="tile" id="${id}"`)[1].split('\n<li class="tile"')[0].split('</section>')[0];
 
 test('every game has a tile, its link and its image, featured ones a band as well', () => {
   for (const code of LANGUAGES) {
@@ -90,6 +90,17 @@ test('a tile shows its own picture, or the main one if the game does not have it
   const again = await pages(content);
   writeFileSync(path, JSON.stringify(sample()));
   assert.match(tileOf(again['de/index.html'], 'forge-table'), /class="crop"><img src="..\/images\/forge-table\/text-cards.webp"/);
+});
+
+test('the list says more about every game', () => {
+  for (const code of LANGUAGES) {
+    const t = json(`src/lang/${code}.json`);
+    for (const game of withPage) {
+      const details = tileOf(built[`${code}/index.html`], game.id).split('class="details"')[1] ?? '';
+      assert.ok(details.includes(`About &lt;b&gt;${code}&lt;/b&gt;`), game.id);
+    }
+    for (const label of [t.overview.tiles, t.overview.list]) assert.ok(built[`${code}/index.html`].includes(`aria-label="${label}"`), label);
+  }
 });
 
 test('featured games come first and every game says for whom it is', () => {

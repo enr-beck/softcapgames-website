@@ -41,7 +41,7 @@
   "project": "Projekt auf GitHub",
   "page": { "more": "Mehr zum Spiel", "all": "Alle Spiele", "highlights": "Neu im Spiel", "updated": "Zuletzt aktualisiert am {date}" },
   "viewer": { "label": "Bilder", "open": "Bild groß anzeigen", "close": "Schließen", "previous": "Voriges Bild", "next": "Nächstes Bild" },
-  "overview": { "prototype": "Prototyp", "selfHosted": "Zum Selbstbetreiben", "filter": "Spiele filtern", "everything": "Alle", "alone": "Allein", "together": "Zusammen", "both": "Allein oder zusammen", "count": "{count} Spiele" },
+  "overview": { "prototype": "Prototyp", "selfHosted": "Zum Selbstbetreiben", "filter": "Spiele filtern", "everything": "Alle", "alone": "Allein", "together": "Zusammen", "both": "Allein oder zusammen", "count": "{count} Spiele", "view": "Ansicht", "tiles": "Kacheln", "list": "Liste" },
   "languagesLabel": "Sprachen",
   "languageNames": { "de": "Deutsch", "en": "Englisch", "es": "Spanisch", "fr": "Französisch", "pl": "Polnisch", "pt": "Portugiesisch", "tr": "Türkisch", "ru": "Russisch" },
   "games": {
