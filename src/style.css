@@ -130,7 +130,10 @@ img, svg { display: block; max-width: 100%; }
 .tile.selected { box-shadow: 0 0 0 3px var(--cream), 0 0 0 7px var(--red); }
 .thumb { position: relative; }
 .thumb img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
-/* Part of a picture, always filling the tile */
+/* Part of a picture, always filling the tile: left and top in percent of the picture, and how much it is enlarged */
+#quadrant-reign .crop { --x: 12%; --y: 0%; --width: 208%; }
+#forge-table .crop { --x: 17%; --y: 53%; --width: 250%; }
+#last-line .crop { --x: 1%; --y: 2%; --width: 196%; }
 .thumb { overflow: hidden; }
 .crop { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
 .thumb .crop :is(img, canvas) { position: static; width: var(--width); max-width: none; height: auto; aspect-ratio: auto; transform: translate(calc(-1 * var(--x)), calc(-1 * var(--y))); }

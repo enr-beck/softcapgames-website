@@ -112,15 +112,15 @@ ${part('news', `${highlights.length ? `<h2>${esc(t.page.highlights)}</h2><ul>${h
 }
 
 // The picture of a tile. A whole screen of a game with much text is too small there, so "tile" in src/games.json names another
-// picture under images/ and the part to show: left, top and width in percent. Without that picture, it is the main one.
+// picture under images/. src/style.css has the part to show, because the server allows no styles in the page. Without that
+// picture, it is the main one.
 function thumb(game, text, t) {
   const image = game.tile?.image.replace('{language}', t.code);
   const [folder, file] = image?.split('/') ?? [];
   const pictures = file && game.content ? [game.content[t.code].picture, ...game.content[t.code].screens, ...game.content[t.code].gallery.pictures] : [];
   if (!image || (file && !(folder === game.id && pictures.some((picture) => picture.file === file))))
     return `<img src="../${text.image}" width="${text.size[0]}" height="${text.size[1]}" loading="lazy" alt="">`;
-  const [x, y, width] = game.tile.crop;
-  return `<div class="crop" style="--x:${x}%;--y:${y}%;--width:${(1e4 / width).toFixed(1)}%"><img src="../images/${image}" loading="lazy" alt=""></div>`;
+  return `<div class="crop"><img src="../images/${image}" loading="lazy" alt=""></div>`;
 }
 
 // One tile per game. src/site.js reads from it what the cap and the fixed bar show.

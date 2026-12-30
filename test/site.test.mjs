@@ -40,6 +40,16 @@ test('all languages have the same texts', () => {
   for (const code of LANGUAGES) assert.deepEqual(shape(json(`src/lang/${code}.json`)), shape(json('src/lang/de.json')), code);
 });
 
+// The Content-Security-Policy in deploy/setup.sh blocks them, so they would only be missing on the server
+test('no page has styles or scripts of its own', () => {
+  for (const [path, html] of Object.entries(built)) assert.doesNotMatch(html, /<[^>]+ style=|<style|<script(?![^>]* src=)|<[^>]+ on\w+=/, path);
+});
+
+test('every picture of a tile has the part to show', () => {
+  const css = readFileSync(file('src/style.css'), 'utf8');
+  for (const { id, tile } of games) if (tile) assert.ok(css.includes(`#${id} .crop {`), id);
+});
+
 test('every page shows no missing text', () => {
   for (const [path, html] of Object.entries(built)) assert.doesNotMatch(html, /undefined|\[object/, path);
 });
@@ -79,7 +89,7 @@ test('a tile shows its own picture, or the main one if the game does not have it
   writeFileSync(path, JSON.stringify(own));
   const again = await pages(content);
   writeFileSync(path, JSON.stringify(sample()));
-  assert.match(tileOf(again['de/index.html'], 'forge-table'), /class="crop"[^>]*><img src="..\/images\/forge-table\/text-cards.webp"/);
+  assert.match(tileOf(again['de/index.html'], 'forge-table'), /class="crop"><img src="..\/images\/forge-table\/text-cards.webp"/);
 });
 
 test('featured games come first and every game says for whom it is', () => {

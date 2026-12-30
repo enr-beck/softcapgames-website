@@ -2,10 +2,10 @@
   { "id": "cubicle-survivors", "url": "https://cubicle-survivors.softcapgames.com/", "page": true, "players": ["alone"], "featured": true },
   { "id": "not-next-to-kevin", "url": "https://not-next-to-kevin.softcapgames.com/", "page": true, "players": ["alone"], "featured": true },
   { "id": "parzelle-17", "url": "https://parzelle-17.softcapgames.com/", "page": true, "players": ["alone"], "featured": true },
-  { "id": "quadrant-reign", "url": "https://quadrant-reign.softcapgames.com/", "page": true, "players": ["alone", "together"], "tile": { "image": "quadrant-reign-tile.webp", "crop": [12, 0, 48] } },
+  { "id": "quadrant-reign", "url": "https://quadrant-reign.softcapgames.com/", "page": true, "players": ["alone", "together"], "tile": { "image": "quadrant-reign-tile.webp" } },
   { "id": "ministry-of-everything", "url": "https://ministry-of-everything.softcapgames.com/", "page": true, "players": ["together"] },
-  { "id": "forge-table", "url": "https://github.com/enr-beck/forge-table", "selfHosted": true, "page": "https://raw.githubusercontent.com/enr-beck/forge-table/main/docs/", "players": ["alone", "together"], "tile": { "image": "forge-table/text-cards.webp", "crop": [17, 53, 40] } },
+  { "id": "forge-table", "url": "https://github.com/enr-beck/forge-table", "selfHosted": true, "page": "https://raw.githubusercontent.com/enr-beck/forge-table/main/docs/", "players": ["alone", "together"], "tile": { "image": "forge-table/text-cards.webp" } },
   { "id": "shadow-side", "url": "https://enr-beck.github.io/shadow-side/", "page": true, "prototype": true, "players": ["alone"] },
   { "id": "echo", "url": "https://enr-beck.github.io/echo/", "page": true, "prototype": true, "players": ["alone"] },
-  { "id": "last-line", "url": "https://enr-beck.github.io/last-line/", "page": true, "prototype": true, "players": ["alone"], "tile": { "image": "last-line/game-{language}.webp", "crop": [1, 2, 51] } }
+  { "id": "last-line", "url": "https://enr-beck.github.io/last-line/", "page": true, "prototype": true, "players": ["alone"], "tile": { "image": "last-line/game-{language}.webp" } }
 ]
