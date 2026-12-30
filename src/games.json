@@ -1,11 +1,11 @@
 [
-  { "id": "cubicle-survivors", "url": "https://cubicle-survivors.softcapgames.com/", "page": true },
-  { "id": "not-next-to-kevin", "url": "https://not-next-to-kevin.softcapgames.com/", "page": true },
-  { "id": "parzelle-17", "url": "https://parzelle-17.softcapgames.com/", "page": true },
-  { "id": "ministry-of-everything", "url": "https://ministry-of-everything.softcapgames.com/", "page": true },
-  { "id": "quadrant-reign", "url": "https://quadrant-reign.softcapgames.com/", "page": true },
-  { "id": "forge-table", "url": "https://github.com/enr-beck/forge-table", "selfHosted": true, "page": "https://raw.githubusercontent.com/enr-beck/forge-table/main/docs/" },
-  { "id": "shadow-side", "url": "https://enr-beck.github.io/shadow-side/", "page": true, "prototype": true },
-  { "id": "echo", "url": "https://enr-beck.github.io/echo/", "page": true, "prototype": true },
-  { "id": "last-line", "url": "https://enr-beck.github.io/last-line/", "page": true, "prototype": true }
+  { "id": "cubicle-survivors", "url": "https://cubicle-survivors.softcapgames.com/", "page": true, "players": ["alone"], "featured": true },
+  { "id": "not-next-to-kevin", "url": "https://not-next-to-kevin.softcapgames.com/", "page": true, "players": ["alone"], "featured": true },
+  { "id": "parzelle-17", "url": "https://parzelle-17.softcapgames.com/", "page": true, "players": ["alone"], "featured": true },
+  { "id": "quadrant-reign", "url": "https://quadrant-reign.softcapgames.com/", "page": true, "players": ["alone", "together"] },
+  { "id": "ministry-of-everything", "url": "https://ministry-of-everything.softcapgames.com/", "page": true, "players": ["together"] },
+  { "id": "forge-table", "url": "https://github.com/enr-beck/forge-table", "selfHosted": true, "page": "https://raw.githubusercontent.com/enr-beck/forge-table/main/docs/", "players": ["alone", "together"] },
+  { "id": "shadow-side", "url": "https://enr-beck.github.io/shadow-side/", "page": true, "prototype": true, "players": ["alone"] },
+  { "id": "echo", "url": "https://enr-beck.github.io/echo/", "page": true, "prototype": true, "players": ["alone"] },
+  { "id": "last-line", "url": "https://enr-beck.github.io/last-line/", "page": true, "prototype": true, "players": ["alone"] }
 ]

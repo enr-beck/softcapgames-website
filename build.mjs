@@ -46,13 +46,15 @@ function aboutGame(game, t) {
   return { short, title, note, text: own.text, facts: own.facts, alt, languages: game.content.languages, size: [width, height], image: `images/${game.id}/${file}` };
 }
 const actionOf = (game, t) => (game.selfHosted ? t.project : t.play);
+// A game without a page of its own has only its tile
+const moreOf = (game) => (game.content ? `${game.id}/` : `#${game.id}`);
 // Games open in a new tab, the website stays open
 const toGame = (game) => `href="${esc(game.url)}" target="_blank" rel="noopener"`;
 
 // Shows the game that the cap has selected
 function screen(game, t) {
   const text = aboutGame(game, t);
-  return `<div class="screen"><img src="../${text.image}" width="${text.size[0]}" height="${text.size[1]}" alt=""><div aria-live="polite"><strong>${esc(text.short)}</strong><span>${esc(text.facts[0])}</span></div><p><a class="button" ${toGame(game)}>${esc(actionOf(game, t))}</a><a class="more" href="#${game.id}">${esc(t.hero.more)}</a></p></div>`;
+  return `<div class="screen"><img src="../${text.image}" width="${text.size[0]}" height="${text.size[1]}" alt=""><div aria-live="polite"><strong>${esc(text.short)}</strong><span>${esc(text.facts[0])}</span></div><p><a class="button" ${toGame(game)}>${esc(actionOf(game, t))}</a><a class="more" href="${moreOf(game)}">${esc(t.hero.more)}</a></p></div>`;
 }
 
 // Texts for src/secret.js, the page does not show them
@@ -77,9 +79,9 @@ function dock(games, t) {
 function gameBand(game, t, { up = '../', heading = 'h2', more = '' } = {}) {
   const text = aboutGame(game, t);
   const action = actionOf(game, t);
-  return `<section class="game" id="${game.id}" data-short="${esc(text.short)}"><div class="wrap">
+  return `<section class="game" data-game="${game.id}"><div class="wrap">
 <div class="picture"><img src="${up}${text.image}" width="${text.size[0]}" height="${text.size[1]}"${heading === 'h2' ? ' loading="lazy"' : ''} alt="${esc(text.alt)}"></div>
-<div class="words">${game.prototype ? `<p class="badge-prototype">${esc(t.prototypes.badge)}</p>` : ''}<${heading}>${esc(text.title)}</${heading}><p>${esc(text.text)}</p>
+<div class="words">${game.prototype ? `<p class="badge-prototype">${esc(t.overview.prototype)}</p>` : ''}<${heading}>${esc(text.title)}</${heading}><p>${esc(text.text)}</p>
 <ul class="facts">${text.facts.map((fact) => `<li>${esc(fact)}</li>`).join('')}</ul>
 <p class="speaks">${esc(t.languagesLabel)}: ${text.languages.map((code) => esc(t.languageNames[code])).join(', ')}</p>${text.note ? `\n<p class="note">${esc(text.note)}</p>` : ''}
 <p class="actions"><a class="button" ${toGame(game)} aria-label="${esc(`${action}: ${text.title}`)}">${esc(action)}</a>${more}</p></div>
@@ -109,15 +111,33 @@ ${part('news', `${highlights.length ? `<h2>${esc(t.page.highlights)}</h2><ul>${h
   };
 }
 
-// Introduces the prototypes, which come last in src/games.json
-const workshop = (t) => `<div class="workshop"><div class="wrap"><h2>${esc(t.prototypes.title)}</h2><p>${esc(t.prototypes.text)}</p></div></div>\n`;
+// One tile per game. src/site.js reads from it what the cap and the fixed bar show.
+function tile(game, t) {
+  const text = aboutGame(game, t);
+  const action = actionOf(game, t);
+  const players = t.overview[game.players.length > 1 ? 'both' : game.players[0]];
+  return `<li class="tile" id="${game.id}" data-game="${game.id}" data-players="${game.players.join(' ')}" data-short="${esc(text.short)}" data-kind="${esc(text.facts[0])}" data-url="${esc(game.url)}" data-action-text="${esc(action)}" data-more="${moreOf(game)}">
+<div class="thumb"><img src="../${text.image}" width="${text.size[0]}" height="${text.size[1]}" loading="lazy" alt="">${game.prototype ? `<span class="badge-prototype">${esc(t.overview.prototype)}</span>` : ''}</div>
+<div class="about-tile"><h3><a ${game.content ? `href="${moreOf(game)}"` : toGame(game)}>${esc(text.title)}</a></h3><p>${esc(text.facts[0])}</p><p class="players">${esc(players)}</p></div>
+${game.selfHosted ? '' : `<a class="start" ${toGame(game)} aria-label="${esc(`${action}: ${text.title}`)}" title="${esc(action)}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5L15.5 10L7 15.5Z"/></svg></a>`}</li>`;
+}
+
+// All games. The filter needs src/site.js, without scripts it stays hidden.
+function overview(games, t) {
+  const option = (value, label) => `<button type="button" data-filter="${value}" aria-pressed="${!value}">${esc(label)}</button>`;
+  return `<section class="overview" id="games"><div class="wrap"><div class="overview-head"><h2>${esc(t.page.all)}</h2>
+<div class="filter" role="group" aria-label="${esc(t.overview.filter)}" hidden>${option('', t.overview.everything)}${option('alone', t.overview.alone)}${option('together', t.overview.together)}</div>
+<p class="count" role="status" data-text="${esc(t.overview.count)}">${esc(t.overview.count.replace('{count}', games.length))}</p></div>
+<ul class="tiles">${games.map((game) => tile(game, t)).join('\n')}</ul></div></section>`;
+}
 
 function homePage(t, games) {
-  const firstPrototype = games.find((game) => game.prototype);
+  const featured = games.filter((game) => game.featured);
   return {
     title: t.siteName,
     hero: `<div class="wrap hero"><div class="hero-text"><h1>${esc(t.hero.title)}</h1><p>${esc(t.hero.text)}</p>${screen(games[0], t)}<p class="hint">${esc(t.hero.capHint)}</p></div>${mascot(t, games[0])}</div>`,
-    main: `${dock(games, t)}${games.map((game) => (game === firstPrototype ? workshop(t) : '') + gameBand(game, t, { more: game.content ? pageLink(game, t) : '' })).join('\n')}
+    main: `${dock(games, t)}${featured.map((game) => gameBand(game, t, { more: game.content ? pageLink(game, t) : '' })).join('\n')}
+${overview(games, t)}
 <div class="about" id="about"><div class="wrap"><h2>${esc(t.about.title)}</h2><ul>${t.about.items.map((item) => `<li><h3>${esc(item.title)}</h3><p>${esc(item.text)}</p></li>`).join('')}</ul><a class="button" href="https://github.com/enr-beck">${esc(t.about.source)}</a></div></div>${secret(t)}<script type="module" src="../site.js"></script>`,
   };
 }

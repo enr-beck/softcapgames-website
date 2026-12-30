@@ -4,7 +4,7 @@ Website of Soft Cap Games: an overview of the games in German and English, with 
 
 - `npm run build` fetches the pages of the games and writes the static website to `dist/`, `npm test` checks texts, links and images. There are no dependencies. With `CADDY=<path to caddy>`, the tests also check the server configuration.
 - **Texts:** `src/lang/`, one file per language with the same keys.
-- **Games:** `src/games.json`. When a game moves to its subdomain, only its `url` changes. A game with `selfHosted` leads to its project instead of a playable page. Games with `prototype` are marked as such and come last in the file.
+- **Games:** `src/games.json`. When a game moves to its subdomain, only its `url` changes. A game with `selfHosted` leads to its project instead of a playable page. The order in the file is the order on the website. Games with `featured` get a large band at the top of the home page and come first in the file, two or three are enough. All games are below as tiles, `players` (`alone`, `together` or both) is for the filter. Games with `prototype` are marked as such and come last.
 - **Pages of the games:** A game with `page` in `src/games.json` has a page of its own, see [below](#pages-of-the-games).
 - **Cap and fixed bar:** `src/site.js` makes them one controller for all games in `src/games.json`. A new game needs no change there. The mascot moves as in the intro of the games, the movements are in `src/style.css`.
 - **The code:** a well-known sequence of buttons, on the cap or the keyboard, loads `src/secret.js`. Its drawing of Kevin comes from [not-next-to-kevin](https://github.com/enr-beck/not-next-to-kevin), its font is Pixelify Sans (SIL Open Font License).
@@ -13,7 +13,7 @@ Website of Soft Cap Games: an overview of the games in German and English, with 
 
 ## Pages of the games
 
-What the website says about a game with `page` comes from the game, on its page as well as on the home page. That way it changes together with the game. Only the name stays in `src/lang/`.
+What the website says about a game with `page` comes from the game, on its page as well as on the home page. Its tile shows the first of the `facts`, which should be the genre. That way it changes together with the game. Only the name stays in `src/lang/`.
 
 The game publishes `website/page.json` and its pictures (WebP) next to itself. Forge Table runs nowhere in public, so its `page` is the address of the folder in its repository instead of `true`. `npm run fetch` gets them into `content/`, `checkPage` in `fetch.mjs` describes what has to be in there. CI does so on every change and every night. If something is missing or wrong, the run fails, nothing is published and the website stays as it is.
 
