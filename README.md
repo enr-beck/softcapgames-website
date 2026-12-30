@@ -30,7 +30,7 @@ To try changes to a game, serve its build and name the address: `node fetch.mjs 
 
 ## Publishing
 
-The website runs behind the Caddy of [quadrant-reign](https://github.com/enr-beck/quadrant-reign) on the same server. `www.softcapgames.com` is the main address, `softcapgames.com`, `softcapgames.de` and `www.softcapgames.de` redirect there. Caddy gets the certificates from Let's Encrypt and renews them.
+The website runs behind the Caddy of [quadrant-reign](https://github.com/enr-beck/quadrant-reign) on the same server. [planning/server.md](planning/server.md) describes how the basics of the server could move into this repository. `www.softcapgames.com` is the main address, `softcapgames.com`, `softcapgames.de` and `www.softcapgames.de` redirect there. Caddy gets the certificates from Let's Encrypt and renews them.
 
 Every change on `main` is published once the tests pass (`.github/workflows/ci.yml`), and every night the website is built again. GitHub turns the nightly run off after 60 days without a change in this repository. Then enable it again under Actions → CI. Until the following steps are done, publishing is skipped.
 
