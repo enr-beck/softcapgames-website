@@ -25,7 +25,10 @@
         "parzelle-17": "Parzelle Kevin",
         "ministry-of-everything": "Amt für Kevin",
         "quadrant-reign": "Quadrant Kevin",
-        "forge-table": "Kevins Table"
+        "forge-table": "Kevins Table",
+        "shadow-side": "Kevinseite",
+        "echo": "Kevin, Kevin, Kevin",
+        "last-line": "Kevins letzte Zeile"
       }
     },
     "night": {
@@ -37,6 +40,7 @@
   "play": "Jetzt spielen",
   "project": "Projekt auf GitHub",
   "page": { "more": "Mehr zum Spiel", "all": "Alle Spiele", "highlights": "Neu im Spiel", "updated": "Zuletzt aktualisiert am {date}" },
+  "prototypes": { "badge": "Prototyp", "title": "Frisch aus der Werkstatt", "text": "Diese Spiele sind Prototypen: schon spielbar, aber noch nicht fertig. Hier kann sich noch viel ändern." },
   "languagesLabel": "Sprachen",
   "languageNames": { "de": "Deutsch", "en": "Englisch", "es": "Spanisch", "fr": "Französisch", "pl": "Polnisch", "pt": "Portugiesisch", "tr": "Türkisch", "ru": "Russisch" },
   "games": {
@@ -64,6 +68,18 @@
       "short": "Forge Table",
       "title": "Forge Table",
       "note": "Inoffizielles Fan-Projekt, von Wizards of the Coast weder genehmigt noch unterstützt."
+    },
+    "shadow-side": {
+      "short": "Schattenseite",
+      "title": "Schattenseite"
+    },
+    "echo": {
+      "short": "Echo",
+      "title": "Echo"
+    },
+    "last-line": {
+      "short": "Letzte Zeile",
+      "title": "Letzte Zeile"
     }
   },
   "about": {
@@ -86,7 +102,7 @@
   },
   "privacy": {
     "title": "Datenschutz",
-    "updated": "Stand: 29. Dezember 2026",
+    "updated": "Stand: 30. Dezember 2026",
     "sections": [
       { "title": "Kurz gesagt", "text": "Diese Website setzt keine Cookies, speichert außerhalb der Spiele nichts in deinem Browser und wertet dein Verhalten nicht aus. Verantwortlich ist, wer im Impressum steht." },
       { "title": "Aufruf der Website", "text": "Dein Browser überträgt technisch nötige Daten, vor allem deine IP-Adresse, damit die Seite ausgeliefert werden kann. Der Webserver speichert dazu keine Zugriffsprotokolle. Grundlage ist das berechtigte Interesse an der Auslieferung der Seite (Art. 6 Abs. 1 lit. f DSGVO)." },
@@ -95,7 +111,7 @@
       { "title": "Verbundene Geräte in Amt für Alles", "text": "Wer in Amt für Alles einen Schichtcode eingibt oder am Schalter „Geräte verbinden“ wählt, verbindet sich mit unserem Server. Übertragen werden der Schichtcode, der Stand der Uhr, Ereignisse wie ein Stromausfall, ein zufälliger Schlüssel für den Raum und technisch bedingt deine IP-Adresse. Der Server gibt Uhr und Ereignisse an die anderen Geräte im Raum weiter. Er hält den Raum nur im Arbeitsspeicher und löscht ihn, wenn der Schalter die Schicht verlässt, sonst etwa eine Stunde nach dem Ende seiner Verbindung. Protokolle führt er nicht. Grundlage ist das berechtigte Interesse, das gemeinsame Spiel zu ermöglichen (Art. 6 Abs. 1 lit. f DSGVO)." },
       { "title": "Feierabend: Cubicle Survivors", "text": "Das Spiel unter cubicle-survivors.softcapgames.com liegt auf demselben Server. Es hat eine freiwillige Rangliste, für die dein Name und deine Ergebnisse gespeichert werden, und deshalb einen eigenen Datenschutzhinweis. Du findest ihn auf dem Startbildschirm des Spiels." },
       { "title": "Quadrant Reign", "text": "Das Spiel unter quadrant-reign.softcapgames.com liegt auf demselben Server. Für das Online-Spiel gibt es Konten, deshalb hat es einen eigenen Datenschutzhinweis. Du findest ihn auf der Startseite des Spiels." },
-      { "title": "Andere Spiele und Links", "text": "Schriften und Bilder kommen von diesem Server, beim Lesen dieser Seite wird kein anderer Anbieter aufgerufen. Erst wenn du ein anderes Spiel oder GitHub öffnest, gelten die Datenschutzhinweise der jeweiligen Seite. Die alten Adressen der Spiele liegen bei GitHub Pages, einem Dienst der GitHub Inc. in den USA." },
+      { "title": "Andere Spiele und Links", "text": "Schriften und Bilder kommen von diesem Server, beim Lesen dieser Seite wird kein anderer Anbieter aufgerufen. Erst wenn du ein anderes Spiel oder GitHub öffnest, gelten die Datenschutzhinweise der jeweiligen Seite. Die Prototypen Schattenseite, Echo und Letzte Zeile und die alten Adressen der Spiele liegen bei GitHub Pages, einem Dienst der GitHub Inc. in den USA." },
       { "title": "Deine Rechte", "text": "Du kannst Auskunft, Berichtigung, Löschung, Einschränkung und Übertragung deiner Daten verlangen und der Verarbeitung widersprechen. Schreib dafür an die Adresse im Impressum. Außerdem kannst du dich bei einer Datenschutzbehörde beschweren." }
     ]
   }
