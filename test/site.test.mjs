@@ -140,7 +140,7 @@ test('the cap has every button of the code', () => {
 });
 
 test('internal links lead to existing pages and files', () => {
-  const sources = new Set(['style.css', 'start.js', 'imprint.js', 'site.js']);
+  const sources = new Set(['style.css', 'start.js', 'imprint.js', 'site.js', 'viewer.js']);
   for (const [path, html] of Object.entries(built))
     for (const [, link] of html.matchAll(/(?:href|src)="([^"#:]+)"/g)) {
       const target = new URL(link, `http://x/${path}`).pathname.slice(1).replace(/(^|\/)$/, '$1index.html');
@@ -165,6 +165,17 @@ test('the page of a game shows what the game says, without its HTML', () => {
       for (const text of [`About &lt;b&gt;${code}&lt;/b&gt;`, 'Feature', 'screen.webp', 'style.webp', `Highlight ${code}`, `href="${url}"`, `${code}/${id}/">`]) assert.ok(html.includes(text), text);
       // The day in Germany, not the one in UTC
       assert.ok(html.includes(code === 'de' ? '29. Dezember 2026' : '29 December 2026'));
+    }
+});
+
+test('every picture on the page of a game opens in large, also without scripts', () => {
+  for (const { id } of withPage)
+    for (const code of LANGUAGES) {
+      const html = built[`${code}/${id}/index.html`];
+      const { open } = json(`src/lang/${code}.json`).viewer;
+      for (const name of [`main-${code}`, 'screen', 'style'])
+        assert.ok(html.includes(`<a class="zoom" href="../../images/${id}/${name}.webp" aria-label="${open}: Picture ${name}.webp"><img src="../../images/${id}/${name}.webp"`), `${code}/${id}: ${name}`);
+      assert.ok(html.includes('<dialog class="viewer"') && html.includes('src="../../viewer.js"'), `${code}/${id}`);
     }
 });
 

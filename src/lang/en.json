@@ -40,6 +40,7 @@
   "play": "Play now",
   "project": "Project on GitHub",
   "page": { "more": "More about the game", "all": "All games", "highlights": "New in the game", "updated": "Last updated on {date}" },
+  "viewer": { "label": "Pictures", "open": "Show large picture", "close": "Close", "previous": "Previous picture", "next": "Next picture" },
   "overview": { "prototype": "Prototype", "selfHosted": "Self-hosted", "filter": "Filter games", "everything": "All", "alone": "Alone", "together": "Together", "both": "Alone or together", "count": "{count} games" },
   "languagesLabel": "Languages",
   "languageNames": { "de": "German", "en": "English", "es": "Spanish", "fr": "French", "pl": "Polish", "pt": "Portuguese", "tr": "Turkish", "ru": "Russian" },
