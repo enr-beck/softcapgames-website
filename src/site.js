@@ -1,6 +1,8 @@
 // The cap in the hero and the fixed bar are one controller and share the selected game. All texts and links come from the page.
 const $ = (selector) => document.querySelector(selector);
-const games = [...document.querySelectorAll('.game')];
+const games = [...document.querySelectorAll('.tile')];
+const bands = [...document.querySelectorAll('.game')];
+const overview = $('.overview');
 const links = [...document.querySelectorAll('.dock li a')];
 const [header, screen, dock] = [$('.top'), $('.screen'), $('.dock')];
 let current = 0;
@@ -11,19 +13,18 @@ let locked = 0;
 function select(index) {
   current = (index + games.length) % games.length;
   const game = games[current];
-  const play = game.querySelector('.button');
+  const { short, kind, url, actionText, more } = game.dataset;
   const image = game.querySelector('img');
   if (screen.querySelector('img').src !== image.src) screen.querySelector('img').src = image.src;
-  screen.querySelector('strong').textContent = game.dataset.short;
-  screen.querySelector('span').textContent = game.querySelector('.facts li').textContent;
-  screen.querySelector('.button').textContent = play.textContent;
-  screen.querySelector('.more').hash = game.id;
-  for (const link of [screen.querySelector('.button'), $('.dock .play')]) link.href = play.href;
-  $('.now b').textContent = game.dataset.short;
+  screen.querySelector('strong').textContent = short;
+  screen.querySelector('span').textContent = kind;
+  screen.querySelector('.button').textContent = actionText;
+  screen.querySelector('.more').href = more;
+  for (const link of [screen.querySelector('.button'), $('.dock .play')]) link.href = url;
+  $('.now b').textContent = short;
   $('.now span').textContent = `${current + 1}/${games.length}`;
   links.forEach((link, i) => (i === current ? link.setAttribute('aria-current', 'true') : link.removeAttribute('aria-current')));
-  const list = $('.dock ul');
-  list.scrollLeft = links[current].offsetLeft - list.offsetLeft - (list.clientWidth - links[current].offsetWidth) / 2;
+  games.forEach((tile, i) => tile.classList.toggle('selected', docked && i === current));
 }
 
 function openList(open) {
@@ -37,14 +38,31 @@ function scrollTo(element) {
   element.scrollIntoView();
 }
 
+// The large band of a game, as long as the page has not reached the tiles
+const placeOf = (game) => (overview.getBoundingClientRect().top > innerHeight / 2 && bands.find((band) => band.dataset.game === game.id)) || game;
+
 function step(by) {
   if (!docked) return select(current + by);
-  const next = current + by;
+  let next = current + by;
+  while (games[next]?.hidden) next += by;
   if (next < 0) return scrollTo(header);
   if (next >= games.length) return scrollTo($('#about'));
+  const place = placeOf(games[next]);
   select(next);
-  scrollTo(games[next]);
+  scrollTo(place);
 }
+
+// Shows only the games for playing alone or together. The cap keeps all games.
+const filters = [...document.querySelectorAll('[data-filter]')];
+function filter(value) {
+  for (const button of filters) button.setAttribute('aria-pressed', button.dataset.filter === value);
+  for (const game of games) game.hidden = value !== '' && !game.dataset.players.split(' ').includes(value);
+  const shown = games.filter((game) => !game.hidden);
+  $('.count').textContent = $('.count').dataset.text.replace('{count}', shown.length);
+  if (docked && games[current].hidden) select(games.indexOf(shown[0]));
+}
+for (const button of filters) button.addEventListener('click', () => filter(button.dataset.filter));
+$('.filter').hidden = false;
 
 const actions = {
   previous: () => step(-1),
@@ -93,6 +111,7 @@ for (const control of document.querySelectorAll('[data-action]')) {
 }
 links.forEach((link, i) =>
   link.addEventListener('click', () => {
+    if (games[i].hidden) filter('');
     select(i);
     locked = performance.now() + 1000;
     openList(false);
@@ -102,13 +121,18 @@ document.addEventListener('click', (event) => dock.contains(event.target) || ope
 document.addEventListener('keydown', (event) => event.key === 'Escape' && openList(false));
 
 function update() {
+  const before = docked;
   docked = header.getBoundingClientRect().bottom <= 60;
+  if (docked !== before) select(current);
   dock.classList.toggle('shown', docked);
   dock.inert = !docked;
   if (!docked) return openList(false);
   if (performance.now() < locked) return;
+  // Next to each other, the tiles have no order while scrolling, so there the selected game stays
   const middle = innerHeight / 2;
-  const index = games.findLastIndex((game) => game.getBoundingClientRect().top <= middle);
+  if (overview.getBoundingClientRect().top <= middle) return;
+  const band = bands.findLast((one) => one.getBoundingClientRect().top <= middle);
+  const index = games.findIndex((game) => game.id === band?.dataset.game);
   if (index >= 0 && index !== current) select(index);
 }
 addEventListener('scroll', update, { passive: true });

@@ -74,13 +74,16 @@ function chaos() {
   // The stamp comes down when the game comes into view
   const seen = new IntersectionObserver((entries) => entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add('seen')), { threshold: 0.35 });
   undo.push(() => seen.disconnect());
+  for (const tile of $$('.tile')) write(tile.querySelector('h3 a'), titles[tile.id]);
+  // Only its own game passes the ministry
+  const own = $('#ministry-of-everything .thumb');
+  if (own) add(own, 'span', 'stamp approved', approved);
   for (const game of $$('.game')) {
     const picture = game.querySelector('.picture');
-    write(game.querySelector('h2'), titles[game.id] ?? game.dataset.short);
+    write(game.querySelector('h2'), titles[game.dataset.game]);
     kevin(picture);
-    if (game.id === 'not-next-to-kevin') ['second', 'third'].forEach((place) => kevin(picture, `kevin ${place}`));
-    const own = game.id === 'ministry-of-everything';
-    add(picture, 'span', own ? 'stamp approved' : 'stamp', own ? approved : rejected);
+    if (game.dataset.game === 'not-next-to-kevin') ['second', 'third'].forEach((place) => kevin(picture, `kevin ${place}`));
+    add(picture, 'span', 'stamp', rejected);
     seen.observe(picture);
     undo.push(() => picture.classList.remove('seen'));
   }
@@ -88,9 +91,9 @@ function chaos() {
 
 // Level 2: everything in large pixels, with the sounds that belong to them
 function retro() {
-  for (const image of $$('.game img, .screen img, .logo img')) {
+  for (const image of $$('.game img, .tile img, .screen img, .logo img')) {
     const canvas = document.createElement('canvas');
-    const wide = image.closest('.picture') ? 150 : image.closest('.screen') ? 56 : 106;
+    const wide = image.closest('.picture') ? 150 : image.closest('.thumb') ? 75 : image.closest('.screen') ? 56 : 106;
     const draw = () => {
       if (!image.naturalWidth) return;
       canvas.width = wide;

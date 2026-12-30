@@ -44,16 +44,27 @@ test('every page shows no missing text', () => {
   for (const [path, html] of Object.entries(built)) assert.doesNotMatch(html, /undefined|\[object/, path);
 });
 
-test('every game has a band, its link and its image', () => {
+const tileOf = (html, id) => html.split(`<li class="tile" id="${id}"`)[1].split('</li>')[0];
+
+test('every game has a tile, its link and its image, featured ones a band as well', () => {
   for (const code of LANGUAGES) {
     const html = built[`${code}/index.html`];
     for (const game of games) {
-      assert.ok(html.includes(`id="${game.id}"`) && html.includes(`href="${game.url}"`), game.id);
+      const tile = tileOf(html, game.id);
+      assert.ok(tile.includes(`data-url="${game.url}"`), game.id);
       assert.ok(html.includes(`<li><a href="#${game.id}">`), game.id);
-      if (game.page) assert.ok(html.includes(`src="../images/${game.id}/main-${code}.webp"`) && html.includes(`href="${game.id}/"`), game.id);
+      assert.equal(html.includes(`<section class="game" data-game="${game.id}">`), Boolean(game.featured), game.id);
+      if (game.page) assert.ok(tile.includes(`src="../images/${game.id}/main-${code}.webp"`) && tile.includes(`href="${game.id}/"`), game.id);
       else assert.ok(existsSync(file(`public/images/${game.id}${game.localImage ? `-${code}` : ''}.webp`)), game.id);
     }
   }
+});
+
+test('featured games come first and every game says for whom it is', () => {
+  const count = games.filter((game) => game.featured).length;
+  assert.ok(count > 0 && games.slice(0, count).every((game) => game.featured));
+  for (const { id, players } of games) assert.ok(players?.length > 0 && players.every((one) => ['alone', 'together'].includes(one)), id);
+  for (const [, value] of built['de/index.html'].matchAll(/data-filter="(\w+)"/g)) assert.ok(games.some(({ players }) => players.includes(value)), value);
 });
 
 test('every link to a game opens a new tab', () => {
@@ -65,23 +76,21 @@ test('every link to a game opens a new tab', () => {
 test('Forge Table leads to its project instead of promising to be playable right away', () => {
   for (const code of LANGUAGES) {
     const t = json(`src/lang/${code}.json`);
-    const band = built[`${code}/index.html`].split('id="forge-table"')[1].split('</section>')[0];
-    assert.ok(band.includes(`>${t.project}</a>`) && !band.includes(t.play), code);
-    assert.ok(band.includes(t.games['forge-table'].note), code);
+    const tile = tileOf(built[`${code}/index.html`], 'forge-table');
+    assert.ok(tile.includes(`data-action-text="${t.project}"`) && !tile.includes(t.play), code);
+    const page = built[`${code}/forge-table/index.html`];
+    assert.ok(page.includes(`>${t.project}</a>`) && !page.includes(t.play) && page.includes(t.games['forge-table'].note), code);
   }
 });
 
-test('prototypes come last and are marked on the home page and on their own page', () => {
+test('prototypes come last and are marked on their tile and on their own page', () => {
   const first = games.findIndex((game) => game.prototype);
   assert.ok(first > 0 && games.slice(first).every((game) => game.prototype));
   for (const code of LANGUAGES) {
-    const { badge, title } = json(`src/lang/${code}.json`).prototypes;
-    const html = built[`${code}/index.html`];
-    assert.ok(html.indexOf(title) > html.indexOf(`id="${games[first - 1].id}"`) && html.indexOf(title) < html.indexOf(`id="${games[first].id}"`), code);
+    const { prototype } = json(`src/lang/${code}.json`).overview;
     for (const game of games) {
-      const band = html.split(`id="${game.id}"`)[1].split('</section>')[0];
-      assert.equal(band.includes(`>${badge}</p>`), Boolean(game.prototype), game.id);
-      if (game.page) assert.equal(built[`${code}/${game.id}/index.html`].includes(`>${badge}</p>`), Boolean(game.prototype), game.id);
+      assert.equal(tileOf(built[`${code}/index.html`], game.id).includes(`>${prototype}</span>`), Boolean(game.prototype), game.id);
+      if (game.page) assert.equal(built[`${code}/${game.id}/index.html`].includes(`>${prototype}</p>`), Boolean(game.prototype), game.id);
     }
   }
 });
