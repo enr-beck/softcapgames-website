@@ -26,7 +26,7 @@ const BUTTONS = [
   ['random', 138.5, 69, '#4aa8ff'],
 ];
 
-function mascot(t, first) {
+export function mascot(t, first) {
   const control = (action, shape, press = '', twin = false) =>
     `<a href="#${first.id}" data-action="${action}"${press && ` data-press="${press}"`} ${twin ? 'tabindex="-1" aria-hidden="true"' : `aria-label="${esc(t.controls[action])}"`}><title>${esc(t.controls[action])}</title>${shape}</a>`;
   const cross = `<g class="cross"><path d="${CROSS}" fill="#f4f1ea" stroke="#f4f1ea" stroke-width="3.4" stroke-linejoin="round"/>${ARMS.map(([action, press, area, arrow], i) => control(action, `<path class="arm" d="${area}" fill="transparent"/><path class="arrow" d="${arrow}"/>`, press, i > 1)).join('')}</g>`;
@@ -183,7 +183,10 @@ function privacyPage(t) {
   };
 }
 
-function layout(t, page, { title, description = t.metaDescription, image, hero = '', main }) {
+// Shown where a link to the website is shared, drawn by share/share.mjs. The pages of the games have their own.
+const shareImage = (t) => `images/share-${t.code}.png`;
+
+function layout(t, page, { title, description = t.metaDescription, image = shareImage(t), hero = '', main }) {
   const up = page === 'home' ? '../' : '../../';
   const home = page === 'home' ? '' : '../';
   const path = PAGES[page] ?? `${page}/`;
@@ -198,7 +201,11 @@ function layout(t, page, { title, description = t.metaDescription, image, hero =
 <meta name="theme-color" content="#ffc83d">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
-<meta property="og:image" content="${SITE}/${image}">
+<meta property="og:image" content="${SITE}/${image}">${image === shareImage(t) ? `
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(`${t.siteName}: ${t.hero.title}`)}">
+<meta name="twitter:card" content="summary_large_image">` : ''}
 <link rel="canonical" href="${SITE}/${t.code}/${path}">
 ${LANGUAGES.map((code) => `<link rel="alternate" hreflang="${code}" href="${SITE}/${code}/${path}">`).join('\n')}
 <link rel="icon" href="${up}favicon.svg" type="image/svg+xml">
@@ -226,12 +233,10 @@ export async function pages(content = new URL('content/', root)) {
   const result = {};
   for (const code of LANGUAGES) {
     const t = JSON.parse(await read(`src/lang/${code}.json`));
-    // Shown where a link to the website is shared, the pages of the games have their own
-    const { image } = aboutGame(games[0], t);
-    result[`${code}/index.html`] = layout(t, 'home', { image, ...homePage(t, games) });
+    result[`${code}/index.html`] = layout(t, 'home', homePage(t, games));
     for (const game of games) if (game.content) result[`${code}/${game.id}/index.html`] = layout(t, game.id, gamePage(game, t));
-    result[`${code}/imprint/index.html`] = layout(t, 'imprint', { image, ...imprintPage(t) });
-    result[`${code}/privacy/index.html`] = layout(t, 'privacy', { image, ...privacyPage(t) });
+    result[`${code}/imprint/index.html`] = layout(t, 'imprint', imprintPage(t));
+    result[`${code}/privacy/index.html`] = layout(t, 'privacy', privacyPage(t));
   }
   result['index.html'] = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Soft Cap Games</title>
