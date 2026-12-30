@@ -276,3 +276,10 @@ test('the privacy notice covers the room server of Ministry of Everything', () =
   for (const [code, title] of [['de', 'Verbundene Geräte in Amt für Alles'], ['en', 'Connected devices in Ministry of Everything']])
     assert.ok(built[`${code}/privacy/index.html`].includes(`<h2>${title}</h2>`), code);
 });
+
+test('all pictures in the styles exist', () => {
+  const css = readFileSync(file('src/style.css'), 'utf8');
+  const pictures = [...css.matchAll(/url\((images\/[^)]+)\)/g)];
+  assert.ok(pictures.length);
+  for (const [, path] of pictures) assert.ok(existsSync(file(`public/${path}`)), path);
+});

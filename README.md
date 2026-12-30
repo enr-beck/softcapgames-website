@@ -11,7 +11,7 @@ Website of Soft Cap Games: an overview of the games in German and English, with 
 - **Large pictures:** On the page of a game, `src/viewer.js` shows the pictures on top of the page. Without scripts, a click opens the picture itself.
 - **The code:** a well-known sequence of buttons, on the cap or the keyboard, loads `src/secret.js`. Its drawing of Kevin comes from [not-next-to-kevin](https://github.com/enr-beck/not-next-to-kevin), its font is Pixelify Sans (SIL Open Font License).
 - **Operator details:** not in the repository. The server serves them as `/imprint.json`: `{ "name": "…", "address": ["…"], "email": "…" }`.
-- **Logo and colours** come from [soft-cap-brand](https://github.com/enr-beck/soft-cap-brand), fonts are Fredoka and Nunito (SIL Open Font License). The page and the tile of Ministry of Everything look like the office in the game and also use its fonts Chivo and Courier Prime (same license), under `[data-game="ministry-of-everything"]` in `src/style.css`.
+- **Logo and colours** come from [soft-cap-brand](https://github.com/enr-beck/soft-cap-brand), fonts are Fredoka and Nunito (SIL Open Font License). The page and the tile of Ministry of Everything look like the office in the game and also use its fonts Chivo and Courier Prime (same license), under `[data-game="ministry-of-everything"]` in `src/style.css`. The other games have lettering, a ground and bullets of their own there too, with fonts of the same license and `mark-*.svg` and `pattern-*.svg` in `public/images/`. A new game works without them and then has plain ones.
 
 ## Pages of the games
 
