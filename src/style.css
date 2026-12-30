@@ -74,8 +74,6 @@ img, svg { display: block; max-width: 100%; }
 .dock svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .dock .now { flex: 1; display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 8px; min-height: 48px; text-align: left; }
 .dock .now b { font-weight: 600; font-size: 1.1rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.dock .now span { grid-row: 2; font-size: .9rem; opacity: .8; }
-.dock .now svg { grid-area: 1 / 2 / span 2; }
 .dock.open .now svg { transform: rotate(180deg); }
 .dock .keys { flex: none; display: flex; align-items: center; gap: 8px; }
 .dock .keys button, .dock .play { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--navy); }

@@ -21,7 +21,6 @@ function select(index) {
   screen.querySelector('.more').href = more;
   for (const link of [screen.querySelector('.button'), $('.dock .play')]) link.href = url;
   $('.now b').textContent = short;
-  $('.now span').textContent = `${current + 1}/${games.length}`;
   links.forEach((link, i) => (i === current ? link.setAttribute('aria-current', 'true') : link.removeAttribute('aria-current')));
   games.forEach((tile, i) => tile.classList.toggle('selected', docked && i === current));
 }

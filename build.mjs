@@ -69,7 +69,7 @@ function dock(sorted, first, t) {
   const button = (action, label, shape) => `<button type="button" class="${action}" data-action="${action}" aria-label="${esc(label)}" title="${esc(label)}">${shape}</button>`;
   const arrow = (d) => `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="${d}"/></svg>`;
   return `<nav class="dock" aria-label="${esc(t.nav.label)}" inert><div class="wrap">
-<button type="button" class="now" data-action="list" aria-expanded="false" aria-controls="dock-list"><b>${esc(t.games[first.id].short)}</b> <span>${sorted.indexOf(first) + 1}/${sorted.length}</span>${arrow('M4 7L10 13L16 7')}</button>
+<button type="button" class="now" data-action="list" aria-expanded="false" aria-controls="dock-list"><b>${esc(t.games[first.id].short)}</b>${arrow('M4 7L10 13L16 7')}</button>
 <ul id="dock-list">${sorted.map((game) => `<li><a href="#${game.id}">${esc(t.games[game.id].short)}</a></li>`).join('')}</ul>
 <div class="keys"><span class="pad">${button('previous', t.controls.previous, arrow('M4 13L10 7L16 13'))}${button('next', t.controls.next, arrow('M4 7L10 13L16 7'))}</span>${button('top', t.controls.top, arrow('M10 16V5M5 10L10 5L15 10'))}<a class="play" ${toGame(first)} aria-label="${esc(t.controls.play)}" title="${esc(t.controls.play)}">${arrow('M7 4.5L15.5 10L7 15.5Z')}</a></div>
 </div></nav>`;
