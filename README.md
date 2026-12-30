@@ -24,7 +24,7 @@ The game publishes `website/page.json` and its pictures (WebP) next to itself. F
 | `format` | `1` |
 | `updated` | time of the newest version, in UTC |
 | `languages` | codes of the languages of the game |
-| `de`, `en` | `text`, `facts`, `features`, `picture`, `screens`, `gallery` and `highlights`, in the language |
+| `de`, `en` | `text`, `facts`, `features`, `picture`, `screens`, `events`, `gallery` and `highlights`, in the language. `events` is optional and looks like `gallery`: a title, a text and pictures of what can happen in the game |
 
 **Update right after publishing:** after publishing, a game starts the workflow CI here, so its page is up to date a few minutes later. The run is then called “Update from cubicle-survivors”, for example. For that, its repository needs the secret `WEBSITE_TOKEN`. Without it, the page is updated at night. By hand: Actions → CI → Run workflow.
 

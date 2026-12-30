@@ -225,6 +225,9 @@ img, svg { display: block; max-width: 100%; }
   & .gallery figure img { border-radius: 0; box-shadow: none; }
   & .gallery figcaption { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 52px; margin: 0; font: var(--typed); }
   & .gallery figcaption::after { content: counter(queue, decimal-leading-zero) / ''; padding: 4px 9px 2px; border-radius: 3px; background: #241a2b; color: #ffd22e; font-size: 1.15rem; }
+  /* What goes wrong, on the yellow of its notices in the game */
+  & .events figure { background: #ffdf5c; }
+  & .events figcaption::after { content: none; }
   & .news ul { gap: 22px; }
   & .news li { padding-top: 18px; }
   & .news h3 { margin: 0 0 8px; padding: 0; border: 0; background: none; color: inherit; box-shadow: none; font-size: 1.3rem; line-height: 1.15; }
