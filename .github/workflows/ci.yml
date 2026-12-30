@@ -2,6 +2,7 @@ name: CI
 
 # Tests every change. On main, the website is then published on the server, see "Publishing" in README.md.
 # Every night, the website is also built again, because the pages of the games come from the games (fetch.mjs).
+# The games also start this workflow themselves after publishing, see "Pages of the games" in README.md.
 # GitHub turns the schedule off after 60 days without a change in this repository: Actions → CI → Enable workflow.
 # Nothing is published until these settings exist (Settings → Secrets and variables → Actions):
 #   variable WEBSITE_HOST         address of the server
