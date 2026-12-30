@@ -4,5 +4,8 @@
   { "id": "parzelle-17", "url": "https://parzelle-17.softcapgames.com/", "page": true },
   { "id": "ministry-of-everything", "url": "https://ministry-of-everything.softcapgames.com/", "page": true },
   { "id": "quadrant-reign", "url": "https://quadrant-reign.5-222-85-223.sslip.io/", "languages": ["de", "en", "fr", "es", "pl", "pt", "tr", "ru"], "localImage": true, "size": [952, 716] },
-  { "id": "forge-table", "url": "https://github.com/enr-beck/forge-table", "selfHosted": true, "page": "https://raw.githubusercontent.com/enr-beck/forge-table/main/docs/" }
+  { "id": "forge-table", "url": "https://github.com/enr-beck/forge-table", "selfHosted": true, "page": "https://raw.githubusercontent.com/enr-beck/forge-table/main/docs/" },
+  { "id": "shadow-side", "url": "https://enr-beck.github.io/shadow-side/", "page": true, "prototype": true },
+  { "id": "echo", "url": "https://enr-beck.github.io/echo/", "page": true, "prototype": true },
+  { "id": "last-line", "url": "https://enr-beck.github.io/last-line/", "page": true, "prototype": true }
 ]

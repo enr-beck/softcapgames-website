@@ -65,6 +65,21 @@ test('Forge Table leads to its project instead of promising to be playable right
   }
 });
 
+test('prototypes come last and are marked on the home page and on their own page', () => {
+  const first = games.findIndex((game) => game.prototype);
+  assert.ok(first > 0 && games.slice(first).every((game) => game.prototype));
+  for (const code of LANGUAGES) {
+    const { badge, title } = json(`src/lang/${code}.json`).prototypes;
+    const html = built[`${code}/index.html`];
+    assert.ok(html.indexOf(title) > html.indexOf(`id="${games[first - 1].id}"`) && html.indexOf(title) < html.indexOf(`id="${games[first].id}"`), code);
+    for (const game of games) {
+      const band = html.split(`id="${game.id}"`)[1].split('</section>')[0];
+      assert.equal(band.includes(`>${badge}</p>`), Boolean(game.prototype), game.id);
+      if (game.page) assert.equal(built[`${code}/${game.id}/index.html`].includes(`>${badge}</p>`), Boolean(game.prototype), game.id);
+    }
+  }
+});
+
 test('every control has a name and a function', () => {
   const script = readFileSync(file('src/site.js'), 'utf8');
   for (const code of LANGUAGES)
