@@ -132,7 +132,7 @@ test('shared links show the picture of the website, or the one of the game on it
     const png = readFileSync(file(`public/images/share-${code}.png`));
     assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
     const imageOf = (path) => built[`${code}/${path}index.html`].match(/property="og:image" content="([^"]+)"/)[1];
-    for (const path of ['', 'imprint/', 'privacy/']) assert.equal(imageOf(path), `https://www.softcapgames.com/images/share-${code}.png`);
+    for (const path of ['', 'contact/', 'imprint/', 'privacy/']) assert.equal(imageOf(path), `https://www.softcapgames.com/images/share-${code}.png`);
     for (const { id } of withPage) assert.equal(imageOf(`${id}/`), `https://www.softcapgames.com/images/${id}/main-${code}.webp`);
   }
 });
@@ -150,7 +150,7 @@ test('the cap has every button of the code', () => {
 });
 
 test('internal links lead to existing pages and files', () => {
-  const sources = new Set(['style.css', 'start.js', 'imprint.js', 'site.js', 'viewer.js']);
+  const sources = new Set(['style.css', 'start.js', 'imprint.js', 'contact.js', 'site.js', 'viewer.js']);
   for (const [path, html] of Object.entries(built))
     for (const [, link] of html.matchAll(/(?:href|src)="([^"#:]+)"/g)) {
       const target = new URL(link, `http://x/${path}`).pathname.slice(1).replace(/(^|\/)$/, '$1index.html');
@@ -237,4 +237,14 @@ test('fetching takes all pictures and changes nothing if one is missing', async 
 test('the privacy notice covers the room server of Ministry of Everything', () => {
   for (const [code, title] of [['de', 'Verbundene Geräte in Amt für Alles'], ['en', 'Connected devices in Ministry of Everything']])
     assert.ok(built[`${code}/privacy/index.html`].includes(`<h2>${title}</h2>`), code);
+});
+
+test('the contact form has a text for every result and a name for every field', () => {
+  const script = readFileSync(file('src/contact.js'), 'utf8');
+  for (const code of LANGUAGES) {
+    const html = built[`${code}/contact/index.html`];
+    for (const state of ['sending', 'sent', 'failed', 'limit', 'invalid']) assert.ok(script.includes(state) && html.includes(` data-${state}="`), `${code}: ${state}`);
+    for (const [, id] of html.matchAll(/<(?:input|textarea) id="([^"]+)"/g)) assert.ok(html.includes(`<label for="${id}">`), `${code}: ${id}`);
+    assert.ok(built[`${code}/index.html`].includes('href="contact/"'), code);
+  }
 });

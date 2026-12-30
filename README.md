@@ -11,6 +11,7 @@ Website of Soft Cap Games: an overview of the games in German and English, with 
 - **Large pictures:** On the page of a game, `src/viewer.js` shows the pictures on top of the page. Without scripts, a click opens the picture itself.
 - **The code:** a well-known sequence of buttons, on the cap or the keyboard, loads `src/secret.js`. Its drawing of Kevin comes from [not-next-to-kevin](https://github.com/enr-beck/not-next-to-kevin), its font is Pixelify Sans (SIL Open Font License).
 - **Operator details:** not in the repository. The server serves them as `/imprint.json`: `{ "name": "…", "address": ["…"], "email": "…" }`.
+- **Contact form:** `src/contact.js` sends it to `contact/contact.mjs`, a small service on the server that passes it on by email. See [below](#contact-form).
 - **Logo and colours** come from [soft-cap-brand](https://github.com/enr-beck/soft-cap-brand), fonts are Fredoka and Nunito (SIL Open Font License).
 
 ## Pages of the games
@@ -50,8 +51,8 @@ Every change on `main` is published once the tests pass (`.github/workflows/ci.y
    ```sh
    ssh-keygen -t ed25519 -N "" -C softcapgames-website-deploy -f deploy_key
    ssh root@<server> mkdir -p /root/website-setup
-   scp deploy/setup.sh deploy_key.pub root@<server>:/root/website-setup/
-   ssh root@<server> bash /root/website-setup/setup.sh /root/website-setup/deploy_key.pub
+   scp deploy/setup.sh contact/contact.mjs deploy_key.pub root@<server>:/root/website-setup/
+   ssh -t root@<server> bash /root/website-setup/setup.sh /root/website-setup/deploy_key.pub
    ```
 
 3. **GitHub**, under Settings → Secrets and variables → Actions:
@@ -65,3 +66,17 @@ Every change on `main` is published once the tests pass (`.github/workflows/ci.y
 4. **First time:** Actions → CI → Run workflow.
 
 `setup.sh` copies the operator details from Quadrant Reign to `/etc/softcapgames/imprint.json` if they are there. If Caddy does not accept the new site, the script restores the previous configuration.
+
+## Contact form
+
+The service only listens on the server itself, Caddy passes `/api/contact` on to it. It stores no messages, accepts five an hour from one sender and 40 in total, and has a hidden field against programs that fill in every form. Without the service, the form says that it did not work and points to the imprint.
+
+`deploy/setup.sh` sets it up and asks for the mail account, which stays in `/etc/softcapgames/contact.json` on the server. With Gmail, that is `smtp.gmail.com` and an app password instead of the normal one. Publishing does not update the service. After a change to `contact/contact.mjs` or `deploy/setup.sh`, and for the first setup on a server that already has the website:
+
+```sh
+scp deploy/setup.sh contact/contact.mjs root@<server>:/root/website-setup/
+ssh -t root@<server> bash /root/website-setup/setup.sh
+```
+
+- **Another mail account:** delete `/etc/softcapgames/contact.json` and run the script again.
+- **Messages do not arrive:** `journalctl -u softcapgames-contact` shows what the mail server says.

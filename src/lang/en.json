@@ -90,9 +90,27 @@
       { "title": "Nothing to install", "text": "A browser is all you need, on a computer or a phone. Only Forge Table has to run on a computer of one of you." },
       { "title": "Nothing to hide", "text": "No tracking, no cookies. The source code is public on GitHub." }
     ],
-    "source": "Source code on GitHub"
+    "source": "Source code on GitHub",
+    "contact": "Write to us"
   },
-  "footer": { "label": "Legal", "imprint": "Imprint", "privacy": "Privacy", "fonts": "Fonts: Fredoka and Nunito (SIL Open Font License)" },
+  "footer": { "label": "Contact and legal", "contact": "Contact", "imprint": "Imprint", "privacy": "Privacy", "fonts": "Fonts: Fredoka and Nunito (SIL Open Font License)" },
+  "contact": {
+    "title": "Contact",
+    "intro": "An idea, a bug, a question or some praise? Write to us.",
+    "message": "Message",
+    "name": "Name (optional)",
+    "email": "Email (optional)",
+    "emailHint": "Only needed if you would like an answer.",
+    "trap": "Please leave empty",
+    "privacy": "What happens with your details is explained here:",
+    "send": "Send message",
+    "sending": "Sending …",
+    "sent": "Thank you, your message has arrived.",
+    "failed": "That did not work just now. Your message is still in the form. Try again later or write to the address in the imprint.",
+    "limit": "Too many messages are coming in right now. Try again in an hour.",
+    "invalid": "Please check your details, above all the email address.",
+    "noscript": "JavaScript is needed to send the form. You can also write to the address in the imprint."
+  },
   "imprint": {
     "title": "Imprint",
     "intro": "Provider of this website:",
@@ -108,6 +126,7 @@
       { "title": "In short", "text": "This website sets no cookies, stores nothing in your browser outside the games and does not analyse what you do. The person named in the imprint is responsible." },
       { "title": "Visiting the website", "text": "Your browser sends data that is technically necessary, above all your IP address, so that the page can be delivered. The web server keeps no access logs. The legal basis is the legitimate interest in delivering the page (Art. 6(1)(f) GDPR)." },
       { "title": "Hosting", "text": "The website is on a server of Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Germany, in a data centre in Finland. Hetzner processes the data on our behalf (Art. 28 GDPR). All connections are encrypted." },
+      { "title": "Contact form", "text": "If you write to us with the form, we receive your message and, if you enter them, your name and your email address. The server sends everything to our mailbox as an email and does not store it itself. So that nobody abuses the form, it remembers your IP address in memory for up to an hour. We use your details only to deal with your message and delete them as soon as they are no longer needed for that. The legal basis is the legitimate interest in answering messages and preventing abuse (Art. 6(1)(f) GDPR)." },
       { "title": "Not Next to Kevin, Parzelle 17 and Ministry of Everything", "text": "This privacy notice also covers the games at not-next-to-kevin.softcapgames.com, parzelle-17.softcapgames.com and ministry-of-everything.softcapgames.com. They are on the same server. They save your progress and settings only in your browser, along with a copy of the game so that it runs offline. This is necessary for the games to work (Section 25(2) no. 2 of the German TDDDG). Apart from what the next section describes, none of it is sent to us, not even when you move from the old address: your progress is then in a part of the link that your browser does not transmit to any server. If you delete the data of the site in your browser, it is gone." },
       { "title": "Connected devices in Ministry of Everything", "text": "If you enter a shift code in Ministry of Everything, or choose “Connect the devices” at the counter, your device connects to our server. It sends the shift code, your desk in the game, the state of the clock, events such as a power cut, whether a form is in the tube post and which seal a desk puts on it, the result of the shift once it is over (how it ended, the time for each case and the mistakes), the code, settings and seating of the next shift when it is started, a random key for the room or your device and, for technical reasons, your IP address. The server passes the clock, the events, the tube post, the result, the desks that are taken and the next shift on to the devices in the room. It keeps the room only in memory and deletes it when the counter leaves the shift. If the next shift is started for everyone instead, or the counter’s connection breaks, it deletes the room about an hour later. It keeps no logs. The legal basis is the legitimate interest in making it possible to play together (Art. 6(1)(f) GDPR)." },
       { "title": "Feierabend: Cubicle Survivors", "text": "The game at cubicle-survivors.softcapgames.com is on the same server. It has a voluntary leaderboard, which stores your name and your results, and therefore a privacy notice of its own. You can find it on the start screen of the game." },

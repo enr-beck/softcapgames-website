@@ -1,12 +1,13 @@
 // Builds the static website into dist/: node build.mjs
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import { LIMITS } from './contact/contact.mjs';
 
 const root = new URL('./', import.meta.url);
 const read = (path) => readFile(new URL(path, root), 'utf8');
 export const SITE = 'https://www.softcapgames.com';
 export const LANGUAGES = ['de', 'en'];
-const PAGES = { home: '', imprint: 'imprint/', privacy: 'privacy/' };
+const PAGES = { home: '', contact: 'contact/', imprint: 'imprint/', privacy: 'privacy/' };
 const esc = (text) => String(text).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 // The cap is a controller: src/site.js gives the controls their function. Without scripts, they are links to the first game.
@@ -164,7 +165,26 @@ function homePage(t, games) {
     hero: `<div class="wrap hero"><div class="hero-text"><h1>${esc(t.hero.title)}</h1><p>${esc(t.hero.text)}</p>${screen(games[0], t)}<p class="hint">${esc(t.hero.capHint)}</p></div>${mascot(t, games[0])}</div>`,
     main: `${dock(sorted, games[0], t)}${featured.map((game) => gameBand(game, t, { more: game.content ? pageLink(game, t) : '' })).join('\n')}
 ${overview(sorted, t)}
-<div class="about" id="about"><div class="wrap"><h2>${esc(t.about.title)}</h2><ul>${t.about.items.map((item) => `<li><h3>${esc(item.title)}</h3><p>${esc(item.text)}</p></li>`).join('')}</ul><a class="button" href="https://github.com/enr-beck">${esc(t.about.source)}</a></div></div>${secret(t)}<script type="module" src="../site.js"></script>`,
+<div class="about" id="about"><div class="wrap"><h2>${esc(t.about.title)}</h2><ul>${t.about.items.map((item) => `<li><h3>${esc(item.title)}</h3><p>${esc(item.text)}</p></li>`).join('')}</ul><p class="actions"><a class="button" href="https://github.com/enr-beck">${esc(t.about.source)}</a><a class="more" href="contact/">${esc(t.about.contact)}</a></p></div></div>${secret(t)}<script type="module" src="../site.js"></script>`,
+  };
+}
+
+// Needs the service in contact/contact.mjs. The address for the messages is only on the server.
+function contactPage(t) {
+  const { title, intro, name, email, emailHint, message, send, privacy, trap, noscript, ...states } = t.contact;
+  const field = (id, label, input, hint = '') => `<div class="field"><label for="contact-${id}">${esc(label)}</label>${hint && `<p id="contact-${id}-hint">${esc(hint)}</p>`}${input}</div>`;
+  return {
+    title: `${title} – ${t.siteName}`,
+    main: `<div class="legal"><div class="wrap"><h1>${esc(title)}</h1><p>${esc(intro)}</p>
+<form id="contact" class="contact"${Object.entries(states).map(([state, text]) => ` data-${state}="${esc(text)}"`).join('')}>
+${field('message', message, `<textarea id="contact-message" name="message" rows="8" maxlength="${LIMITS.message}" required></textarea>`)}
+${field('name', name, `<input id="contact-name" name="name" maxlength="${LIMITS.name}" autocomplete="name">`)}
+${field('email', email, `<input id="contact-email" name="email" type="email" maxlength="${LIMITS.email}" autocomplete="email" aria-describedby="contact-email-hint">`, emailHint)}
+<div class="trap" aria-hidden="true"><label for="contact-trap">${esc(trap)}</label><input id="contact-trap" name="trap" tabindex="-1" autocomplete="off"></div>
+<p>${esc(privacy)} <a href="../privacy/">${esc(t.footer.privacy)}</a></p>
+<button class="button" disabled>${esc(send)}</button>
+</form>
+<p id="contact-status" role="status" tabindex="-1"></p><noscript>${esc(noscript)}</noscript></div></div><script type="module" src="../../contact.js"></script>`,
   };
 }
 
@@ -219,7 +239,7 @@ ${LANGUAGES.map((code) => `<link rel="alternate" hreflang="${code}" href="${SITE
 <nav class="menu" aria-label="${esc(t.nav.language)}">${languages}</nav></div>${hero}</header>
 <main id="content">${main}</main>
 <footer class="foot"><div class="wrap"><a class="logo" href="${home || './'}"><img src="${up}logo-dark.svg" width="636" height="240" alt="${esc(`${t.siteName}, ${t.nav.home}`)}"></a>
-<nav aria-label="${esc(t.footer.label)}"><a href="${home}imprint/">${esc(t.footer.imprint)}</a><a href="${home}privacy/">${esc(t.footer.privacy)}</a></nav>
+<nav aria-label="${esc(t.footer.label)}"><a href="${home}contact/">${esc(t.footer.contact)}</a><a href="${home}imprint/">${esc(t.footer.imprint)}</a><a href="${home}privacy/">${esc(t.footer.privacy)}</a></nav>
 <small>${esc(t.footer.fonts)}</small></div></footer>
 </body>
 </html>
@@ -235,6 +255,7 @@ export async function pages(content = new URL('content/', root)) {
     const t = JSON.parse(await read(`src/lang/${code}.json`));
     result[`${code}/index.html`] = layout(t, 'home', homePage(t, games));
     for (const game of games) if (game.content) result[`${code}/${game.id}/index.html`] = layout(t, game.id, gamePage(game, t));
+    result[`${code}/contact/index.html`] = layout(t, 'contact', contactPage(t));
     result[`${code}/imprint/index.html`] = layout(t, 'imprint', imprintPage(t));
     result[`${code}/privacy/index.html`] = layout(t, 'privacy', privacyPage(t));
   }
@@ -250,7 +271,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const dist = new URL('dist/', root);
   await rm(dist, { recursive: true, force: true });
   await cp(new URL('public/', root), dist, { recursive: true });
-  for (const file of ['style.css', 'start.js', 'imprint.js', 'site.js', 'viewer.js', 'secret.js', 'secret.css']) await cp(new URL(`src/${file}`, root), new URL(file, dist));
+  for (const file of ['style.css', 'start.js', 'imprint.js', 'contact.js', 'site.js', 'viewer.js', 'secret.js', 'secret.css']) await cp(new URL(`src/${file}`, root), new URL(file, dist));
   for (const { id, page } of JSON.parse(await read('src/games.json')))
     if (page) await cp(new URL(`content/${id}/`, root), new URL(`images/${id}/`, dist), { recursive: true, filter: (file) => !file.endsWith('.json') });
   for (const [path, html] of Object.entries(await pages())) {

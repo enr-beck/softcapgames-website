@@ -31,14 +31,16 @@ test('Caddy serves the website and redirects the other addresses', { skip: !CADD
   writeFileSync(join(work, 'conf/imprint.json'), '{"name":"x"}');
   writeFileSync(join(work, 'conf/secret'), 'secret');
   const site = execFileSync('bash', [fileURLToPath(new URL('../deploy/setup.sh', import.meta.url))], {
-    env: { ...process.env, PRINT: 'site', TEST_WEB_DIR: join(work, 'web'), TEST_CONF_DIR: join(work, 'conf') },
+    env: { ...process.env, PRINT: 'site', TEST_WEB_DIR: join(work, 'web'), TEST_CONF_DIR: join(work, 'conf'), CONTACT_PORT: '18082' },
     encoding: 'utf8',
   });
   // Only the addresses of the two blocks become plain HTTP on the test port
   const local = site.replace(/^\S.*(?= \{$)/gm, (line) => line.split(', ').map((host) => `http://${host}:${PORT}`).join(', '));
   writeFileSync(join(work, 'Caddyfile'), `{\n\tadmin off\n\tauto_https off\n}\n${local}`);
   const caddy = spawn(CADDY, ['run', '--config', join(work, 'Caddyfile'), '--adapter', 'caddyfile'], { stdio: 'ignore' });
+  const contact = http.createServer((request, response) => response.end(`${request.url} ${request.headers['x-forwarded-for']}`)).listen(18082, '127.0.0.1');
   after(() => {
+    contact.close();
     caddy.kill();
     rmSync(work, { recursive: true, force: true });
   });
@@ -54,6 +56,7 @@ test('Caddy serves the website and redirects the other addresses', { skip: !CADD
   assert.equal((await get(WWW, '/de/')).body, 'german');
   assert.equal((await get(WWW, '/imprint.json')).body, '{"name":"x"}');
   assert.equal((await get(WWW, '/secret')).status, 404);
+  assert.match((await get(WWW, '/api/contact')).body, /^\/api\/contact (127\.0\.0\.1|::1)$/);
   for (const host of ['softcapgames.com', 'softcapgames.de', 'www.softcapgames.de']) {
     const { status, headers } = await get(host, '/de/?a=1');
     assert.deepEqual([status, headers.location], [301, `https://${WWW}/de/?a=1`], host);
