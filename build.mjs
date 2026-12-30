@@ -112,7 +112,9 @@ function gamePage(game, t) {
   const figure = ({ file, width, height, alt, caption }) =>
     `<figure>${zoom(`../../images/${game.id}/${file}`, alt, `<img src="../../images/${game.id}/${file}" width="${width}" height="${height}" loading="lazy" alt="${esc(alt === caption ? '' : alt)}">`, t)}<figcaption>${esc(caption)}</figcaption></figure>`;
   const part = (name, content) => `<section class="${name}"><div class="wrap">${content}</div></section>`;
-  const { features, screens, gallery, highlights } = own;
+  const { features, screens, events, gallery, highlights } = own;
+  const pictures = (name, { title, text, pictures: list }) =>
+    part(name, `<h2>${esc(title)}</h2><p>${esc(text)}</p><div class="pictures${list.every(({ width, height }) => width > height * 1.3) ? ' wide' : ''}">${list.map(figure).join('')}</div>`);
   return {
     title: `${t.games[game.id].title} – ${t.siteName}`,
     description: own.text,
@@ -120,7 +122,8 @@ function gamePage(game, t) {
     main: `<div class="detail" data-game="${game.id}">${gameBand(game, t, { up: '../../', heading: 'h1', more: `<a class="more" href="../">${esc(t.page.all)}</a>` })}
 ${part('features', `<ul>${features.map(({ title, text }) => `<li><h2>${esc(title)}</h2><p>${esc(text)}</p></li>`).join('')}</ul>`)}
 ${screens.length ? part('screens', screens.map(figure).join('')) : ''}
-${gallery.pictures.length ? part('gallery', `<h2>${esc(gallery.title)}</h2><p>${esc(gallery.text)}</p><div class="pictures${gallery.pictures.every(({ width, height }) => width > height * 1.3) ? ' wide' : ''}">${gallery.pictures.map(figure).join('')}</div>`) : ''}
+${events ? pictures('gallery events', events) : ''}
+${gallery.pictures.length ? pictures('gallery', gallery) : ''}
 ${part('news', `${highlights.length ? `<h2>${esc(t.page.highlights)}</h2><ul>${highlights.map(({ time, title, text }) => `<li>${date(time, t)}<h3>${esc(title)}</h3><p>${esc(text)}</p></li>`).join('')}</ul>` : ''}<p class="updated">${updated(game, t)}</p>`)}</div>${viewer(t)}`,
   };
 }

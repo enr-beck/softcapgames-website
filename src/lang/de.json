@@ -93,7 +93,7 @@
     "source": "Quellcode auf GitHub",
     "contact": "Schreib uns"
   },
-  "footer": { "label": "Kontakt und Rechtliches", "contact": "Kontakt", "imprint": "Impressum", "privacy": "Datenschutz", "fonts": "Schriften: Fredoka, Nunito, Chivo und Courier Prime (SIL Open Font License)" },
+  "footer": { "label": "Kontakt und Rechtliches", "contact": "Kontakt", "imprint": "Impressum", "privacy": "Datenschutz", "fonts": "Schriften: Fredoka, Nunito, Chivo, Courier Prime, Alfa Slab One, Barlow Condensed, Caveat Brush, Cinzel und Grenze Gotisch (SIL Open Font License)" },
   "contact": {
     "title": "Kontakt",
     "intro": "Eine Idee, ein Fehler, eine Frage oder ein Lob? Schreib uns.",

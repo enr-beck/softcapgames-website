@@ -210,6 +210,20 @@ test('every picture on the page of a game opens in large, also without scripts',
     }
 });
 
+test('only a game that says what can happen in it has a part about that', async () => {
+  const { id } = withPage[0];
+  const folder = join(mkdtempSync(join(work, 'events-')), 'content');
+  for (const game of withPage) {
+    const page = sample();
+    if (game.id === id) page.de.events = { title: 'Out of <order>', text: 'Oh no', pictures: [{ ...picture('fire.webp'), caption: 'Fire' }] };
+    mkdirSync(join(folder, game.id), { recursive: true });
+    writeFileSync(join(folder, game.id, 'page.json'), JSON.stringify(page));
+  }
+  const html = await pages(pathToFileURL(`${folder}/`));
+  for (const text of ['<section class="gallery events">', 'Out of &lt;order&gt;', 'Oh no', `images/${id}/fire.webp`, '<figcaption>Fire</figcaption>']) assert.ok(html[`de/${id}/index.html`].includes(text), text);
+  assert.ok(!html[`en/${id}/index.html`].includes('gallery events'));
+});
+
 test('an incomplete page of a game is noticed', () => {
   checkPage(sample());
   const none = sample();
@@ -225,6 +239,9 @@ test('an incomplete page of a game is noticed', () => {
     (page) => (page.en.picture.width = '30'),
     (page) => delete page.de.features[0].text,
     (page) => delete page.de.gallery.title,
+    (page) => (page.de.events = { title: 'Events', text: 'Many', pictures: [] }),
+    (page) => (page.de.events = { title: 'Events', pictures: [{ ...picture('event.webp'), caption: 'Event' }] }),
+    (page) => (page.de.events = { title: 'Events', text: 'Many', pictures: [picture('event.webp')] }),
     (page) => delete page.de.highlights,
   ]) {
     const page = sample();
@@ -268,4 +285,11 @@ test('the contact form has a text for every result and a name for every field', 
     for (const [, id] of html.matchAll(/<(?:input|textarea) id="([^"]+)"/g)) assert.ok(html.includes(`<label for="${id}">`), `${code}: ${id}`);
     assert.ok(built[`${code}/index.html`].includes('href="contact/"'), code);
   }
+});
+
+test('all pictures in the styles exist', () => {
+  const css = readFileSync(file('src/style.css'), 'utf8');
+  const pictures = [...css.matchAll(/url\((images\/[^)]+)\)/g)];
+  assert.ok(pictures.length);
+  for (const [, path] of pictures) assert.ok(existsSync(file(`public/${path}`)), path);
 });

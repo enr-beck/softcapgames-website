@@ -12,7 +12,7 @@ Website of Soft Cap Games: an overview of the games in German and English, with 
 - **The code:** a well-known sequence of buttons, on the cap or the keyboard, loads `src/secret.js`. Its drawing of Kevin comes from [not-next-to-kevin](https://github.com/enr-beck/not-next-to-kevin), its font is Pixelify Sans (SIL Open Font License).
 - **Operator details:** not in the repository. The server serves them as `/imprint.json`: `{ "name": "…", "address": ["…"], "email": "…" }`.
 - **Contact form:** `src/contact.js` sends it to `contact/contact.mjs`, a small service on the server that passes it on by email. See [below](#contact-form).
-- **Logo and colours** come from [soft-cap-brand](https://github.com/enr-beck/soft-cap-brand), fonts are Fredoka and Nunito (SIL Open Font License). The page and the tile of Ministry of Everything look like the office in the game and also use its fonts Chivo and Courier Prime (same license), under `[data-game="ministry-of-everything"]` in `src/style.css`.
+- **Logo and colours** come from [soft-cap-brand](https://github.com/enr-beck/soft-cap-brand), fonts are Fredoka and Nunito (SIL Open Font License). The page and the tile of Ministry of Everything look like the office in the game and also use its fonts Chivo and Courier Prime (same license), under `[data-game="ministry-of-everything"]` in `src/style.css`. The other games have lettering, a ground and bullets of their own there too, with fonts of the same license and `mark-*.svg` and `pattern-*.svg` in `public/images/`. A new game works without them and then has plain ones.
 
 ## Pages of the games
 
@@ -25,7 +25,7 @@ The game publishes `website/page.json` and its pictures (WebP) next to itself. F
 | `format` | `1` |
 | `updated` | time of the newest version, in UTC |
 | `languages` | codes of the languages of the game |
-| `de`, `en` | `text`, `facts`, `features`, `picture`, `screens`, `gallery` and `highlights`, in the language |
+| `de`, `en` | `text`, `facts`, `features`, `picture`, `screens`, `events`, `gallery` and `highlights`, in the language. `events` is optional and looks like `gallery`: a title, a text and pictures of what can happen in the game |
 
 **Update right after publishing:** after publishing, a game starts the workflow CI here, so its page is up to date a few minutes later. The run is then called “Update from cubicle-survivors”, for example. For that, its repository needs the secret `WEBSITE_TOKEN`. Without it, the page is updated at night. By hand: Actions → CI → Run workflow.
 

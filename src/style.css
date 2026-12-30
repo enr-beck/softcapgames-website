@@ -2,6 +2,11 @@
 @font-face { font-family: Nunito; src: url(fonts/nunito.woff2) format('woff2'); font-weight: 200 1000; font-display: swap; }
 @font-face { font-family: Chivo; src: url(fonts/chivo.woff2) format('woff2'); font-weight: 900; font-display: swap; }
 @font-face { font-family: 'Courier Prime'; src: url(fonts/courier-prime.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Alfa Slab One'; src: url(fonts/alfa-slab-one.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Barlow Condensed'; src: url(fonts/barlow-condensed.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Caveat Brush'; src: url(fonts/caveat-brush.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: Cinzel; src: url(fonts/cinzel.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Grenze Gotisch'; src: url(fonts/grenze-gotisch.woff2) format('woff2'); font-weight: 700; font-display: swap; }
 :root { color-scheme: light; --navy: #1d2440; --yellow: #ffc83d; --red: #f0563f; --cream: #f4f1ea; }
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; }
@@ -149,7 +154,7 @@ img, svg { display: block; max-width: 100%; }
 /* The link covers the whole tile, only the button to start lies above it */
 .tile h3 a::after { content: ''; position: absolute; inset: 0; border-radius: 20px; }
 .tile h3 a:focus-visible { outline: none; }
-.tile h3 a:focus-visible::after { outline: 3px solid currentColor; outline-offset: -6px; }
+.tile h3 a:focus-visible::after { outline: 3px solid var(--ink); outline-offset: -6px; }
 /* On the level of the button, however long the texts above are */
 .players { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 48px; margin-top: auto; font-weight: 700; }
 .players span { padding: 1px 12px; border: 2px solid currentColor; border-radius: 99px; font: 600 .9rem/1.4 Fredoka, Nunito, system-ui, sans-serif; }
@@ -194,9 +199,58 @@ img, svg { display: block; max-width: 100%; }
 .news time { font-weight: 700; }
 .news li time { display: block; margin-bottom: 4px; font-size: 1rem; }
 
+/* Every game has the lettering, the ground and the bullets of its own look, on its tile, its large band and its page. A heading
+   on a tile must not be turned or moved with a transform, or the link in it no longer covers the tile. */
+[data-game] :is(h1, h2, h3) { font-family: var(--head, Fredoka), Nunito, system-ui, sans-serif; font-weight: var(--weight, 600); }
+.tile[data-game] h3 { align-self: flex-start; font-size: calc(1.4rem * var(--scale, 1)); }
+[data-game] :is(.facts, .details) li::before { width: 18px; height: 18px; margin-top: .2em; border-radius: 0; background: var(--mark, var(--button)) center / contain no-repeat; }
+
+/* The floor of the office and sticky notes */
+[data-game="cubicle-survivors"] { --head: 'Barlow Condensed'; --weight: 700; --scale: 1.15; background-image: linear-gradient(#0f403c 2px, #0000 2px), linear-gradient(90deg, #0f403c 2px, #0000 2px), conic-gradient(#ffffff0d 25%, #0000 0 50%, #ffffff0d 0 75%, #0000 0); background-size: 52px 52px, 52px 52px, 104px 104px; }
+[data-game="cubicle-survivors"] :is(.tile h3, .words h1, .words h2) { padding: .16em .75em .22em .4em; background: linear-gradient(-45deg, #0000 .38em, #c99b1c .38em .76em, #ffd94a .76em); color: #17201f; }
+.tile:is([data-game="cubicle-survivors"], [data-game="parzelle-17"]) h3 { margin-bottom: 5px; }
+[data-game="cubicle-survivors"] :is(.facts, .details) li::before { width: 15px; height: 15px; margin-top: .3em; background: linear-gradient(-45deg, #0000 3px, #0005 3px 6px, var(--note, #ffd94a) 6px); }
+[data-game="cubicle-survivors"] li:nth-child(3n + 2) { --note: #ffb0bd; }
+[data-game="cubicle-survivors"] li:nth-child(3n) { --note: #a5d3f5; }
+
+/* The squared paper is above. A felt pen and ticked boxes */
+[data-game="not-next-to-kevin"] { --head: 'Caveat Brush'; --weight: 400; --scale: 1.2; --mark: url(images/mark-not-next-to-kevin.svg); }
+.tile[data-game="not-next-to-kevin"] h3 { padding-inline: .15em; margin-inline: -.15em; background: linear-gradient(transparent 45%, #ffe94a 45% 92%, transparent 92%); }
+
+/* A meadow, a wooden sign and radishes */
+[data-game="parzelle-17"] { --head: 'Grenze Gotisch'; --weight: 700; --scale: 1.2; --mark: url(images/mark-parzelle-17.svg); background-image: url(images/pattern-parzelle-17.svg); }
+[data-game="parzelle-17"] :is(.tile h3, .words h1, .words h2) { padding: .16em .8em .24em; border: 2px solid #3b2010; border-radius: 6px; background: radial-gradient(circle at .38em 50%, #d9b98c .09em, #0000 .12em), radial-gradient(circle at calc(100% - .38em) 50%, #d9b98c .09em, #0000 .12em), repeating-linear-gradient(#0000 0 .3em, #0002 .3em .36em), #6b3f25; color: #f6c445; }
+
+/* The sky of the galaxy with its quadrants, and small ships */
+[data-game="quadrant-reign"] { --head: ui-monospace, 'Cascadia Mono', 'JetBrains Mono', Consolas, monospace; --weight: 700; --scale: .9; --mark: url(images/mark-quadrant-reign.svg); background-image: radial-gradient(circle, #dcecffb0 1px, #0000 1.6px), radial-gradient(circle, #6fd3ff90 1.2px, #0000 1.8px), linear-gradient(#6fd3ff1c 1px, #0000 1px), linear-gradient(90deg, #6fd3ff1c 1px, #0000 1px); background-position: 17px 23px, 61px 47px, 0 0, 0 0; background-size: 97px 113px, 151px 127px, 64px 64px, 64px 64px; }
+[data-game="quadrant-reign"] :is(.tile h3, .words h1, .words h2) { color: #6fd3ff; letter-spacing: .06em; text-shadow: 0 0 .6em #6fd3ff99; text-transform: uppercase; }
+
+/* The back of a card, gold and cards */
+[data-game="forge-table"] { --head: Cinzel; --weight: 700; background-image: repeating-linear-gradient(45deg, #c9a22724 0 1px, #0000 1px 20px), repeating-linear-gradient(-45deg, #c9a22724 0 1px, #0000 1px 20px); }
+[data-game="forge-table"] :is(.tile h3, .words h1, .words h2) { background: linear-gradient(#fff3c4 15%, #fbe6a0 45%, #c98f2c 85%) text; color: #0000; }
+[data-game="forge-table"] :is(.facts, .details) li::before { width: 12px; height: 16px; margin: .24em 3px 0; border: 2px solid #c9a227; border-radius: 3px; background: linear-gradient(#8d95a3 45%, #e9dcbc 45%); rotate: 8deg; }
+
+/* The curtain of the theatre, stars, and every title casts a shadow */
+[data-game="shadow-side"] { --mark: url(images/mark-shadow-side.svg); background-image: repeating-linear-gradient(90deg, #0000 0, #1b082659 20px, #ffffff12 38px, #0000 56px); }
+[data-game="shadow-side"] :is(.tile h3, .words h1, .words h2) { color: #ffe3a3; text-shadow: .05em .06em #1d0b26, .1em .12em #1d0b26d0, .15em .18em #1d0b2690, .2em .24em #1d0b2650; }
+
+/* The tiles of a room, and echoes that follow behind */
+[data-game="echo"] { background-image: conic-gradient(#f9c3aa 25%, #0000 0 50%, #f9c3aa 0 75%, #0000 0); background-size: 96px 96px; }
+[data-game="echo"] :is(.tile h3, .words h1, .words h2) { text-shadow: .13em 0 #e8792d66, .26em 0 #2f9d9440; }
+[data-game="echo"] :is(.facts, .details) li::before { width: 14px; height: 16px; margin: .24em 2px 0; border-radius: 7px 7px 2px 2px; background: radial-gradient(circle at 4.5px 6.5px, #fff 1.7px, #0000 2.1px), radial-gradient(circle at 10px 6.5px, #fff 1.7px, #0000 2.1px), var(--ghost, #1f3fc4); }
+[data-game="echo"] li:nth-child(3n + 2) { --ghost: #d9651a; }
+[data-game="echo"] li:nth-child(3n) { --ghost: #23857d; }
+
+/* Printed dots, wooden letters and the line below a word */
+[data-game="last-line"] { --head: 'Alfa Slab One'; --weight: 400; --scale: .95; background-image: radial-gradient(circle, var(--dots, #f8ecd012) 1.8px, #0000 2.3px), radial-gradient(circle, var(--dots, #f8ecd012) 1.8px, #0000 2.3px); background-position: 0 0, 7px 7px; background-size: 14px 14px; }
+.tile[data-game="last-line"] { --dots: #1b17131c; }
+[data-game="last-line"] :is(.tile h3, .words h1, .words h2) { padding-bottom: .14em; border-bottom: .12em solid; }
+[data-game="last-line"] ul { counter-reset: letter; }
+[data-game="last-line"] :is(.facts, .details) li::before { counter-increment: letter; content: counter(letter, upper-alpha) / ''; border-radius: 3px; background: #f1efe9; box-shadow: 0 0 0 1px #1b1713, 1.5px 2.5px #1b1713; color: #1b1713; font: 400 12px/18px 'Alfa Slab One', Georgia, serif; text-align: center; }
+
 /* Ministry of Everything looks like the office in the game: a sign, papers on a cork board, the wood of the counter. Paper, cork
    and wood have the colours of its start screen. The numbers of the gallery are only decoration and not read out. */
-[data-game="ministry-of-everything"] { --paper: #fffaf2; --stamp: #b3182b; --typed: 700 1.05rem/1.35 'Courier Prime', monospace; }
+[data-game="ministry-of-everything"] { background-image: url(images/pattern-ministry-of-everything.svg); --paper: #fffaf2; --stamp: #b3182b; --typed: 700 1.05rem/1.35 'Courier Prime', monospace; }
 [data-game="ministry-of-everything"] :is(h1, h2, h3) { font-family: Chivo, Nunito, system-ui, sans-serif; font-weight: 900; }
 [data-game="ministry-of-everything"] :is(h1, h3) { justify-self: start; align-self: flex-start; border: 2px solid #fff; border-radius: 6px; background: var(--button); color: #fff; box-shadow: 0 0 0 4px var(--button); }
 [data-game="ministry-of-everything"] h1 { margin: 4px 4px 8px; padding: .22em .5em .28em; }
@@ -225,6 +279,9 @@ img, svg { display: block; max-width: 100%; }
   & .gallery figure img { border-radius: 0; box-shadow: none; }
   & .gallery figcaption { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 52px; margin: 0; font: var(--typed); }
   & .gallery figcaption::after { content: counter(queue, decimal-leading-zero) / ''; padding: 4px 9px 2px; border-radius: 3px; background: #241a2b; color: #ffd22e; font-size: 1.15rem; }
+  /* What goes wrong, on the yellow of its notices in the game */
+  & .events figure { background: #ffdf5c; }
+  & .events figcaption::after { content: none; }
   & .news ul { gap: 22px; }
   & .news li { padding-top: 18px; }
   & .news h3 { margin: 0 0 8px; padding: 0; border: 0; background: none; color: inherit; box-shadow: none; font-size: 1.3rem; line-height: 1.15; }
@@ -323,7 +380,7 @@ html:has(.viewer[open]) { overflow: hidden; }
   .crop { position: absolute; inset: 0 auto 0 0; }
   .players { min-height: 0; margin-top: 0; }
   .about-tile { justify-content: center; padding: 12px 68px 12px 14px; gap: 2px; font-size: 1rem; }
-  .tile h3 { font-size: 1.2rem; }
+  .tile[data-game] h3 { font-size: calc(1.2rem * var(--scale, 1)); }
   .start { right: 12px; bottom: calc(50% - 24px); }
   .switch button { padding: 0 16px; }
 }
