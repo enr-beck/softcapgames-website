@@ -111,14 +111,27 @@ ${part('news', `${highlights.length ? `<h2>${esc(t.page.highlights)}</h2><ul>${h
   };
 }
 
+// The picture of a tile. A whole screen of a game with much text is too small there, so "tile" in src/games.json names another
+// picture under images/ and the part to show: left, top and width in percent. Without that picture, it is the main one.
+function thumb(game, text, t) {
+  const image = game.tile?.image.replace('{language}', t.code);
+  const [folder, file] = image?.split('/') ?? [];
+  const pictures = file && game.content ? [game.content[t.code].picture, ...game.content[t.code].screens, ...game.content[t.code].gallery.pictures] : [];
+  if (!image || (file && !(folder === game.id && pictures.some((picture) => picture.file === file))))
+    return `<img src="../${text.image}" width="${text.size[0]}" height="${text.size[1]}" loading="lazy" alt="">`;
+  const [x, y, width] = game.tile.crop;
+  return `<div class="crop" style="--x:${x}%;--y:${y}%;--width:${(1e4 / width).toFixed(1)}%"><img src="../images/${image}" loading="lazy" alt=""></div>`;
+}
+
 // One tile per game. src/site.js reads from it what the cap and the fixed bar show.
 function tile(game, t) {
   const text = aboutGame(game, t);
   const action = actionOf(game, t);
   const players = t.overview[game.players.length > 1 ? 'both' : game.players[0]];
-  return `<li class="tile" id="${game.id}" data-game="${game.id}" data-players="${game.players.join(' ')}" data-short="${esc(text.short)}" data-kind="${esc(text.facts[0])}" data-url="${esc(game.url)}" data-action-text="${esc(action)}" data-more="${moreOf(game)}">
-<div class="thumb"><img src="../${text.image}" width="${text.size[0]}" height="${text.size[1]}" loading="lazy" alt="">${game.prototype ? `<span class="badge-prototype">${esc(t.overview.prototype)}</span>` : ''}</div>
-<div class="about-tile"><h3><a ${game.content ? `href="${moreOf(game)}"` : toGame(game)}>${esc(text.title)}</a></h3><p>${esc(text.facts[0])}</p><p class="players">${esc(players)}</p></div>
+  const hint = game.prototype ? t.overview.prototype : game.selfHosted && t.overview.selfHosted;
+  return `<li class="tile" id="${game.id}" data-game="${game.id}" data-players="${game.players.join(' ')}" data-short="${esc(text.short)}" data-kind="${esc(text.facts[0])}" data-url="${esc(game.url)}" data-action-text="${esc(action)}" data-more="${moreOf(game)}" data-image="../${text.image}">
+<div class="thumb">${thumb(game, text, t)}</div>
+<div class="about-tile"><h3><a ${game.content ? `href="${moreOf(game)}"` : toGame(game)}>${esc(text.title)}</a></h3><p>${esc(text.facts[0])}</p><p class="players">${esc(players)}${hint ? ` <span${game.prototype ? ' class="badge-prototype"' : ''}>${esc(hint)}</span>` : ''}</p></div>
 ${game.selfHosted ? '' : `<a class="start" ${toGame(game)} aria-label="${esc(`${action}: ${text.title}`)}" title="${esc(action)}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5L15.5 10L7 15.5Z"/></svg></a>`}</li>`;
 }
 
