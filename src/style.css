@@ -101,6 +101,15 @@ img, svg { display: block; max-width: 100%; }
 #ministry-of-everything, [data-game="ministry-of-everything"] { --ground: #fbd3d7; --ink: #4a1712; --button: #752a20; --button-ink: #fff6f0; }
 #quadrant-reign, [data-game="quadrant-reign"] { --ground: #0a1122; --ink: #dcecff; --button: #6fd3ff; --button-ink: #06121f; }
 #forge-table, [data-game="forge-table"] { --ground: #15120e; --ink: #efe7d8; --button: #c9a227; --button-ink: #1a1308; }
+#shadow-side, [data-game="shadow-side"] { --ground: #43204f; --ink: #ffeed2; --button: #ffc861; --button-ink: #3a1a45; }
+#echo, [data-game="echo"] { --ground: #ffd9c7; --ink: #3d0c12; --button: #1f3fc4; --button-ink: #fff; }
+#last-line, [data-game="last-line"] { --ground: #1b1713; --ink: #f8ecd0; --button: #f2b51d; --button-ink: #1b1713; }
+
+/* Prototypes come last, below a line of their own */
+.workshop { padding-block: clamp(40px, 5vw, 64px); }
+.workshop .wrap { display: grid; gap: 14px; }
+.workshop p { max-width: 44rem; font-size: 1.15rem; }
+.words .badge-prototype { padding: 4px 16px; border: 2px dashed currentColor; border-radius: 99px; font: 600 1rem/1.4 Fredoka, Nunito, system-ui, sans-serif; }
 
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; }
 .actions .more { display: grid; place-items: center; min-height: 44px; font-weight: 700; }

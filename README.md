@@ -4,7 +4,7 @@ Website of Soft Cap Games: an overview of the games in German and English, with 
 
 - `npm run build` fetches the pages of the games and writes the static website to `dist/`, `npm test` checks texts, links and images. There are no dependencies. With `CADDY=<path to caddy>`, the tests also check the server configuration.
 - **Texts:** `src/lang/`, one file per language with the same keys.
-- **Games:** `src/games.json`. When a game moves to its subdomain, only its `url` changes. A game with `selfHosted` leads to its project instead of a playable page.
+- **Games:** `src/games.json`. When a game moves to its subdomain, only its `url` changes. A game with `selfHosted` leads to its project instead of a playable page. Games with `prototype` are marked as such and come last in the file.
 - **Pages of the games:** A game with `page` in `src/games.json` has a page of its own, see [below](#pages-of-the-games).
 - **Cap and fixed bar:** `src/site.js` makes them one controller for all games in `src/games.json`. A new game needs no change there. The mascot moves as in the intro of the games, the movements are in `src/style.css`.
 - **The code:** a well-known sequence of buttons, on the cap or the keyboard, loads `src/secret.js`. Its drawing of Kevin comes from [not-next-to-kevin](https://github.com/enr-beck/not-next-to-kevin), its font is Pixelify Sans (SIL Open Font License).

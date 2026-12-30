@@ -79,7 +79,7 @@ function gameBand(game, t, { up = '../', heading = 'h2', more = '' } = {}) {
   const action = actionOf(game, t);
   return `<section class="game" id="${game.id}" data-short="${esc(text.short)}"><div class="wrap">
 <div class="picture"><img src="${up}${text.image}" width="${text.size[0]}" height="${text.size[1]}"${heading === 'h2' ? ' loading="lazy"' : ''} alt="${esc(text.alt)}"></div>
-<div class="words"><${heading}>${esc(text.title)}</${heading}><p>${esc(text.text)}</p>
+<div class="words">${game.prototype ? `<p class="badge-prototype">${esc(t.prototypes.badge)}</p>` : ''}<${heading}>${esc(text.title)}</${heading}><p>${esc(text.text)}</p>
 <ul class="facts">${text.facts.map((fact) => `<li>${esc(fact)}</li>`).join('')}</ul>
 <p class="speaks">${esc(t.languagesLabel)}: ${text.languages.map((code) => esc(t.languageNames[code])).join(', ')}</p>${text.note ? `\n<p class="note">${esc(text.note)}</p>` : ''}
 <p class="actions"><a class="button" ${toGame(game)} aria-label="${esc(`${action}: ${text.title}`)}">${esc(action)}</a>${more}</p></div>
@@ -109,11 +109,15 @@ ${part('news', `${highlights.length ? `<h2>${esc(t.page.highlights)}</h2><ul>${h
   };
 }
 
+// Introduces the prototypes, which come last in src/games.json
+const workshop = (t) => `<div class="workshop"><div class="wrap"><h2>${esc(t.prototypes.title)}</h2><p>${esc(t.prototypes.text)}</p></div></div>\n`;
+
 function homePage(t, games) {
+  const firstPrototype = games.find((game) => game.prototype);
   return {
     title: t.siteName,
     hero: `<div class="wrap hero"><div class="hero-text"><h1>${esc(t.hero.title)}</h1><p>${esc(t.hero.text)}</p>${screen(games[0], t)}<p class="hint">${esc(t.hero.capHint)}</p></div>${mascot(t, games[0])}</div>`,
-    main: `${dock(games, t)}${games.map((game) => gameBand(game, t, { more: game.content ? pageLink(game, t) : '' })).join('\n')}
+    main: `${dock(games, t)}${games.map((game) => (game === firstPrototype ? workshop(t) : '') + gameBand(game, t, { more: game.content ? pageLink(game, t) : '' })).join('\n')}
 <div class="about" id="about"><div class="wrap"><h2>${esc(t.about.title)}</h2><ul>${t.about.items.map((item) => `<li><h3>${esc(item.title)}</h3><p>${esc(item.text)}</p></li>`).join('')}</ul><a class="button" href="https://github.com/enr-beck">${esc(t.about.source)}</a></div></div>${secret(t)}<script type="module" src="../site.js"></script>`,
   };
 }
