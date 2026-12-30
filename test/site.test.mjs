@@ -56,6 +56,12 @@ test('every game has a band, its link and its image', () => {
   }
 });
 
+test('every link to a game opens a new tab', () => {
+  for (const [path, html] of Object.entries(built))
+    for (const [link] of html.matchAll(/<a [^>]*>/g))
+      if (games.some(({ url }) => link.includes(`href="${url}"`))) assert.match(link, / target="_blank"/, `${path}: ${link}`);
+});
+
 test('Forge Table leads to its project instead of promising to be playable right away', () => {
   for (const code of LANGUAGES) {
     const t = json(`src/lang/${code}.json`);
