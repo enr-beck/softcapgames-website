@@ -10,7 +10,7 @@ import { LANGUAGES } from './build.mjs';
 const MAX_SIZE = 2_000_000;
 
 export function picturesOf(page) {
-  return LANGUAGES.flatMap((code) => [page[code].picture, ...page[code].screens, ...page[code].gallery.pictures]);
+  return LANGUAGES.flatMap((code) => [page[code].picture, ...page[code].screens, ...(page[code].events?.pictures ?? []), ...page[code].gallery.pictures]);
 }
 
 // Throws if the page cannot be shown
@@ -38,11 +38,12 @@ export function checkPage(page) {
     for (const fact of list(t.facts, `${code}.facts`)) need(isText(fact), `${code}.facts has an empty entry`);
     for (const { title, text } of list(t.features, `${code}.features`)) need(isText(title) && isText(text), `${code}.features has an incomplete entry`);
     picture(t.picture, `${code}.picture`);
-    for (const shot of [...list(t.screens, `${code}.screens`, 0), ...list(t.gallery?.pictures, `${code}.gallery`, 0)]) {
+    for (const shot of [...list(t.screens, `${code}.screens`, 0), ...(t.events ? list(t.events.pictures, `${code}.events`) : []), ...list(t.gallery?.pictures, `${code}.gallery`, 0)]) {
       picture(shot, `${code}: ${shot?.file}`);
       need(isText(shot.caption), `${code}: ${shot.file} has no caption`);
     }
     need(!t.gallery.pictures.length || (isText(t.gallery.title) && isText(t.gallery.text)), `${code}.gallery has no title or text`);
+    need(!t.events || (isText(t.events.title) && isText(t.events.text)), `${code}.events has no title or text`);
     for (const { time, title, text } of list(t.highlights, `${code}.highlights`, 0)) need(isTime(time) && isText(title) && isText(text), `${code}.highlights has an incomplete entry`);
   }
   return page;
