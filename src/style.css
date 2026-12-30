@@ -130,15 +130,22 @@ img, svg { display: block; max-width: 100%; }
 .tile.selected { box-shadow: 0 0 0 3px var(--cream), 0 0 0 7px var(--red); }
 .thumb { position: relative; }
 .thumb img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
-.thumb .badge-prototype { position: absolute; left: 12px; top: 12px; background: var(--ground); font-size: .9rem; padding: 2px 12px; }
-.about-tile { flex: 1; display: grid; align-content: start; gap: 4px; padding: 18px 76px 20px 20px; line-height: 1.35; }
+/* Part of a picture, always filling the tile */
+.thumb { overflow: hidden; }
+.crop { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
+.thumb .crop :is(img, canvas) { position: static; width: var(--width); max-width: none; height: auto; aspect-ratio: auto; transform: translate(calc(-1 * var(--x)), calc(-1 * var(--y))); }
+.about-tile { flex: 1; display: flex; flex-direction: column; gap: 4px; padding: 18px 76px 18px 20px; line-height: 1.35; }
+.tile:not(:has(.start)) .about-tile { padding-right: 14px; }
 .tile h3 { font-size: 1.4rem; font-weight: 600; line-height: 1.15; }
 .tile h3 a { text-decoration: none; }
 /* The link covers the whole tile, only the button to start lies above it */
 .tile h3 a::after { content: ''; position: absolute; inset: 0; border-radius: 20px; }
 .tile h3 a:focus-visible { outline: none; }
 .tile h3 a:focus-visible::after { outline: 3px solid currentColor; outline-offset: -6px; }
-.players { font-weight: 700; }
+/* On the level of the button, however long the texts above are */
+.players { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 48px; margin-top: auto; font-weight: 700; }
+.players span { padding: 1px 12px; border: 2px solid currentColor; border-radius: 99px; font: 600 .9rem/1.4 Fredoka, Nunito, system-ui, sans-serif; }
+.players .badge-prototype { border-style: dashed; }
 .start { position: absolute; right: 16px; bottom: 18px; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--button); color: var(--button-ink); transition: transform .15s; }
 .start:hover { transform: scale(1.1); }
 .start svg { width: 24px; fill: currentColor; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
@@ -200,11 +207,13 @@ img, svg { display: block; max-width: 100%; }
   .tiles { gap: 12px; }
   .tile { display: grid; grid-template-columns: 116px minmax(0, 1fr); min-height: 116px; }
   .thumb img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
-  .thumb .badge-prototype { left: 6px; top: 6px; padding: 1px 8px; font-size: .8rem; }
-  .about-tile { align-content: center; padding: 12px 68px 12px 14px; gap: 2px; font-size: 1rem; }
+  .crop { position: absolute; inset: 0 auto 0 0; }
+  .players { min-height: 0; margin-top: 0; }
+  .about-tile { justify-content: center; padding: 12px 68px 12px 14px; gap: 2px; font-size: 1rem; }
   .tile h3 { font-size: 1.2rem; }
   .start { right: 12px; bottom: calc(50% - 24px); }
   .filter button { padding: 0 16px; }
 }
+@media (max-width: 380px) { .tile { grid-template-columns: 84px minmax(0, 1fr); } .about-tile { padding: 12px 58px 12px 12px; } .start { right: 8px; bottom: calc(50% - 22px); width: 44px; height: 44px; } }
 @media (max-width: 460px) { .bar .logo img { width: 142px; } .menu a { padding: 0 9px; } .screen { grid-template-columns: 104px minmax(0, 1fr); column-gap: 14px; } .screen img { grid-row: auto; height: 76px; } .screen p { grid-column: 1 / -1; } .hero-text { gap: 16px; } .dock .keys .top { display: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } .figure, .cap, .hand, .eye { animation: none !important; } }

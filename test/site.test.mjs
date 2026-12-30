@@ -54,7 +54,7 @@ test('every game has a tile, its link and its image, featured ones a band as wel
       assert.ok(tile.includes(`data-url="${game.url}"`), game.id);
       assert.ok(html.includes(`<li><a href="#${game.id}">`), game.id);
       assert.equal(html.includes(`<section class="game" data-game="${game.id}">`), Boolean(game.featured), game.id);
-      if (game.page) assert.ok(tile.includes(`src="../images/${game.id}/main-${code}.webp"`) && tile.includes(`href="${game.id}/"`), game.id);
+      if (game.page) assert.ok(tile.includes(`data-image="../images/${game.id}/main-${code}.webp"`) && tile.includes(`href="${game.id}/"`), game.id);
       else assert.ok(existsSync(file(`public/images/${game.id}${game.localImage ? `-${code}` : ''}.webp`)), game.id);
     }
   }
@@ -67,6 +67,19 @@ test('all games are in alphabetical order, in the tiles and in the fixed bar', (
     const sorted = games.map(({ id }) => id).sort((a, b) => t.games[a].title.localeCompare(t.games[b].title, code));
     for (const pattern of [/<li class="tile" id="([^"]+)"/g, /<li><a href="#([^"]+)">/g]) assert.deepEqual([...html.matchAll(pattern)].map(([, id]) => id), sorted, code);
   }
+});
+
+test('a tile shows its own picture, or the main one if the game does not have it', async () => {
+  const [forge, reign] = ['forge-table', 'quadrant-reign'].map((id) => tileOf(built['de/index.html'], id));
+  assert.ok(reign.includes('src="../images/quadrant-reign-tile.webp"'));
+  assert.ok(forge.includes('src="../images/forge-table/main-de.webp"'));
+  const own = sample();
+  own.de.gallery.pictures[0].file = 'text-cards.webp';
+  const path = join(work, 'forge-table/page.json');
+  writeFileSync(path, JSON.stringify(own));
+  const again = await pages(content);
+  writeFileSync(path, JSON.stringify(sample()));
+  assert.match(tileOf(again['de/index.html'], 'forge-table'), /class="crop"[^>]*><img src="..\/images\/forge-table\/text-cards.webp"/);
 });
 
 test('featured games come first and every game says for whom it is', () => {

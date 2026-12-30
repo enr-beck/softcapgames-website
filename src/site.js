@@ -13,9 +13,8 @@ let locked = 0;
 function select(index) {
   current = (index + games.length) % games.length;
   const game = games[current];
-  const { short, kind, url, actionText, more } = game.dataset;
-  const image = game.querySelector('img');
-  if (screen.querySelector('img').src !== image.src) screen.querySelector('img').src = image.src;
+  const { short, kind, url, actionText, more, image } = game.dataset;
+  if (screen.querySelector('img').getAttribute('src') !== image) screen.querySelector('img').src = image;
   screen.querySelector('strong').textContent = short;
   screen.querySelector('span').textContent = kind;
   screen.querySelector('.button').textContent = actionText;
