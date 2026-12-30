@@ -16,7 +16,7 @@ Website of Soft Cap Games: an overview of the games in German and English, with 
 
 What the website says about a game with `page` comes from the game, on its page as well as on the home page. Its tile shows the first of the `facts`, which should be the genre. That way it changes together with the game. Only the name stays in `src/lang/`.
 
-The game publishes `website/page.json` and its pictures (WebP) next to itself. Forge Table runs nowhere in public, so its `page` is the address of the folder in its repository instead of `true`. `npm run fetch` gets them into `content/`, `checkPage` in `fetch.mjs` describes what has to be in there. CI does so on every change and every night. If something is missing or wrong, the run fails, nothing is published and the website stays as it is.
+The game publishes `website/page.json` and its pictures (WebP) next to itself. Forge Table runs nowhere in public, so its `page` is the address of the folder in its repository instead of `true`. `npm run fetch` gets them into `content/`, `checkPage` in `fetch.mjs` describes what has to be in there. CI does so on every change, every night and when a game asks for it. If something is missing or wrong, the run fails, nothing is published and the website stays as it is.
 
 | In `page.json` | Content |
 |---|---|
@@ -24,6 +24,14 @@ The game publishes `website/page.json` and its pictures (WebP) next to itself. F
 | `updated` | time of the newest version, in UTC |
 | `languages` | codes of the languages of the game |
 | `de`, `en` | `text`, `facts`, `features`, `picture`, `screens`, `gallery` and `highlights`, in the language |
+
+**Update right after publishing:** after publishing, a game starts the workflow CI here, so its page is up to date a few minutes later. For that, its repository needs the secret `WEBSITE_TOKEN`. Without it, the page is updated at night. By hand: Actions → CI → Run workflow.
+
+The token is a [fine-grained one](https://github.com/settings/personal-access-tokens/new?name=softcapgames-website&target_name=enr-beck&expires_in=366&actions=write) that can only access `softcapgames-website`, with the permission Actions: Read and write. It cannot change code. All games use the same one. If it has expired, the job “website” of the games fails and their pages are only updated at night. Then create a new one and replace the secret in every game:
+
+```sh
+read -rs TOKEN && for game in cubicle-survivors not-next-to-kevin parzelle-17 quadrant-reign ministry-of-everything forge-table shadow-side echo last-line; do printf %s "$TOKEN" | gh secret set WEBSITE_TOKEN --repo "enr-beck/$game"; done; unset TOKEN
+```
 
 `highlights` are the newest big additions, not every change. [not-next-to-kevin](https://github.com/enr-beck/not-next-to-kevin) is the example for other games, with `scripts/website.ts` and `scripts/website-texts.ts`.
 
