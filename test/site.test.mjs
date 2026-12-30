@@ -60,6 +60,15 @@ test('every game has a tile, its link and its image, featured ones a band as wel
   }
 });
 
+test('all games are in alphabetical order, in the tiles and in the fixed bar', () => {
+  for (const code of LANGUAGES) {
+    const t = json(`src/lang/${code}.json`);
+    const html = built[`${code}/index.html`];
+    const sorted = games.map(({ id }) => id).sort((a, b) => t.games[a].title.localeCompare(t.games[b].title, code));
+    for (const pattern of [/<li class="tile" id="([^"]+)"/g, /<li><a href="#([^"]+)">/g]) assert.deepEqual([...html.matchAll(pattern)].map(([, id]) => id), sorted, code);
+  }
+});
+
 test('featured games come first and every game says for whom it is', () => {
   const count = games.filter((game) => game.featured).length;
   assert.ok(count > 0 && games.slice(0, count).every((game) => game.featured));
