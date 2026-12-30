@@ -92,7 +92,7 @@
     ],
     "source": "Quellcode auf GitHub"
   },
-  "footer": { "label": "Rechtliches", "imprint": "Impressum", "privacy": "Datenschutz", "fonts": "Schriften: Fredoka und Nunito (SIL Open Font License)" },
+  "footer": { "label": "Rechtliches", "imprint": "Impressum", "privacy": "Datenschutz", "fonts": "Schriften: Fredoka, Nunito, Chivo und Courier Prime (SIL Open Font License)" },
   "imprint": {
     "title": "Impressum",
     "intro": "Angaben zum Anbieter dieser Website:",

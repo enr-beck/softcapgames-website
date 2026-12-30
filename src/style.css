@@ -1,5 +1,7 @@
 @font-face { font-family: Fredoka; src: url(fonts/fredoka.woff2) format('woff2'); font-weight: 300 700; font-display: swap; }
 @font-face { font-family: Nunito; src: url(fonts/nunito.woff2) format('woff2'); font-weight: 200 1000; font-display: swap; }
+@font-face { font-family: Chivo; src: url(fonts/chivo.woff2) format('woff2'); font-weight: 900; font-display: swap; }
+@font-face { font-family: 'Courier Prime'; src: url(fonts/courier-prime.woff2) format('woff2'); font-weight: 700; font-display: swap; }
 :root { color-scheme: light; --navy: #1d2440; --yellow: #ffc83d; --red: #f0563f; --cream: #f4f1ea; }
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; }
@@ -101,7 +103,7 @@ img, svg { display: block; max-width: 100%; }
 [data-game="not-next-to-kevin"] { --ground: #fdfef8; --ink: #1c2a80; --button: #1c2a80; --button-ink: #fff; background-image: linear-gradient(#b9cdee66 1px, transparent 1px), linear-gradient(90deg, #b9cdee66 1px, transparent 1px); background-size: 28px 28px; }
 [data-game="not-next-to-kevin"] :is(h1, h2) { background: linear-gradient(transparent 45%, #ffe94a 45% 92%, transparent 92%); padding-inline: .15em; margin-inline: -.15em; }
 [data-game="parzelle-17"] { --ground: #2f5a22; --ink: #fff8e2; --button: #f7c948; --button-ink: #3b2314; }
-[data-game="ministry-of-everything"] { --ground: #fbd3d7; --ink: #4a1712; --button: #752a20; --button-ink: #fff6f0; }
+[data-game="ministry-of-everything"] { --ground: #c6d0c3; --ink: #2a1014; --button: #2134a6; --button-ink: #fff; }
 [data-game="quadrant-reign"] { --ground: #0a1122; --ink: #dcecff; --button: #6fd3ff; --button-ink: #06121f; }
 [data-game="forge-table"] { --ground: #15120e; --ink: #efe7d8; --button: #c9a227; --button-ink: #1a1308; }
 [data-game="shadow-side"] { --ground: #43204f; --ink: #ffeed2; --button: #ffc861; --button-ink: #3a1a45; }
@@ -192,6 +194,43 @@ img, svg { display: block; max-width: 100%; }
 .news time { font-weight: 700; }
 .news li time { display: block; margin-bottom: 4px; font-size: 1rem; }
 
+/* Ministry of Everything looks like the office in the game: a sign, papers on a cork board, the wood of the counter. Paper, cork
+   and wood have the colours of its start screen. The numbers of the gallery are only decoration and not read out. */
+[data-game="ministry-of-everything"] { --paper: #fffaf2; --stamp: #b3182b; --typed: 700 1.05rem/1.35 'Courier Prime', monospace; }
+[data-game="ministry-of-everything"] :is(h1, h2, h3) { font-family: Chivo, Nunito, system-ui, sans-serif; font-weight: 900; }
+[data-game="ministry-of-everything"] :is(h1, h3) { justify-self: start; align-self: flex-start; border: 2px solid #fff; border-radius: 6px; background: var(--button); color: #fff; box-shadow: 0 0 0 4px var(--button); }
+[data-game="ministry-of-everything"] h1 { margin: 4px 4px 8px; padding: .22em .5em .28em; }
+.tile[data-game="ministry-of-everything"] h3 { margin: 3px 3px 8px; padding: 4px 10px 5px; border-width: 1.5px; border-radius: 4px; box-shadow: 0 0 0 3px var(--button); font-size: 1.2rem; }
+.tile[data-game="ministry-of-everything"] .about-tile > p { font: var(--typed); }
+.tile[data-game="ministry-of-everything"] .details li::before { width: 14px; height: 14px; }
+.tile[data-game="ministry-of-everything"] .thumb { border-bottom: 6px solid #74291f; }
+[data-game="ministry-of-everything"] :is(.facts li, .details li)::before { width: 16px; height: 16px; margin-top: .25em; border: 2px solid var(--ink); border-radius: 0; background: linear-gradient(45deg, #0000 42%, var(--button) 42% 58%, #0000 58%), linear-gradient(-45deg, #0000 42%, var(--button) 42% 58%, #0000 58%), #fff; }
+.detail[data-game="ministry-of-everything"] {
+  & .button { border-radius: 6px; }
+  & .picture, & .picture .zoom:focus-visible { border-radius: 6px; }
+  /* The last fact is how far the game is, as a stamp */
+  & .facts li:last-child { justify-self: start; margin-top: 10px; padding: 7px 16px 5px; border: 4px double var(--stamp); border-radius: 6px; background: var(--paper); color: var(--stamp); font: var(--typed); font-size: 1.2rem; text-transform: uppercase; rotate: -3deg; }
+  & .facts li:last-child::before { content: none; }
+  & .features ul { gap: 30px 22px; padding: clamp(28px, 3vw, 38px) clamp(14px, 2.4vw, 30px); border: 9px solid #74291f; border-radius: 6px; background: radial-gradient(#a8743f 1.2px, #0000 1.6px) 0 0 / 13px 11px, radial-gradient(#e3bd8b 1.2px, #0000 1.6px) 5px 7px / 17px 19px, #cc9c63; box-shadow: inset 0 3px 6px #0004; }
+  & .features li, & .news li { position: relative; padding: 28px 20px 20px; border-radius: 2px; background: var(--paper); box-shadow: 1px 3px 4px #0005; }
+  & .features li::before { content: ''; position: absolute; top: -8px; left: calc(50% - 10px); width: 20px; height: 20px; border: 2px solid var(--ink); border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 2px, #0000 3px), var(--pin, #d3263a); }
+  & .features li:nth-child(4n + 2) { --pin: #ffd22e; background: #ffdf5c; rotate: .8deg; }
+  & .features li:nth-child(4n + 3) { --pin: #2f8f5f; background: #dfe8ff; }
+  & .features li:nth-child(4n) { rotate: -.6deg; }
+  & .features h2 { font-size: 1.3rem; line-height: 1.15; }
+  & .screens .wrap { padding: 32px 24px 26px; border-top: 8px solid #5e2118; border-radius: 6px; background: repeating-linear-gradient(90deg, #0000 0 118px, #5e2118 118px 120px), repeating-linear-gradient(90deg, #0000 0 37px, #0001 37px 39px), #8a4030; }
+  & .screens figcaption { padding: 10px 12px 8px; background: var(--paper); font: var(--typed); box-shadow: 0 2px 5px #0006; }
+  & .gallery .pictures { counter-reset: queue; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  & .gallery figure { counter-increment: queue; position: relative; padding: 10px 10px 0; border-radius: 2px; background: var(--paper); box-shadow: 1px 3px 4px #0004; }
+  & .gallery figure img { border-radius: 0; box-shadow: none; }
+  & .gallery figcaption { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 52px; margin: 0; font: var(--typed); }
+  & .gallery figcaption::after { content: counter(queue, decimal-leading-zero) / ''; padding: 4px 9px 2px; border-radius: 3px; background: #241a2b; color: #ffd22e; font-size: 1.15rem; }
+  & .news ul { gap: 22px; }
+  & .news li { padding-top: 18px; }
+  & .news h3 { margin: 0 0 8px; padding: 0; border: 0; background: none; color: inherit; box-shadow: none; font-size: 1.3rem; line-height: 1.15; }
+  & .news li time { margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); font: var(--typed); }
+}
+
 /* Its pictures in large, see src/viewer.js */
 .zoom { display: block; cursor: zoom-in; }
 .picture .zoom:focus-visible { outline-offset: -6px; border-radius: 20px; }
@@ -238,6 +277,11 @@ html:has(.viewer[open]) { overflow: hidden; }
   .about ul { grid-template-columns: minmax(0, 1fr); }
   .gallery .pictures { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
   .gallery .pictures.wide { grid-template-columns: minmax(0, 1fr); }
+  .detail[data-game="ministry-of-everything"] .gallery .pictures { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+  .detail[data-game="ministry-of-everything"] .gallery figure { padding: 6px 6px 0; }
+  .detail[data-game="ministry-of-everything"] .gallery figcaption { font-size: min(.95rem, 3.4vw); }
+  .detail[data-game="ministry-of-everything"] .gallery figcaption::after { padding-inline: 6px; font-size: min(.95rem, 3.4vw); }
+  .detail[data-game="ministry-of-everything"] .screens .wrap { scroll-padding-inline: 24px; }
   .gallery .wide figure:nth-child(odd):last-child:not(:first-child) { width: auto; }
   /* The picture gets the whole width, the buttons are next to the text below */
   .viewer[open] { grid-template-columns: 72px minmax(0, 1fr) 72px; }
