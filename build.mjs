@@ -95,20 +95,22 @@ function gameBand(game, t, { up = '../', heading = 'h2', more = '' } = {}) {
 <div class="picture">${heading === 'h1' ? zoom(`${up}${text.image}`, text.alt, image, t) : image}</div>
 <div class="words">${game.prototype ? `<p class="badge-prototype">${esc(t.overview.prototype)}</p>` : ''}<${heading}>${esc(text.title)}</${heading}><p>${esc(text.text)}</p>
 <ul class="facts">${text.facts.map((fact) => `<li>${esc(fact)}</li>`).join('')}</ul>
-<p class="speaks">${esc(t.languagesLabel)}: ${text.languages.map((code) => esc(t.languageNames[code])).join(', ')}</p>${text.note ? `\n<p class="note">${esc(text.note)}</p>` : ''}
+<p class="speaks">${speaks(text, t)}</p>${text.note ? `\n<p class="note">${esc(text.note)}</p>` : ''}
 <p class="actions"><a class="button" ${toGame(game)} aria-label="${esc(`${action}: ${text.title}`)}">${esc(action)}</a>${more}</p></div>
 </div></section>`;
 }
 
 const pageLink = (game, t) => `<a class="more" href="${game.id}/" aria-label="${esc(`${t.page.more}: ${t.games[game.id].title}`)}">${esc(t.page.more)}</a>`;
 
+const date = (time, t) => `<time datetime="${esc(time)}">${esc(new Date(time).toLocaleDateString(t.code === 'en' ? 'en-GB' : t.code, { timeZone: 'Europe/Berlin', dateStyle: 'long' }))}</time>`;
+const updated = (game, t) => esc(t.page.updated).replace('{date}', date(game.content.updated, t));
+const speaks = (text, t) => `${esc(t.languagesLabel)}: ${text.languages.map((code) => esc(t.languageNames[code])).join(', ')}`;
+
 // The page of a game. Everything but the frame comes from the game itself.
 function gamePage(game, t) {
   const own = game.content[t.code];
-  const day = (time, options) => `<time datetime="${esc(time)}">${esc(new Date(time).toLocaleDateString(t.code === 'en' ? 'en-GB' : t.code, { timeZone: 'Europe/Berlin', ...options }))}</time>`;
   const figure = ({ file, width, height, alt, caption }) =>
     `<figure>${zoom(`../../images/${game.id}/${file}`, alt, `<img src="../../images/${game.id}/${file}" width="${width}" height="${height}" loading="lazy" alt="${esc(alt === caption ? '' : alt)}">`, t)}<figcaption>${esc(caption)}</figcaption></figure>`;
-  const updated = esc(t.page.updated).replace('{date}', day(game.content.updated, { dateStyle: 'long' }));
   const part = (name, content) => `<section class="${name}"><div class="wrap">${content}</div></section>`;
   const { features, screens, gallery, highlights } = own;
   return {
@@ -119,7 +121,7 @@ function gamePage(game, t) {
 ${part('features', `<ul>${features.map(({ title, text }) => `<li><h2>${esc(title)}</h2><p>${esc(text)}</p></li>`).join('')}</ul>`)}
 ${screens.length ? part('screens', screens.map(figure).join('')) : ''}
 ${gallery.pictures.length ? part('gallery', `<h2>${esc(gallery.title)}</h2><p>${esc(gallery.text)}</p><div class="pictures${gallery.pictures.every(({ width, height }) => width > height * 1.3) ? ' wide' : ''}">${gallery.pictures.map(figure).join('')}</div>`) : ''}
-${part('news', `${highlights.length ? `<h2>${esc(t.page.highlights)}</h2><ul>${highlights.map(({ time, title, text }) => `<li>${day(time, { dateStyle: 'long' })}<h3>${esc(title)}</h3><p>${esc(text)}</p></li>`).join('')}</ul>` : ''}<p class="updated">${updated}</p>`)}</div>${viewer(t)}`,
+${part('news', `${highlights.length ? `<h2>${esc(t.page.highlights)}</h2><ul>${highlights.map(({ time, title, text }) => `<li>${date(time, t)}<h3>${esc(title)}</h3><p>${esc(text)}</p></li>`).join('')}</ul>` : ''}<p class="updated">${updated(game, t)}</p>`)}</div>${viewer(t)}`,
   };
 }
 
@@ -135,7 +137,7 @@ function thumb(game, text, t) {
   return `<div class="crop"><img src="../images/${image}" loading="lazy" alt=""></div>`;
 }
 
-// One tile per game. src/site.js reads from it what the cap and the fixed bar show.
+// One tile per game, in the list it also shows the details. src/site.js reads from it what the cap and the fixed bar show.
 function tile(game, t) {
   const text = aboutGame(game, t);
   const action = actionOf(game, t);
@@ -144,15 +146,19 @@ function tile(game, t) {
   return `<li class="tile" id="${game.id}" data-game="${game.id}" data-players="${game.players.join(' ')}" data-short="${esc(text.short)}" data-kind="${esc(text.facts[0])}" data-url="${esc(game.url)}" data-action-text="${esc(action)}" data-more="${moreOf(game)}" data-image="../${text.image}">
 <div class="thumb">${thumb(game, text, t)}</div>
 <div class="about-tile"><h3><a ${game.content ? `href="${moreOf(game)}"` : toGame(game)}>${esc(text.title)}</a></h3><p>${esc(text.facts[0])}</p><p class="players">${esc(players)}${hint ? ` <span${game.prototype ? ' class="badge-prototype"' : ''}>${esc(hint)}</span>` : ''}</p></div>
+<div class="details"><p>${esc(text.text)}</p>${text.note ? `<p class="note">${esc(text.note)}</p>` : ''}
+<ul>${[...text.facts.slice(2).map(esc), speaks(text, t), ...(game.content ? [updated(game, t)] : [])].map((info) => `<li><span>${info}</span></li>`).join('')}</ul></div>
 ${game.selfHosted ? '' : `<a class="start" ${toGame(game)} aria-label="${esc(`${action}: ${text.title}`)}" title="${esc(action)}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5L15.5 10L7 15.5Z"/></svg></a>`}</li>`;
 }
 
-// All games. The filter needs src/site.js, without scripts it stays hidden.
+// All games, as tiles or as a list. The filter and the view need src/site.js, without scripts they stay hidden.
 function overview(games, t) {
   const option = (value, label) => `<button type="button" data-filter="${value}" aria-pressed="${!value}">${esc(label)}</button>`;
+  const view = (value, label, shape) => `<button type="button" data-view="${value}" aria-pressed="${!value}" aria-label="${esc(label)}" title="${esc(label)}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="${shape}"/></svg><span>${esc(label)}</span></button>`;
   return `<section class="overview" id="games"><div class="wrap"><div class="overview-head"><h2>${esc(t.page.all)}</h2>
-<div class="filter" role="group" aria-label="${esc(t.overview.filter)}" hidden>${option('', t.overview.everything)}${option('alone', t.overview.alone)}${option('together', t.overview.together)}</div>
-<p class="count" role="status" data-text="${esc(t.overview.count)}">${esc(t.overview.count.replace('{count}', games.length))}</p></div>
+<div class="filter switch" role="group" aria-label="${esc(t.overview.filter)}" hidden>${option('', t.overview.everything)}${option('alone', t.overview.alone)}${option('together', t.overview.together)}</div>
+<p class="count" role="status" data-text="${esc(t.overview.count)}">${esc(t.overview.count.replace('{count}', games.length))}</p>
+<div class="view switch" role="group" aria-label="${esc(t.overview.view)}" hidden>${view('', t.overview.tiles, 'M3 3H8.5V8.5H3ZM11.5 3H17V8.5H11.5ZM3 11.5H8.5V17H3ZM11.5 11.5H17V17H11.5Z')}${view('list', t.overview.list, 'M3 3.5H17V6.5H3ZM3 8.5H17V11.5H3ZM3 13.5H17V16.5H3Z')}</div></div>
 <ul class="tiles">${games.map((game) => tile(game, t)).join('\n')}</ul></div></section>`;
 }
 

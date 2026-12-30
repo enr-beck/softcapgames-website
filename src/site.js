@@ -64,7 +64,23 @@ function filter(value) {
   if (docked && games[current].hidden) select(games.indexOf(shown[0]));
 }
 for (const button of filters) button.addEventListener('click', () => filter(button.dataset.filter));
-$('.filter').hidden = false;
+
+// Tiles or a list with more about each game. The address keeps the choice for the way back from a game, nothing is stored.
+const views = [...document.querySelectorAll('[data-view]')];
+function view(value) {
+  for (const button of views) button.setAttribute('aria-pressed', button.dataset.view === value);
+  $('.tiles').classList.toggle('list', value === 'list');
+}
+for (const button of views)
+  button.addEventListener('click', () => {
+    const address = new URL(location);
+    if (button.dataset.view) address.searchParams.set('view', button.dataset.view);
+    else address.searchParams.delete('view');
+    history.replaceState(history.state, '', address);
+    view(button.dataset.view);
+  });
+view(new URLSearchParams(location.search).get('view') === 'list' ? 'list' : '');
+for (const group of document.querySelectorAll('.switch')) group.hidden = false;
 
 const actions = {
   previous: () => step(-1),

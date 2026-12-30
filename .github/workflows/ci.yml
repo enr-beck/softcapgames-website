@@ -1,4 +1,6 @@
 name: CI
+# A game that starts this workflow appears in the title of the run. Empty: the usual title of GitHub
+run-name: ${{ inputs.game && format('Update from {0}', inputs.game) || '' }}
 
 # Tests every change. On main, the website is then published on the server, see "Publishing" in README.md.
 # Every night, the website is also built again, because the pages of the games come from the games (fetch.mjs).
@@ -13,6 +15,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      game:
+        description: Game that starts the update, only for the title of the run
+        required: false
+        type: string
   schedule:
     - cron: '23 2 * * *'
 

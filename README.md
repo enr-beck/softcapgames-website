@@ -4,7 +4,7 @@ Website of Soft Cap Games: an overview of the games in German and English, with 
 
 - `npm run build` fetches the pages of the games and writes the static website to `dist/`, `npm test` checks texts, links and images. There are no dependencies. With `CADDY=<path to caddy>`, the tests also check the server configuration.
 - **Texts:** `src/lang/`, one file per language with the same keys.
-- **Games:** `src/games.json`. When a game moves to its subdomain, only its `url` changes. A game with `selfHosted` leads to its project instead of a playable page. Games with `featured` get a large band at the top of the home page, in the order of the file, and come first there. Two or three are enough. All games are below as tiles in alphabetical order, `players` (`alone`, `together` or both) is for the filter. A tile shows the main picture of the game, or the part of another one that `tile` names, with the part itself under `.crop` in `src/style.css`. Games with `prototype` are marked as such and come last.
+- **Games:** `src/games.json`. When a game moves to its subdomain, only its `url` changes. A game with `selfHosted` leads to its project instead of a playable page. Games with `featured` get a large band at the top of the home page, in the order of the file, and come first there. Two or three are enough. All games are below as tiles in alphabetical order, `players` (`alone`, `together` or both) is for the filter. The list instead of the tiles also shows the text, the other `facts`, the languages and the last update of a game. A tile shows the main picture of the game, or the part of another one that `tile` names, with the part itself under `.crop` in `src/style.css`. Games with `prototype` are marked as such and come last.
 - **Pages of the games:** A game with `page` in `src/games.json` has a page of its own, see [below](#pages-of-the-games).
 - **Cap and fixed bar:** `src/site.js` makes them one controller for all games in `src/games.json`. A new game needs no change there. The mascot moves as in the intro of the games, the movements are in `src/style.css`.
 - **Picture for shared links:** `public/images/share-de.png` and `share-en.png` are for all pages except those of the games. After a change to the name, the headline or the mascot, draw them again with `CHROMIUM_PATH=<path to Chromium> node share/share.mjs`. The parts of the games in them are next to that script.
@@ -12,7 +12,7 @@ Website of Soft Cap Games: an overview of the games in German and English, with 
 - **The code:** a well-known sequence of buttons, on the cap or the keyboard, loads `src/secret.js`. Its drawing of Kevin comes from [not-next-to-kevin](https://github.com/enr-beck/not-next-to-kevin), its font is Pixelify Sans (SIL Open Font License).
 - **Operator details:** not in the repository. The server serves them as `/imprint.json`: `{ "name": "…", "address": ["…"], "email": "…" }`.
 - **Contact form:** `src/contact.js` sends it to `contact/contact.mjs`, a small service on the server that passes it on by email. See [below](#contact-form).
-- **Logo and colours** come from [soft-cap-brand](https://github.com/enr-beck/soft-cap-brand), fonts are Fredoka and Nunito (SIL Open Font License).
+- **Logo and colours** come from [soft-cap-brand](https://github.com/enr-beck/soft-cap-brand), fonts are Fredoka and Nunito (SIL Open Font License). The page and the tile of Ministry of Everything look like the office in the game and also use its fonts Chivo and Courier Prime (same license), under `[data-game="ministry-of-everything"]` in `src/style.css`.
 
 ## Pages of the games
 
@@ -27,7 +27,7 @@ The game publishes `website/page.json` and its pictures (WebP) next to itself. F
 | `languages` | codes of the languages of the game |
 | `de`, `en` | `text`, `facts`, `features`, `picture`, `screens`, `gallery` and `highlights`, in the language |
 
-**Update right after publishing:** after publishing, a game starts the workflow CI here, so its page is up to date a few minutes later. For that, its repository needs the secret `WEBSITE_TOKEN`. Without it, the page is updated at night. By hand: Actions → CI → Run workflow.
+**Update right after publishing:** after publishing, a game starts the workflow CI here, so its page is up to date a few minutes later. The run is then called “Update from cubicle-survivors”, for example. For that, its repository needs the secret `WEBSITE_TOKEN`. Without it, the page is updated at night. By hand: Actions → CI → Run workflow.
 
 The token is a [fine-grained one](https://github.com/settings/personal-access-tokens/new?name=softcapgames-website&target_name=enr-beck&expires_in=366&actions=write) that can only access `softcapgames-website`, with the permission Actions: Read and write. It cannot change code. All games use the same one. If it has expired, the job “website” of the games fails and their pages are only updated at night. Then create a new one and replace the secret in every game:
 

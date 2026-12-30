@@ -5,7 +5,7 @@
   "skip": "Zum Inhalt",
   "nav": { "label": "Spiele", "language": "Sprache", "home": "Startseite" },
   "hero": {
-    "title": "Kleine Spiele mit viel Feierabend",
+    "title": "Kleine Spiele für den Feierabend",
     "text": "Vom Büroalbtraum bis zum Weltraum: kostenlos, ohne Werbung, direkt im Browser.",
     "more": "Mehr dazu",
     "capLabel": "Maskottchen mit Kappe. Steuerkreuz und Knöpfe wählen ein Spiel aus.",
@@ -41,7 +41,7 @@
   "project": "Projekt auf GitHub",
   "page": { "more": "Mehr zum Spiel", "all": "Alle Spiele", "highlights": "Neu im Spiel", "updated": "Zuletzt aktualisiert am {date}" },
   "viewer": { "label": "Bilder", "open": "Bild groß anzeigen", "close": "Schließen", "previous": "Voriges Bild", "next": "Nächstes Bild" },
-  "overview": { "prototype": "Prototyp", "selfHosted": "Zum Selbstbetreiben", "filter": "Spiele filtern", "everything": "Alle", "alone": "Allein", "together": "Zusammen", "both": "Allein oder zusammen", "count": "{count} Spiele" },
+  "overview": { "prototype": "Prototyp", "selfHosted": "Zum Selbstbetreiben", "filter": "Spiele filtern", "everything": "Alle", "alone": "Allein", "together": "Zusammen", "both": "Allein oder zusammen", "count": "{count} Spiele", "view": "Ansicht", "tiles": "Kacheln", "list": "Liste" },
   "languagesLabel": "Sprachen",
   "languageNames": { "de": "Deutsch", "en": "Englisch", "es": "Spanisch", "fr": "Französisch", "pl": "Polnisch", "pt": "Portugiesisch", "tr": "Türkisch", "ru": "Russisch" },
   "games": {
@@ -93,7 +93,7 @@
     "source": "Quellcode auf GitHub",
     "contact": "Schreib uns"
   },
-  "footer": { "label": "Kontakt und Rechtliches", "contact": "Kontakt", "imprint": "Impressum", "privacy": "Datenschutz", "fonts": "Schriften: Fredoka und Nunito (SIL Open Font License)" },
+  "footer": { "label": "Kontakt und Rechtliches", "contact": "Kontakt", "imprint": "Impressum", "privacy": "Datenschutz", "fonts": "Schriften: Fredoka, Nunito, Chivo und Courier Prime (SIL Open Font License)" },
   "contact": {
     "title": "Kontakt",
     "intro": "Eine Idee, ein Fehler, eine Frage oder ein Lob? Schreib uns.",
