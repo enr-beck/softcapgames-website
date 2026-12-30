@@ -58,10 +58,7 @@
     },
     "quadrant-reign": {
       "short": "Quadrant Reign",
-      "title": "Quadrant Reign",
-      "text": "Lass ein Weltraumimperium wachsen: Quadranten besiedeln, Flotten bauen, forschen, spionieren, handeln und angreifen. Allein gegen die KI oder online gegen andere.",
-      "facts": ["Tick-basiertes Strategiespiel", "Allein oder online", "Konto nur für das Online-Spiel"],
-      "alt": "Auswahl der Völker mit gezeichneten Flotten: Terraner, Drakoniden, Nyxari und Tech-Kollektiv."
+      "title": "Quadrant Reign"
     },
     "forge-table": {
       "short": "Forge Table",
@@ -97,6 +94,7 @@
       { "title": "Nicht neben Kevin, Parzelle 17 und Amt für Alles", "text": "Dieser Datenschutzhinweis gilt auch für die Spiele unter not-next-to-kevin.softcapgames.com, parzelle-17.softcapgames.com und ministry-of-everything.softcapgames.com. Sie liegen auf demselben Server. Spielstand und Einstellungen speichern sie nur in deinem Browser, ebenso eine Kopie des Spiels, damit es ohne Netz läuft. Das ist nötig, damit die Spiele funktionieren (§ 25 Abs. 2 Nr. 2 TDDDG). Bis auf die Angaben im nächsten Abschnitt wird nichts davon an uns gesendet, auch nicht beim Umzug von der alten Adresse: Der Spielstand steht dabei in einem Teil des Links, den dein Browser an keinen Server überträgt. Löschst du die Daten der Seite im Browser, ist er weg." },
       { "title": "Verbundene Geräte in Amt für Alles", "text": "Wer in Amt für Alles einen Schichtcode eingibt oder am Schalter „Geräte verbinden“ wählt, verbindet sich mit unserem Server. Übertragen werden der Schichtcode, der Stand der Uhr, Ereignisse wie ein Stromausfall, ein zufälliger Schlüssel für den Raum und technisch bedingt deine IP-Adresse. Der Server gibt Uhr und Ereignisse an die anderen Geräte im Raum weiter. Er hält den Raum nur im Arbeitsspeicher und löscht ihn, wenn der Schalter die Schicht verlässt, sonst etwa eine Stunde nach dem Ende seiner Verbindung. Protokolle führt er nicht. Grundlage ist das berechtigte Interesse, das gemeinsame Spiel zu ermöglichen (Art. 6 Abs. 1 lit. f DSGVO)." },
       { "title": "Feierabend: Cubicle Survivors", "text": "Das Spiel unter cubicle-survivors.softcapgames.com liegt auf demselben Server. Es hat eine freiwillige Rangliste, für die dein Name und deine Ergebnisse gespeichert werden, und deshalb einen eigenen Datenschutzhinweis. Du findest ihn auf dem Startbildschirm des Spiels." },
+      { "title": "Quadrant Reign", "text": "Das Spiel unter quadrant-reign.softcapgames.com liegt auf demselben Server. Für das Online-Spiel gibt es Konten, deshalb hat es einen eigenen Datenschutzhinweis. Du findest ihn auf der Startseite des Spiels." },
       { "title": "Andere Spiele und Links", "text": "Schriften und Bilder kommen von diesem Server, beim Lesen dieser Seite wird kein anderer Anbieter aufgerufen. Erst wenn du ein anderes Spiel oder GitHub öffnest, gelten die Datenschutzhinweise der jeweiligen Seite. Die alten Adressen der Spiele liegen bei GitHub Pages, einem Dienst der GitHub Inc. in den USA." },
       { "title": "Deine Rechte", "text": "Du kannst Auskunft, Berichtigung, Löschung, Einschränkung und Übertragung deiner Daten verlangen und der Verarbeitung widersprechen. Schreib dafür an die Adresse im Impressum. Außerdem kannst du dich bei einer Datenschutzbehörde beschweren." }
     ]
