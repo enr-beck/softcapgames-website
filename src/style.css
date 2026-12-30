@@ -107,6 +107,8 @@ img, svg { display: block; max-width: 100%; }
 [data-game="shadow-side"] { --ground: #43204f; --ink: #ffeed2; --button: #ffc861; --button-ink: #3a1a45; }
 [data-game="echo"] { --ground: #ffd9c7; --ink: #3d0c12; --button: #1f3fc4; --button-ink: #fff; }
 [data-game="last-line"] { --ground: #1b1713; --ink: #f8ecd0; --button: #f2b51d; --button-ink: #1b1713; }
+/* Among all games in the yellow of its light scheme, its page stays dark */
+.tile[data-game="last-line"] { --ground: #f2b51d; --ink: #1b1713; --button: #1b1713; --button-ink: #ffd050; }
 
 .badge-prototype { padding: 4px 16px; border: 2px dashed currentColor; border-radius: 99px; font: 600 1rem/1.4 Fredoka, Nunito, system-ui, sans-serif; }
 
