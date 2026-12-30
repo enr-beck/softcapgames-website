@@ -92,7 +92,7 @@
     ],
     "source": "Source code on GitHub"
   },
-  "footer": { "label": "Legal", "imprint": "Imprint", "privacy": "Privacy", "fonts": "Fonts: Fredoka and Nunito (SIL Open Font License)" },
+  "footer": { "label": "Legal", "imprint": "Imprint", "privacy": "Privacy", "fonts": "Fonts: Fredoka, Nunito, Chivo and Courier Prime (SIL Open Font License)" },
   "imprint": {
     "title": "Imprint",
     "intro": "Provider of this website:",

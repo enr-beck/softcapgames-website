@@ -50,6 +50,16 @@ test('every picture of a tile has the part to show', () => {
   for (const { id, tile } of games) if (tile) assert.ok(css.includes(`#${id} .crop {`), id);
 });
 
+test('every font is there, with its license, and named at the bottom of the page', () => {
+  const css = readFileSync(file('src/style.css'), 'utf8');
+  const fonts = [...css.matchAll(/@font-face \{ font-family: '?([^;']+)'?; src: url\(fonts\/([\w-]+)\.woff2\)/g)];
+  assert.ok(fonts.length);
+  for (const [, name, font] of fonts) {
+    for (const path of [`public/fonts/${font}.woff2`, `public/fonts/${font}-license.txt`]) assert.ok(existsSync(file(path)), path);
+    for (const code of ['de', 'en']) assert.ok(JSON.parse(readFileSync(file(`src/lang/${code}.json`), 'utf8')).footer.fonts.includes(name), `${code}: ${name}`);
+  }
+});
+
 test('every page shows no missing text', () => {
   for (const [path, html] of Object.entries(built)) assert.doesNotMatch(html, /undefined|\[object/, path);
 });
