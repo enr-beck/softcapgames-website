@@ -75,12 +75,23 @@ function dock(sorted, first, t) {
 </div></nav>`;
 }
 
+// Opens the picture itself, src/viewer.js shows it on top of the page instead
+const zoom = (href, label, image, t) => `<a class="zoom" href="${href}" aria-label="${esc(`${t.viewer.open}: ${label}`)}">${image}</a>`;
+
+// Shows the pictures of a page in large, one after the other
+function viewer(t) {
+  const button = (action, label, d) => `<button type="button" class="${action}" aria-label="${esc(label)}" title="${esc(label)}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="${d}"/></svg></button>`;
+  return `<dialog class="viewer" aria-label="${esc(t.viewer.label)}"><div class="viewer-bar"><span class="position"></span>${button('close', t.viewer.close, 'M5 5L15 15M15 5L5 15')}</div>
+<div class="stage"><img alt=""></div><p aria-live="polite"></p>${button('previous', t.viewer.previous, 'M13 4L7 10L13 16')}${button('next', t.viewer.next, 'M7 4L13 10L7 16')}</dialog><script type="module" src="../../viewer.js"></script>`;
+}
+
 // Heading, facts and button, on the home page (up: '../') and on top of the page of a game
 function gameBand(game, t, { up = '../', heading = 'h2', more = '' } = {}) {
   const text = aboutGame(game, t);
   const action = actionOf(game, t);
+  const image = `<img src="${up}${text.image}" width="${text.size[0]}" height="${text.size[1]}"${heading === 'h2' ? ' loading="lazy"' : ''} alt="${esc(text.alt)}">`;
   return `<section class="game" data-game="${game.id}"><div class="wrap">
-<div class="picture"><img src="${up}${text.image}" width="${text.size[0]}" height="${text.size[1]}"${heading === 'h2' ? ' loading="lazy"' : ''} alt="${esc(text.alt)}"></div>
+<div class="picture">${heading === 'h1' ? zoom(`${up}${text.image}`, text.alt, image, t) : image}</div>
 <div class="words">${game.prototype ? `<p class="badge-prototype">${esc(t.overview.prototype)}</p>` : ''}<${heading}>${esc(text.title)}</${heading}><p>${esc(text.text)}</p>
 <ul class="facts">${text.facts.map((fact) => `<li>${esc(fact)}</li>`).join('')}</ul>
 <p class="speaks">${esc(t.languagesLabel)}: ${text.languages.map((code) => esc(t.languageNames[code])).join(', ')}</p>${text.note ? `\n<p class="note">${esc(text.note)}</p>` : ''}
@@ -95,7 +106,7 @@ function gamePage(game, t) {
   const own = game.content[t.code];
   const day = (time, options) => `<time datetime="${esc(time)}">${esc(new Date(time).toLocaleDateString(t.code === 'en' ? 'en-GB' : t.code, { timeZone: 'Europe/Berlin', ...options }))}</time>`;
   const figure = ({ file, width, height, alt, caption }) =>
-    `<figure><img src="../../images/${game.id}/${file}" width="${width}" height="${height}" loading="lazy" alt="${esc(alt === caption ? '' : alt)}"><figcaption>${esc(caption)}</figcaption></figure>`;
+    `<figure>${zoom(`../../images/${game.id}/${file}`, alt, `<img src="../../images/${game.id}/${file}" width="${width}" height="${height}" loading="lazy" alt="${esc(alt === caption ? '' : alt)}">`, t)}<figcaption>${esc(caption)}</figcaption></figure>`;
   const updated = esc(t.page.updated).replace('{date}', day(game.content.updated, { dateStyle: 'long' }));
   const part = (name, content) => `<section class="${name}"><div class="wrap">${content}</div></section>`;
   const { features, screens, gallery, highlights } = own;
@@ -107,7 +118,7 @@ function gamePage(game, t) {
 ${part('features', `<ul>${features.map(({ title, text }) => `<li><h2>${esc(title)}</h2><p>${esc(text)}</p></li>`).join('')}</ul>`)}
 ${screens.length ? part('screens', screens.map(figure).join('')) : ''}
 ${gallery.pictures.length ? part('gallery', `<h2>${esc(gallery.title)}</h2><p>${esc(gallery.text)}</p><div class="pictures${gallery.pictures.every(({ width, height }) => width > height * 1.3) ? ' wide' : ''}">${gallery.pictures.map(figure).join('')}</div>`) : ''}
-${part('news', `${highlights.length ? `<h2>${esc(t.page.highlights)}</h2><ul>${highlights.map(({ time, title, text }) => `<li>${day(time, { dateStyle: 'long' })}<h3>${esc(title)}</h3><p>${esc(text)}</p></li>`).join('')}</ul>` : ''}<p class="updated">${updated}</p>`)}</div>`,
+${part('news', `${highlights.length ? `<h2>${esc(t.page.highlights)}</h2><ul>${highlights.map(({ time, title, text }) => `<li>${day(time, { dateStyle: 'long' })}<h3>${esc(title)}</h3><p>${esc(text)}</p></li>`).join('')}</ul>` : ''}<p class="updated">${updated}</p>`)}</div>${viewer(t)}`,
   };
 }
 
@@ -234,7 +245,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const dist = new URL('dist/', root);
   await rm(dist, { recursive: true, force: true });
   await cp(new URL('public/', root), dist, { recursive: true });
-  for (const file of ['style.css', 'start.js', 'imprint.js', 'site.js', 'secret.js', 'secret.css']) await cp(new URL(`src/${file}`, root), new URL(file, dist));
+  for (const file of ['style.css', 'start.js', 'imprint.js', 'site.js', 'viewer.js', 'secret.js', 'secret.css']) await cp(new URL(`src/${file}`, root), new URL(file, dist));
   for (const { id, page } of JSON.parse(await read('src/games.json')))
     if (page) await cp(new URL(`content/${id}/`, root), new URL(`images/${id}/`, dist), { recursive: true, filter: (file) => !file.endsWith('.json') });
   for (const [path, html] of Object.entries(await pages())) {
