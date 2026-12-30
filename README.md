@@ -26,7 +26,7 @@ The game publishes `website/page.json` and its pictures (WebP) next to itself. F
 | `languages` | codes of the languages of the game |
 | `de`, `en` | `text`, `facts`, `features`, `picture`, `screens`, `gallery` and `highlights`, in the language |
 
-**Update right after publishing:** after publishing, a game starts the workflow CI here, so its page is up to date a few minutes later. For that, its repository needs the secret `WEBSITE_TOKEN`. Without it, the page is updated at night. By hand: Actions → CI → Run workflow.
+**Update right after publishing:** after publishing, a game starts the workflow CI here, so its page is up to date a few minutes later. The run is then called “Update from <game>”. For that, its repository needs the secret `WEBSITE_TOKEN`. Without it, the page is updated at night. By hand: Actions → CI → Run workflow.
 
 The token is a [fine-grained one](https://github.com/settings/personal-access-tokens/new?name=softcapgames-website&target_name=enr-beck&expires_in=366&actions=write) that can only access `softcapgames-website`, with the permission Actions: Read and write. It cannot change code. All games use the same one. If it has expired, the job “website” of the games fails and their pages are only updated at night. Then create a new one and replace the secret in every game:
 
