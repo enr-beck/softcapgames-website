@@ -71,7 +71,7 @@ Every change on `main` is published once the tests pass (`.github/workflows/ci.y
 
 The service only listens on the server itself, Caddy passes `/api/contact` on to it. It stores no messages, accepts five an hour from one sender and 40 in total, and has a hidden field against programs that fill in every form. Without the service, the form says that it did not work and points to the imprint.
 
-`deploy/setup.sh` sets it up and asks for the mail account, which stays in `/etc/softcapgames/contact.json` on the server. With Gmail, that is `smtp.gmail.com` and an app password instead of the normal one. Publishing does not update the service. After a change to `contact/contact.mjs` or `deploy/setup.sh`, and for the first setup on a server that already has the website:
+`deploy/setup.sh` sets it up and asks for the mail account, which stays in `/etc/softcapgames/contact.json` on the server. With Strato, that is `smtp.strato.de`, port 587 and the full address of the mailbox as user name and sender. Strato recommends port 465 for mail programs, but Hetzner blocks it on cloud servers. If the mailbox moves to another provider, change the privacy notice as well. Publishing does not update the service. After a change to `contact/contact.mjs` or `deploy/setup.sh`, and for the first setup on a server that already has the website:
 
 ```sh
 scp deploy/setup.sh contact/contact.mjs root@<server>:/root/website-setup/
