@@ -38,18 +38,22 @@ function scrollTo(element) {
   element.scrollIntoView();
 }
 
-// The large band of a game, as long as the page has not reached the tiles
-const placeOf = (game) => (overview.getBoundingClientRect().top > innerHeight / 2 && bands.find((band) => band.dataset.game === game.id)) || game;
+// On the cap, the games with a large band come first
+const featured = bands.map((band) => document.getElementById(band.dataset.game));
+const order = [...featured, ...games.filter((game) => !featured.includes(game))];
 
+// The fixed bar goes down the page: first the large bands, then the tiles
 function step(by) {
-  if (!docked) return select(current + by);
-  let next = current + by;
-  while (games[next]?.hidden) next += by;
+  if (!docked) return select(games.indexOf(order.at((order.indexOf(games[current]) + by) % order.length)));
+  const shown = games.filter((game) => !game.hidden);
+  const stops = [...bands, ...shown];
+  const { id } = games[current];
+  const band = overview.getBoundingClientRect().top > innerHeight / 2 ? bands.findIndex((one) => one.dataset.game === id) : -1;
+  const next = (band < 0 ? bands.length + shown.indexOf(games[current]) : band) + by;
   if (next < 0) return scrollTo(header);
-  if (next >= games.length) return scrollTo($('#about'));
-  const place = placeOf(games[next]);
-  select(next);
-  scrollTo(place);
+  if (next >= stops.length) return scrollTo($('#about'));
+  select(games.findIndex((game) => game.id === stops[next].dataset.game));
+  scrollTo(stops[next]);
 }
 
 // Shows only the games for playing alone or together. The cap keeps all games.
@@ -69,7 +73,7 @@ const actions = {
   next: () => step(1),
   play: () => screen.querySelector('.button').click(),
   random: () => select(current + 1 + Math.floor(Math.random() * (games.length - 1))),
-  first: () => select(0),
+  first: () => select(games.indexOf(order[0])),
   wink: () => $('.wink').animate([{ transform: 'none' }, { transform: 'scaleY(.12)', offset: 0.2 }, { transform: 'scaleY(.12)', offset: 0.75 }, { transform: 'none' }], 500),
   top: () => scrollTo(header),
   list: () => openList(!dock.classList.contains('open')),
@@ -141,4 +145,5 @@ addEventListener('scrollend', () => {
   update();
 });
 addEventListener('resize', update);
+select(games.indexOf(order[0]));
 update();

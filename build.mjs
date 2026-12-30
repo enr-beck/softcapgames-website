@@ -65,13 +65,13 @@ function secret(t) {
 }
 
 // Appears once the mascot is out of sight
-function dock(games, t) {
+function dock(sorted, first, t) {
   const button = (action, label, shape) => `<button type="button" class="${action}" data-action="${action}" aria-label="${esc(label)}" title="${esc(label)}">${shape}</button>`;
   const arrow = (d) => `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="${d}"/></svg>`;
   return `<nav class="dock" aria-label="${esc(t.nav.label)}" inert><div class="wrap">
-<button type="button" class="now" data-action="list" aria-expanded="false" aria-controls="dock-list"><b>${esc(t.games[games[0].id].short)}</b> <span>1/${games.length}</span>${arrow('M4 7L10 13L16 7')}</button>
-<ul id="dock-list">${games.map((game) => `<li><a href="#${game.id}">${esc(t.games[game.id].short)}</a></li>`).join('')}</ul>
-<div class="keys"><span class="pad">${button('previous', t.controls.previous, arrow('M4 13L10 7L16 13'))}${button('next', t.controls.next, arrow('M4 7L10 13L16 7'))}</span>${button('top', t.controls.top, arrow('M10 16V5M5 10L10 5L15 10'))}<a class="play" ${toGame(games[0])} aria-label="${esc(t.controls.play)}" title="${esc(t.controls.play)}">${arrow('M7 4.5L15.5 10L7 15.5Z')}</a></div>
+<button type="button" class="now" data-action="list" aria-expanded="false" aria-controls="dock-list"><b>${esc(t.games[first.id].short)}</b> <span>${sorted.indexOf(first) + 1}/${sorted.length}</span>${arrow('M4 7L10 13L16 7')}</button>
+<ul id="dock-list">${sorted.map((game) => `<li><a href="#${game.id}">${esc(t.games[game.id].short)}</a></li>`).join('')}</ul>
+<div class="keys"><span class="pad">${button('previous', t.controls.previous, arrow('M4 13L10 7L16 13'))}${button('next', t.controls.next, arrow('M4 7L10 13L16 7'))}</span>${button('top', t.controls.top, arrow('M10 16V5M5 10L10 5L15 10'))}<a class="play" ${toGame(first)} aria-label="${esc(t.controls.play)}" title="${esc(t.controls.play)}">${arrow('M7 4.5L15.5 10L7 15.5Z')}</a></div>
 </div></nav>`;
 }
 
@@ -133,11 +133,13 @@ function overview(games, t) {
 
 function homePage(t, games) {
   const featured = games.filter((game) => game.featured);
+  // So that a game is easy to find. The order in src/games.json is the one of the large bands.
+  const sorted = games.toSorted((a, b) => t.games[a.id].title.localeCompare(t.games[b.id].title, t.code));
   return {
     title: t.siteName,
     hero: `<div class="wrap hero"><div class="hero-text"><h1>${esc(t.hero.title)}</h1><p>${esc(t.hero.text)}</p>${screen(games[0], t)}<p class="hint">${esc(t.hero.capHint)}</p></div>${mascot(t, games[0])}</div>`,
-    main: `${dock(games, t)}${featured.map((game) => gameBand(game, t, { more: game.content ? pageLink(game, t) : '' })).join('\n')}
-${overview(games, t)}
+    main: `${dock(sorted, games[0], t)}${featured.map((game) => gameBand(game, t, { more: game.content ? pageLink(game, t) : '' })).join('\n')}
+${overview(sorted, t)}
 <div class="about" id="about"><div class="wrap"><h2>${esc(t.about.title)}</h2><ul>${t.about.items.map((item) => `<li><h3>${esc(item.title)}</h3><p>${esc(item.text)}</p></li>`).join('')}</ul><a class="button" href="https://github.com/enr-beck">${esc(t.about.source)}</a></div></div>${secret(t)}<script type="module" src="../site.js"></script>`,
   };
 }
