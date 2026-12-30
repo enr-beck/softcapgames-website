@@ -127,6 +127,16 @@ test('prototypes come last and are marked on their tile and on their own page', 
   }
 });
 
+test('shared links show the picture of the website, or the one of the game on its page', () => {
+  for (const code of LANGUAGES) {
+    const png = readFileSync(file(`public/images/share-${code}.png`));
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
+    const imageOf = (path) => built[`${code}/${path}index.html`].match(/property="og:image" content="([^"]+)"/)[1];
+    for (const path of ['', 'imprint/', 'privacy/']) assert.equal(imageOf(path), `https://www.softcapgames.com/images/share-${code}.png`);
+    for (const { id } of withPage) assert.equal(imageOf(`${id}/`), `https://www.softcapgames.com/images/${id}/main-${code}.webp`);
+  }
+});
+
 test('every control has a name and a function', () => {
   const script = readFileSync(file('src/site.js'), 'utf8');
   for (const code of LANGUAGES)
