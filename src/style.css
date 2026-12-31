@@ -114,6 +114,7 @@ img, svg { display: block; max-width: 100%; }
 [data-game="shadow-side"] { --ground: #43204f; --ink: #ffeed2; --button: #ffc861; --button-ink: #3a1a45; }
 [data-game="i-was-here-before-me"] { --ground: #ffd9c7; --ink: #3d0c12; --button: #1f3fc4; --button-ink: #fff; }
 [data-game="who-took-the-e"] { --ground: #1b1713; --ink: #f8ecd0; --button: #f2b51d; --button-ink: #1b1713; }
+[data-game="blame-the-hedgehog"] { --ground: #1b2c62; --ink: #fff8e4; --button: #ffcf45; --button-ink: #2b1a30; }
 /* Among all games in the yellow of its light scheme, its page stays dark */
 .tile[data-game="who-took-the-e"] { --ground: #f2b51d; --ink: #1b1713; --button: #1b1713; --button-ink: #ffd050; }
 
@@ -247,6 +248,15 @@ img, svg { display: block; max-width: 100%; }
 [data-game="who-took-the-e"] :is(.tile h3, .words h1, .words h2) { padding-bottom: .14em; border-bottom: .12em solid; }
 [data-game="who-took-the-e"] ul { counter-reset: letter; }
 [data-game="who-took-the-e"] :is(.facts, .details) li::before { counter-increment: letter; content: counter(letter, upper-alpha) / ''; border-radius: 3px; background: #f1efe9; box-shadow: 0 0 0 1px #1b1713, 1.5px 2.5px #1b1713; color: #1b1713; font: 400 12px/18px 'Alfa Slab One', Georgia, serif; text-align: center; }
+
+/* The night above the allotments, with molehills. The page ends at the fence and in the soil. */
+[data-game="blame-the-hedgehog"] { --weight: 700; --mark: url(images/mark-blame-the-hedgehog.svg); background-image: radial-gradient(circle, #fff6d870 1.2px, #0000 1.8px), radial-gradient(circle, #fff6d84d 1px, #0000 1.6px), radial-gradient(circle, #fff6d838 1px, #0000 1.6px); background-position: 23px 31px, 88px 74px, 140px 12px; background-size: 173px 149px, 131px 167px, 211px 113px; }
+[data-game="blame-the-hedgehog"] :is(.tile h3, .words h1, .words h2) { text-shadow: 0 .09em #0c1638; }
+.detail[data-game="blame-the-hedgehog"] {
+  & .screens img { border: 3px solid #4a5d9e; }
+  & .gallery img { background: linear-gradient(#33458f, #e58f7c); }
+  & .news { padding-top: 116px; background: url(images/pattern-blame-the-hedgehog.svg) 50% 0 / 240px 84px repeat-x, linear-gradient(#0000 83px, #4a2c1a 83px); }
+}
 
 /* Ministry of Everything looks like the office in the game: a sign, papers on a cork board, the wood of the counter. Paper, cork
    and wood have the colours of its start screen. The numbers of the gallery are only decoration and not read out. */
