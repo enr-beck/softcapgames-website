@@ -6,6 +6,6 @@
   { "id": "ministry-of-everything", "url": "https://ministry-of-everything.softcapgames.com/", "page": true, "players": ["together"] },
   { "id": "forge-table", "url": "https://github.com/enr-beck/forge-table", "selfHosted": true, "page": "https://raw.githubusercontent.com/enr-beck/forge-table/main/docs/", "players": ["alone", "together"], "tile": { "image": "forge-table/text-cards.webp" } },
   { "id": "shadow-side", "url": "https://enr-beck.github.io/shadow-side/", "page": true, "prototype": true, "players": ["alone"] },
-  { "id": "echo", "url": "https://enr-beck.github.io/echo/", "page": true, "prototype": true, "players": ["alone"] },
-  { "id": "last-line", "url": "https://enr-beck.github.io/last-line/", "page": true, "prototype": true, "players": ["alone"], "tile": { "image": "last-line/game-{language}.webp" } }
+  { "id": "i-was-here-before-me", "url": "https://enr-beck.github.io/i-was-here-before-me/", "page": true, "prototype": true, "players": ["alone"] },
+  { "id": "who-took-the-e", "url": "https://enr-beck.github.io/who-took-the-e/", "page": true, "prototype": true, "players": ["alone"], "tile": { "image": "who-took-the-e/game-{language}.webp" } }
 ]

@@ -27,8 +27,8 @@
         "quadrant-reign": "Quadrant Kevin",
         "forge-table": "Kevins Table",
         "shadow-side": "Kevinseite",
-        "echo": "Kevin, Kevin, Kevin",
-        "last-line": "Kevins letzte Zeile"
+        "i-was-here-before-me": "Kevin war schon hier",
+        "who-took-the-e": "Wer hat den Kevin?"
       }
     },
     "night": {
@@ -74,13 +74,13 @@
       "short": "Schattenseite",
       "title": "Schattenseite"
     },
-    "echo": {
-      "short": "Echo",
-      "title": "Echo"
+    "i-was-here-before-me": {
+      "short": "Ich war schon hier",
+      "title": "Ich war schon hier"
     },
-    "last-line": {
-      "short": "Letzte Zeile",
-      "title": "Letzte Zeile"
+    "who-took-the-e": {
+      "short": "Wer hat das E?",
+      "title": "Wer hat das E?"
     }
   },
   "about": {
@@ -112,7 +112,7 @@
       { "title": "Verbundene Geräte in Amt für Alles", "text": "Wer in Amt für Alles einen Schichtcode eingibt oder am Schalter „Geräte verbinden“ wählt, verbindet sich mit unserem Server. Übertragen werden der Schichtcode, dein Platz im Spiel, der Stand der Uhr, Ereignisse wie ein Stromausfall, ob ein Formular in der Rohrpost unterwegs ist und welches Siegel ein Platz darauf stempelt, nach der Schicht deren Ergebnis (wie sie endete, die Zeit pro Fall und die Fehler), beim Start der nächsten Schicht deren Code, Einstellungen und Platzverteilung, ein zufälliger Schlüssel für den Raum oder dein Gerät und technisch bedingt deine IP-Adresse. Der Server gibt Uhr, Ereignisse, Rohrpost, Ergebnis, die vergebenen Plätze und die nächste Schicht an die Geräte im Raum weiter. Er hält den Raum nur im Arbeitsspeicher und löscht ihn, wenn der Schalter die Schicht verlässt. Startet stattdessen für alle die nächste Schicht oder bricht seine Verbindung ab, löscht er ihn etwa eine Stunde danach. Protokolle führt er nicht. Grundlage ist das berechtigte Interesse, das gemeinsame Spiel zu ermöglichen (Art. 6 Abs. 1 lit. f DSGVO)." },
       { "title": "Feierabend: Cubicle Survivors", "text": "Das Spiel unter cubicle-survivors.softcapgames.com liegt auf demselben Server. Es hat eine freiwillige Rangliste, für die dein Name und deine Ergebnisse gespeichert werden, und deshalb einen eigenen Datenschutzhinweis. Du findest ihn auf dem Startbildschirm des Spiels." },
       { "title": "Quadrant Reign", "text": "Das Spiel unter quadrant-reign.softcapgames.com liegt auf demselben Server. Für das Online-Spiel gibt es Konten, deshalb hat es einen eigenen Datenschutzhinweis. Du findest ihn auf der Startseite des Spiels." },
-      { "title": "Andere Spiele und Links", "text": "Schriften und Bilder kommen von diesem Server, beim Lesen dieser Seite wird kein anderer Anbieter aufgerufen. Erst wenn du ein anderes Spiel oder GitHub öffnest, gelten die Datenschutzhinweise der jeweiligen Seite. Die Prototypen Schattenseite, Echo und Letzte Zeile und die alten Adressen der Spiele liegen bei GitHub Pages, einem Dienst der GitHub Inc. in den USA." },
+      { "title": "Andere Spiele und Links", "text": "Schriften und Bilder kommen von diesem Server, beim Lesen dieser Seite wird kein anderer Anbieter aufgerufen. Erst wenn du ein anderes Spiel oder GitHub öffnest, gelten die Datenschutzhinweise der jeweiligen Seite. Die Prototypen „Schattenseite“, „Ich war schon hier“ und „Wer hat das E?“ und die alten Adressen der Spiele liegen bei GitHub Pages, einem Dienst der GitHub Inc. in den USA." },
       { "title": "Deine Rechte", "text": "Du kannst Auskunft, Berichtigung, Löschung, Einschränkung und Übertragung deiner Daten verlangen und der Verarbeitung widersprechen. Schreib dafür an die Adresse im Impressum. Außerdem kannst du dich bei einer Datenschutzbehörde beschweren." }
     ]
   }
