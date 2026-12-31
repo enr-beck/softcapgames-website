@@ -29,7 +29,7 @@
         "shadow-side": "Kevin Side",
         "i-was-here-before-me": "Kevin Was Here Before Me",
         "who-took-the-e": "Who Took the Kevin?",
-        "maulwurf": "Kevin the Mole"
+        "blame-the-hedgehog": "Blame Kevin"
       }
     },
     "night": {
@@ -84,9 +84,9 @@
       "short": "Who Took the E?",
       "title": "Who Took the E?"
     },
-    "maulwurf": {
-      "short": "Mole",
-      "title": "Mole"
+    "blame-the-hedgehog": {
+      "short": "Blame the Hedgehog",
+      "title": "Blame the Hedgehog"
     }
   },
   "about": {

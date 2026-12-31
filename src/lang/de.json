@@ -29,7 +29,7 @@
         "shadow-side": "Kevinseite",
         "i-was-here-before-me": "Kevin war schon hier",
         "who-took-the-e": "Wer hat den Kevin?",
-        "maulwurf": "Kevinwurf"
+        "blame-the-hedgehog": "Kevin war’s"
       }
     },
     "night": {
@@ -84,9 +84,9 @@
       "short": "Wer hat das E?",
       "title": "Wer hat das E?"
     },
-    "maulwurf": {
-      "short": "Maulwurf",
-      "title": "Maulwurf"
+    "blame-the-hedgehog": {
+      "short": "Der Igel war’s",
+      "title": "Der Igel war’s"
     }
   },
   "about": {

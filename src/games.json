@@ -8,5 +8,5 @@
   { "id": "shadow-side", "url": "https://shadow-side.softcapgames.com/", "page": true, "prototype": true, "players": ["alone"] },
   { "id": "i-was-here-before-me", "url": "https://i-was-here-before-me.softcapgames.com/", "page": true, "prototype": true, "players": ["alone"] },
   { "id": "who-took-the-e", "url": "https://who-took-the-e.softcapgames.com/", "page": true, "prototype": true, "players": ["alone"], "tile": { "image": "who-took-the-e/game-{language}.webp" } },
-  { "id": "maulwurf", "url": "https://maulwurf.softcapgames.com/", "page": true, "prototype": true, "players": ["together"] }
+  { "id": "blame-the-hedgehog", "url": "https://blame-the-hedgehog.softcapgames.com/", "page": true, "prototype": true, "players": ["together"] }
 ]

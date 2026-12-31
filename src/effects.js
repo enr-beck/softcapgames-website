@@ -741,6 +741,98 @@ const effects = {
       },
     };
   },
+
+  // A tap digs up the ground, and the hedgehog comes running and gets the blame
+  'blame-the-hedgehog'() {
+    let [hills, crumbs, hedgehog] = [[], [], null];
+    const SPEED = 330;
+    const dig = ({ x, y, ground }) => {
+      hills.push({ x, y, ground, age: 0 });
+      hills = hills.slice(-24);
+      for (let i = 0; i < 9; i++) crumbs.push({ x, y: y - 10, vx: random(-120, 120), vy: random(-230, -90), size: random(2, 4.5), life: 1 });
+      const { left, right } = view();
+      // From the side that is further away, so that there is something to see
+      hedgehog ??= { x: x > (left + right) / 2 ? left - 50 : right + 50, y: y + 8, step: 0, side: 1 };
+      Object.assign(hedgehog, { target: { x, y }, wait: 2.2, away: null });
+    };
+    const spines = (radius, inner) => {
+      const path = new Path2D();
+      for (let i = 0; i <= 18; i++) {
+        const angle = Math.PI * (0.94 + (i / 18) * 0.92);
+        const r = i % 2 ? radius : inner;
+        path.lineTo(Math.cos(angle) * r, Math.sin(angle) * r * 0.9);
+      }
+      path.closePath();
+      return path;
+    };
+    const [outer, inner] = [spines(30, 23), spines(24, 18)];
+    const drawHedgehog = ({ step, side, startled }) => {
+      c.scale(side, 1);
+      const swing = startled ? 0 : Math.sin(step) * 5;
+      stroke('#b57a50', 5, `M-12 6L${-12 + swing} 14M10 6L${10 - swing} 14`);
+      fill('#5b3b2a', outer);
+      fill('#f7dfb8', 'M4-14Q24-14 35 1 37 5 32 7 18 12-20 9-24 2-10-2 4-4 4-14z');
+      fill('#8a5f42', inner);
+      dot('#c98f63', 11, -10, 5);
+      dot('#2b1a30', 35, 2, 3.4);
+      dot('#fffdf4', 21, -4, startled ? 5.5 : 4);
+      dot('#1c1628', 22, -4, 2.2);
+      if (startled) {
+        dot('#7a3f26', 27, 6, 2);
+        stroke('#ffcf45', 3.5, 'M30-34V-24M30-18V-17.900');
+      }
+    };
+    return {
+      tap: dig,
+      arrive: dig,
+      draw(dt) {
+        let moving = false;
+        for (const hill of hills) {
+          hill.age += dt;
+          moving ||= hill.age < 1 || !hill.ground;
+          at(hill.x, hill.y, () => {
+            fill('#8a5732', 'M-30 8Q-18-22 0-22T30 8z');
+            fill('#643c20', 'M0-22Q18-22 30 8H10Q10-10 0-22z');
+            c.fillStyle = '#3b2212';
+            c.beginPath();
+            c.ellipse(0, -18, 12, 5, 0, 0, TAU);
+            c.fill();
+          }, { size: spring(hill.age) * fading(hill) });
+        }
+        hills = hills.filter((hill) => !gone(hill));
+        for (const crumb of crumbs) {
+          crumb.life -= dt * 1.2;
+          crumb.vy += 520 * dt;
+          crumb.x += crumb.vx * dt;
+          crumb.y += crumb.vy * dt;
+          at(crumb.x, crumb.y, () => dot('#8a5732', 0, 0, crumb.size), { alpha: Math.max(0, crumb.life) });
+        }
+        crumbs = crumbs.filter(({ life }) => life > 0);
+        if (hedgehog) {
+          const { left, right } = view();
+          // It stops next to the hill, on the side it comes from, and leaves that way too
+          hedgehog.away ??= hedgehog.x < hedgehog.target.x ? -1 : 1;
+          const leaves = hedgehog.wait <= 0;
+          const x = leaves ? (hedgehog.away < 0 ? left - 60 : right + 60) : hedgehog.target.x + hedgehog.away * 66;
+          const y = hedgehog.target.y;
+          const far = Math.hypot(x - hedgehog.x, y - hedgehog.y);
+          const go = Math.min(1, (SPEED * dt) / Math.max(far, 1));
+          const there = far < 2;
+          if (there && leaves) hedgehog = null;
+          else {
+            if (there) hedgehog.wait -= dt;
+            hedgehog.side = there ? -hedgehog.away : Math.sign(x - hedgehog.x) || 1;
+            hedgehog.x += (x - hedgehog.x) * go;
+            hedgehog.y += (y - hedgehog.y) * go;
+            hedgehog.step += dt * 22;
+            hedgehog.startled = there;
+            at(hedgehog.x, hedgehog.y - (there ? 0 : Math.abs(Math.sin(hedgehog.step)) * 3), () => drawHedgehog(hedgehog));
+          }
+        }
+        return moving || crumbs.length > 0 || hedgehog !== null;
+      },
+    };
+  },
 };
 
 let [effect, frame, timer, before, asleep] = [null, 0, 0, 0, false];
