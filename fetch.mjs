@@ -11,7 +11,10 @@ import { LANGUAGES, SITE } from './build.mjs';
 const MAX_SIZE = 2_000_000;
 
 export function picturesOf(page) {
-  return LANGUAGES.flatMap((code) => [page[code].picture, ...page[code].screens, ...(page[code].events?.pictures ?? []), ...page[code].gallery.pictures]);
+  return LANGUAGES.flatMap((code) => {
+    const { picture, scene, features, screens, events, gallery, garden, looks } = page[code];
+    return [picture, scene, ...features.map((feature) => feature.picture), ...screens, ...(events?.pictures ?? []), ...gallery.pictures, garden?.picture, ...(garden?.pictures ?? []), ...(looks?.pictures ?? [])].filter(Boolean);
+  });
 }
 
 // Throws if the page cannot be shown
@@ -37,14 +40,26 @@ export function checkPage(page) {
     const t = page[code];
     need(isText(t?.text), `${code}.text is missing`);
     for (const fact of list(t.facts, `${code}.facts`)) need(isText(fact), `${code}.facts has an empty entry`);
-    for (const { title, text } of list(t.features, `${code}.features`)) need(isText(title) && isText(text), `${code}.features has an incomplete entry`);
+    for (const feature of list(t.features, `${code}.features`)) {
+      need(isText(feature.title) && isText(feature.text), `${code}.features has an incomplete entry`);
+      if (feature.picture) picture(feature.picture, `${code}.features: ${feature.picture.file}`);
+      need(feature.colour === undefined || /^[a-z]+$/.test(feature.colour), `${code}.features has an invalid colour`);
+    }
+    for (const title of Object.values(t.titles ?? {})) need(isText(title), `${code}.titles has an empty entry`);
     picture(t.picture, `${code}.picture`);
-    for (const shot of [...list(t.screens, `${code}.screens`, 0), ...(t.events ? list(t.events.pictures, `${code}.events`) : []), ...list(t.gallery?.pictures, `${code}.gallery`, 0)]) {
+    if (t.scene) picture(t.scene, `${code}.scene`);
+    if (t.garden) {
+      need(isText(t.garden.title) && isText(t.garden.text), `${code}.garden has no title or text`);
+      picture(t.garden.picture, `${code}.garden`);
+      for (const plot of list(t.garden.pictures, `${code}.garden.pictures`)) picture(plot, `${code}.garden: ${plot?.file}`);
+    }
+    for (const shot of [...list(t.screens, `${code}.screens`, 0), ...(t.events ? list(t.events.pictures, `${code}.events`) : []), ...(t.looks ? list(t.looks.pictures, `${code}.looks`) : []), ...list(t.gallery?.pictures, `${code}.gallery`, 0)]) {
       picture(shot, `${code}: ${shot?.file}`);
       need(isText(shot.caption), `${code}: ${shot.file} has no caption`);
+      need(shot.title === undefined || (isText(shot.title) && isText(shot.text)), `${code}: ${shot.file} has a title or text missing`);
     }
     need(!t.gallery.pictures.length || (isText(t.gallery.title) && isText(t.gallery.text)), `${code}.gallery has no title or text`);
-    need(!t.events || (isText(t.events.title) && isText(t.events.text)), `${code}.events has no title or text`);
+    for (const name of ['events', 'looks']) need(!t[name] || (isText(t[name].title) && isText(t[name].text)), `${code}.${name} has no title or text`);
     for (const { time, title, text } of list(t.highlights, `${code}.highlights`, 0)) need(isTime(time) && isText(title) && isText(text), `${code}.highlights has an incomplete entry`);
   }
   return page;

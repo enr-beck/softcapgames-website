@@ -27,6 +27,17 @@ The game publishes `website/page.json` and its pictures (WebP) next to itself. F
 | `languages` | codes of the languages of the game |
 | `de`, `en` | `text`, `facts`, `features`, `picture`, `screens`, `events`, `gallery` and `highlights`, in the language. `events` is optional and looks like `gallery`: a title, a text and pictures of what can happen in the game |
 
+A game can also bring more, [blame-the-hedgehog](https://github.com/enr-beck/blame-the-hedgehog) is the example. Only its styles use all of it so far, under `.detail[data-game="blame-the-hedgehog"]` in `src/style.css`:
+
+| In `de`, `en` | Content |
+|---|---|
+| `scene` | a wide picture at the top of the page, instead of `picture`. The name of the game is on a sign in front of it |
+| `titles` | headings, `features` and `screens` |
+| `picture` and `colour` in `features` | a small picture, and the name of a colour for the heading |
+| `title`, `text` and `tag` in a picture of `gallery` or `looks` | stand below the picture instead of `caption`, which is shown with it in large |
+| `garden` | `title`, `text`, a `picture` and small `pictures` |
+| `looks` | like `gallery` |
+
 **Update right after publishing:** after publishing, a game starts the workflow CI here, so its page is up to date a few minutes later. The run is then called “Update from cubicle-survivors”, for example. For that, its repository needs the secret `WEBSITE_TOKEN`. Without it, the page is updated at night. By hand: Actions → CI → Run workflow.
 
 The token is a [fine-grained one](https://github.com/settings/personal-access-tokens/new?name=softcapgames-website&target_name=enr-beck&expires_in=366&actions=write) that can only access `softcapgames-website`, with the permission Actions: Read and write. It cannot change code. All games use the same one. If it has expired, the job “website” of the games fails and their pages are only updated at night. Then create a new one and replace the secret in every game:

@@ -979,12 +979,14 @@ const pointOf = ({ clientX, clientY, target }) => {
 
 // An empty place at the end of the first band, below the words or the picture
 function free() {
-  const [words, band, picture] = [detail.querySelector('.words'), detail.querySelector('.game'), detail.querySelector('.picture')].map(place);
-  const beside = picture.y < words.y + words.height && picture.x > words.x;
+  const [words, band] = [detail.querySelector('.words'), detail.querySelector('.game')].map(place);
+  // A page with a scene has none
+  const picture = detail.querySelector('.picture') && place(detail.querySelector('.picture'));
+  const beside = picture && picture.y < words.y + words.height && picture.x > words.x;
   const x = beside ? picture.x + picture.width / 2 : width * 0.72;
   const from = beside ? picture.y + picture.height : words.y + words.height;
   // On a phone, that is so narrow that what lands there touches the text below and has to leave again
-  return { x, y: (from + band.y + band.height) / 2 + 10, target: detail, ground: beside };
+  return { x, y: (from + band.y + band.height) / 2 + 10, target: detail, ground: Boolean(beside) };
 }
 
 function start() {

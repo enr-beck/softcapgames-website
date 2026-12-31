@@ -9,7 +9,8 @@ function show(index) {
   current = (index + links.length) % links.length;
   const link = links[current];
   const small = link.querySelector('img');
-  const caption = link.parentElement.querySelector('figcaption')?.textContent ?? '';
+  const text = link.parentElement.querySelector('figcaption');
+  const caption = text?.dataset.caption ?? text?.textContent ?? '';
   // Without this, the previous picture stays until the next one has loaded
   image.removeAttribute('src');
   for (const name of ['width', 'height', 'alt']) image.setAttribute(name, small.getAttribute(name));
