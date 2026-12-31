@@ -112,10 +112,10 @@ img, svg { display: block; max-width: 100%; }
 [data-game="quadrant-reign"] { --ground: #0a1122; --ink: #dcecff; --button: #6fd3ff; --button-ink: #06121f; }
 [data-game="forge-table"] { --ground: #15120e; --ink: #efe7d8; --button: #c9a227; --button-ink: #1a1308; }
 [data-game="shadow-side"] { --ground: #43204f; --ink: #ffeed2; --button: #ffc861; --button-ink: #3a1a45; }
-[data-game="echo"] { --ground: #ffd9c7; --ink: #3d0c12; --button: #1f3fc4; --button-ink: #fff; }
-[data-game="last-line"] { --ground: #1b1713; --ink: #f8ecd0; --button: #f2b51d; --button-ink: #1b1713; }
+[data-game="i-was-here-before-me"] { --ground: #ffd9c7; --ink: #3d0c12; --button: #1f3fc4; --button-ink: #fff; }
+[data-game="who-took-the-e"] { --ground: #1b1713; --ink: #f8ecd0; --button: #f2b51d; --button-ink: #1b1713; }
 /* Among all games in the yellow of its light scheme, its page stays dark */
-.tile[data-game="last-line"] { --ground: #f2b51d; --ink: #1b1713; --button: #1b1713; --button-ink: #ffd050; }
+.tile[data-game="who-took-the-e"] { --ground: #f2b51d; --ink: #1b1713; --button: #1b1713; --button-ink: #ffd050; }
 
 .badge-prototype { padding: 4px 16px; border: 2px dashed currentColor; border-radius: 99px; font: 600 1rem/1.4 Fredoka, Nunito, system-ui, sans-serif; }
 
@@ -143,7 +143,7 @@ img, svg { display: block; max-width: 100%; }
 /* Part of a picture, always filling the tile: left and top in percent of the picture, and how much it is enlarged */
 #quadrant-reign .crop { --x: 12%; --y: 0%; --width: 208%; }
 #forge-table .crop { --x: 17%; --y: 53%; --width: 250%; }
-#last-line .crop { --x: 1%; --y: 2%; --width: 196%; }
+#who-took-the-e .crop { --x: 1%; --y: 2%; --width: 196%; }
 .thumb { overflow: hidden; }
 .crop { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
 .thumb .crop :is(img, canvas) { position: static; width: var(--width); max-width: none; height: auto; aspect-ratio: auto; transform: translate(calc(-1 * var(--x)), calc(-1 * var(--y))); }
@@ -235,18 +235,18 @@ img, svg { display: block; max-width: 100%; }
 [data-game="shadow-side"] :is(.tile h3, .words h1, .words h2) { color: #ffe3a3; text-shadow: .05em .06em #1d0b26, .1em .12em #1d0b26d0, .15em .18em #1d0b2690, .2em .24em #1d0b2650; }
 
 /* The tiles of a room, and echoes that follow behind */
-[data-game="echo"] { background-image: conic-gradient(#f9c3aa 25%, #0000 0 50%, #f9c3aa 0 75%, #0000 0); background-size: 96px 96px; }
-[data-game="echo"] :is(.tile h3, .words h1, .words h2) { text-shadow: .13em 0 #e8792d66, .26em 0 #2f9d9440; }
-[data-game="echo"] :is(.facts, .details) li::before { width: 14px; height: 16px; margin: .24em 2px 0; border-radius: 7px 7px 2px 2px; background: radial-gradient(circle at 4.5px 6.5px, #fff 1.7px, #0000 2.1px), radial-gradient(circle at 10px 6.5px, #fff 1.7px, #0000 2.1px), var(--ghost, #1f3fc4); }
-[data-game="echo"] li:nth-child(3n + 2) { --ghost: #d9651a; }
-[data-game="echo"] li:nth-child(3n) { --ghost: #23857d; }
+[data-game="i-was-here-before-me"] { background-image: conic-gradient(#f9c3aa 25%, #0000 0 50%, #f9c3aa 0 75%, #0000 0); background-size: 96px 96px; }
+[data-game="i-was-here-before-me"] :is(.tile h3, .words h1, .words h2) { text-shadow: .13em 0 #e8792d66, .26em 0 #2f9d9440; }
+[data-game="i-was-here-before-me"] :is(.facts, .details) li::before { width: 14px; height: 16px; margin: .24em 2px 0; border-radius: 7px 7px 2px 2px; background: radial-gradient(circle at 4.5px 6.5px, #fff 1.7px, #0000 2.1px), radial-gradient(circle at 10px 6.5px, #fff 1.7px, #0000 2.1px), var(--ghost, #1f3fc4); }
+[data-game="i-was-here-before-me"] li:nth-child(3n + 2) { --ghost: #d9651a; }
+[data-game="i-was-here-before-me"] li:nth-child(3n) { --ghost: #23857d; }
 
 /* Printed dots, wooden letters and the line below a word */
-[data-game="last-line"] { --head: 'Alfa Slab One'; --weight: 400; --scale: .95; background-image: radial-gradient(circle, var(--dots, #f8ecd012) 1.8px, #0000 2.3px), radial-gradient(circle, var(--dots, #f8ecd012) 1.8px, #0000 2.3px); background-position: 0 0, 7px 7px; background-size: 14px 14px; }
-.tile[data-game="last-line"] { --dots: #1b17131c; }
-[data-game="last-line"] :is(.tile h3, .words h1, .words h2) { padding-bottom: .14em; border-bottom: .12em solid; }
-[data-game="last-line"] ul { counter-reset: letter; }
-[data-game="last-line"] :is(.facts, .details) li::before { counter-increment: letter; content: counter(letter, upper-alpha) / ''; border-radius: 3px; background: #f1efe9; box-shadow: 0 0 0 1px #1b1713, 1.5px 2.5px #1b1713; color: #1b1713; font: 400 12px/18px 'Alfa Slab One', Georgia, serif; text-align: center; }
+[data-game="who-took-the-e"] { --head: 'Alfa Slab One'; --weight: 400; --scale: .95; background-image: radial-gradient(circle, var(--dots, #f8ecd012) 1.8px, #0000 2.3px), radial-gradient(circle, var(--dots, #f8ecd012) 1.8px, #0000 2.3px); background-position: 0 0, 7px 7px; background-size: 14px 14px; }
+.tile[data-game="who-took-the-e"] { --dots: #1b17131c; }
+[data-game="who-took-the-e"] :is(.tile h3, .words h1, .words h2) { padding-bottom: .14em; border-bottom: .12em solid; }
+[data-game="who-took-the-e"] ul { counter-reset: letter; }
+[data-game="who-took-the-e"] :is(.facts, .details) li::before { counter-increment: letter; content: counter(letter, upper-alpha) / ''; border-radius: 3px; background: #f1efe9; box-shadow: 0 0 0 1px #1b1713, 1.5px 2.5px #1b1713; color: #1b1713; font: 400 12px/18px 'Alfa Slab One', Georgia, serif; text-align: center; }
 
 /* Ministry of Everything looks like the office in the game: a sign, papers on a cork board, the wood of the counter. Paper, cork
    and wood have the colours of its start screen. The numbers of the gallery are only decoration and not read out. */
