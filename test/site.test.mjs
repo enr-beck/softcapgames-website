@@ -171,7 +171,7 @@ test('the cap has every button of the code', () => {
 });
 
 test('internal links lead to existing pages and files', () => {
-  const sources = new Set(['style.css', 'start.js', 'imprint.js', 'contact.js', 'site.js', 'viewer.js']);
+  const sources = new Set(['style.css', 'start.js', 'imprint.js', 'contact.js', 'site.js', 'viewer.js', 'effects.js']);
   for (const [path, html] of Object.entries(built))
     for (const [, link] of html.matchAll(/(?:href|src)="([^"#:]+)"/g)) {
       const target = new URL(link, `http://x/${path}`).pathname.slice(1).replace(/(^|\/)$/, '$1index.html');
@@ -199,6 +199,17 @@ test('the page of a game shows what the game says, without its HTML', () => {
     }
 });
 
+test('the page of a game ends with the ways to all games and back to its top', () => {
+  for (const code of LANGUAGES) {
+    const t = json(`src/lang/${code}.json`);
+    assert.ok(built[`${code}/index.html`].includes(' id="games"'), code);
+    for (const { id } of withPage) {
+      const end = built[`${code}/${id}/index.html`].split('class="updated"')[1];
+      assert.ok(end.includes(`href="../#games">${t.page.all}</a>`) && end.includes(`href="#top">${t.controls.top}</a>`), `${code}/${id}`);
+    }
+  }
+});
+
 test('every picture on the page of a game opens in large, also without scripts', () => {
   for (const { id } of withPage)
     for (const code of LANGUAGES) {
@@ -208,6 +219,20 @@ test('every picture on the page of a game opens in large, also without scripts',
         assert.ok(html.includes(`<a class="zoom" href="../../images/${id}/${name}.webp" aria-label="${open}: Picture ${name}.webp"><img src="../../images/${id}/${name}.webp"`), `${code}/${id}: ${name}`);
       assert.ok(html.includes('<dialog class="viewer"') && html.includes('src="../../viewer.js"'), `${code}/${id}`);
     }
+});
+
+test('every page of a game has its effect, and the ministry the words for its stamps', () => {
+  const script = readFileSync(file('src/effects.js'), 'utf8');
+  for (const { id } of withPage) {
+    assert.match(script, new RegExp(`^  '${id}'\\(\\) \\{$`, 'm'), id);
+    for (const code of LANGUAGES) {
+      const html = built[`${code}/${id}/index.html`];
+      assert.ok(html.includes('src="../../effects.js"'), `${code}/${id}`);
+      const stamps = json(`src/lang/${code}.json`).stamps[id];
+      assert.equal(html.includes(`data-stamps="${stamps?.join('|')}"`), Boolean(stamps), `${code}/${id}`);
+    }
+  }
+  assert.ok(built['de/ministry-of-everything/index.html'].includes('data-stamps="Genehmigt|'));
 });
 
 test('only a game that says what can happen in it has a part about that', async () => {
