@@ -111,7 +111,7 @@ img, svg { display: block; max-width: 100%; }
 [data-game="ministry-of-everything"] { --ground: #c6d0c3; --ink: #2a1014; --button: #2134a6; --button-ink: #fff; }
 [data-game="quadrant-reign"] { --ground: #0a1122; --ink: #dcecff; --button: #6fd3ff; --button-ink: #06121f; }
 [data-game="forge-table"] { --ground: #15120e; --ink: #efe7d8; --button: #c9a227; --button-ink: #1a1308; }
-[data-game="shadow-side"] { --ground: #43204f; --ink: #ffeed2; --button: #ffc861; --button-ink: #3a1a45; }
+[data-game="shadow-side"] { --ground: #221642; --ink: #ffeed2; --button: #ffcf6a; --button-ink: #3a1a45; }
 [data-game="i-was-here-before-me"] { --ground: #ffd9c7; --ink: #3d0c12; --button: #1f3fc4; --button-ink: #fff; }
 [data-game="who-took-the-e"] { --ground: #1b1713; --ink: #f8ecd0; --button: #f2b51d; --button-ink: #1b1713; }
 [data-game="blame-the-hedgehog"] { --ground: #1b2c62; --ink: #fff8e4; --button: #ffcf45; --button-ink: #2b1a30; }
@@ -231,9 +231,49 @@ img, svg { display: block; max-width: 100%; }
 [data-game="forge-table"] :is(.tile h3, .words h1, .words h2) { background: linear-gradient(#fff3c4 15%, #fbe6a0 45%, #c98f2c 85%) text; color: #0000; }
 [data-game="forge-table"] :is(.facts, .details) li::before { width: 12px; height: 16px; margin: .24em 3px 0; border: 2px solid #c9a227; border-radius: 3px; background: linear-gradient(#8d95a3 45%, #e9dcbc 45%); rotate: 8deg; }
 
-/* The curtain of the theatre, stars, and every title casts a shadow */
-[data-game="shadow-side"] { --mark: url(images/mark-shadow-side.svg); background-image: repeating-linear-gradient(90deg, #0000 0, #1b082659 20px, #ffffff12 38px, #0000 56px); }
-[data-game="shadow-side"] :is(.tile h3, .words h1, .words h2) { color: #ffe3a3; text-shadow: .05em .06em #1d0b26, .1em .12em #1d0b26d0, .15em .18em #1d0b2690, .2em .24em #1d0b2650; }
+/* The wall of the theatre in the evening, stars, and the title on the sign above the entrance. A tile has it without the bulbs. */
+[data-game="shadow-side"] { --mark: url(images/mark-shadow-side.svg); --night: #0e0820; background-image: linear-gradient(#0000 40%, #0e0820b0), url(images/pattern-shadow-side.svg); }
+[data-game="shadow-side"] :is(.tile h3, .words h1, .words h2) { background: radial-gradient(farthest-side, #fff8df 60%, #ffdf95); color: #3a1a45; }
+.tile[data-game="shadow-side"] h3 { margin: 4px 4px 8px; padding: 4px 12px 5px; border-radius: 3px; box-shadow: 0 0 0 3px #c2342b, 0 0 0 4.5px #e0a040, 0 0 24px 4px #ffcf6a40; }
+/* The page: outside the wall and at its end the pavement with people waiting, in between the hall with the audience in front of
+   the scenes. The lamp of src/effects.js moves the shadows of the sign and the ticket. Without it, they fall straight down. */
+.detail[data-game="shadow-side"] {
+  --shadow-x: 0; --shadow-y: .6;
+  background-image: radial-gradient(1000px 640px at 50% 240px, #ffcf6a33, #0000), linear-gradient(#0000 30%, #0e0820cc), url(images/pattern-shadow-side.svg);
+  & .words h1 {
+    --bulb: radial-gradient(circle, #fff8df 3.5px, #ffcf6a80 4.5px, #0000 9px);
+    max-width: 100%; margin: 3px 3px 10px; padding: 34px clamp(26px, 3vw, 38px) 36px; border-radius: 12px;
+    background: var(--bulb) top / 20px 17px round no-repeat, var(--bulb) bottom / 20px 17px round no-repeat, var(--bulb) left / 17px 20px no-repeat round, var(--bulb) right / 17px 20px no-repeat round, radial-gradient(farthest-side, #fff8df 60%, #ffdf95) center / calc(100% - 34px) calc(100% - 34px) no-repeat, #c2342b;
+    box-shadow: 0 0 0 3px #e0a040, 0 0 60px 8px #ffcf6a59, var(--cast);
+    text-shadow: none;
+  }
+  /* Above the shadow of the sign */
+  & .badge-prototype { position: relative; z-index: 1; }
+  & :is(.words h1, .picture, .screens img) { --cast: calc(var(--shadow-x) * 22px) calc(var(--shadow-y) * 22px) 0 -1px #06030fc0; }
+  & :is(.picture, .screens img) { box-shadow: var(--cast); }
+  /* A ticket with a stub. The notches are cut out of both parts, so the shadow has to follow their shape. */
+  & .game .button {
+    --hole: #0000 8.5px, #000 9px;
+    position: relative; isolation: isolate; min-height: 64px; padding: 12px 84px 12px 32px; border-radius: 0; background: none; box-shadow: none; font-size: 1.35rem; rotate: -1.2deg;
+    filter: drop-shadow(calc(var(--shadow-x) * 14px) calc(var(--shadow-y) * 14px) 0 #06030fc0);
+  }
+  & .game .button::before, & .game .button::after { content: ''; position: absolute; z-index: -1; inset-block: 0; }
+  & .game .button::before { left: 0; right: 60px; background: linear-gradient(#fff6de, #f1dcae); mask: radial-gradient(circle at 0 50%, var(--hole)) left / 51% 100% no-repeat, radial-gradient(circle at 100% 0, var(--hole)) top right / 50% 51% no-repeat, radial-gradient(circle at 100% 100%, var(--hole)) bottom right / 50% 50% no-repeat; }
+  & .game .button::after { right: 0; width: 60px; border-left: 3px dashed #f1dcae; background: var(--mark) center / 26px no-repeat, linear-gradient(#c23f35, #b3202a); mask: radial-gradient(circle at 100% 50%, var(--hole)) right / 51% 100% no-repeat, radial-gradient(circle at 0 0, var(--hole)) top left / 50% 51% no-repeat, radial-gradient(circle at 0 100%, var(--hole)) bottom left / 50% 50% no-repeat; mask-clip: border-box; mask-origin: border-box; }
+  & .button:focus-visible { outline-color: var(--ink); }
+  /* Their grounds are below the layer of the lamp, so that its light also falls into the hall and on the pavement */
+  & :is(.gallery, .news) { position: static; }
+  & :is(.gallery, .news) .wrap { position: relative; z-index: 1; }
+  & .gallery { padding-block: clamp(48px, 7vw, 96px) 170px; border-top: 5px solid #e0a040; background: url(images/audience-shadow-side.svg) bottom center repeat-x, radial-gradient(60% 150px at 50% calc(100% - 70px), #8a2231, #0000), linear-gradient(#6b1521, #3d0a15); }
+  & .gallery figure { display: grid; justify-items: center; }
+  /* Signs made of brass */
+  & .gallery figcaption, & .news .button { border-radius: 6px; background: radial-gradient(circle at 10px 50%, #6d4312 2px, #0000 3px), radial-gradient(circle at calc(100% - 10px) 50%, #6d4312 2px, #0000 3px), linear-gradient(160deg, #fbe7ab, #e3b45c 45%, #fbe7ab 60%, #c08a35); color: #43240a; }
+  & .gallery figcaption { padding: 4px 24px 5px; box-shadow: 0 3px 0 #6d4312; text-align: center; }
+  & .news { padding: clamp(48px, 7vw, 96px) 0 190px; background: url(images/street-shadow-side.svg) bottom center / 1000px 150px no-repeat, linear-gradient(#6f5aa8, #6f5aa8) bottom 110px center / 100% 6px no-repeat, linear-gradient(#35265c, #221642) bottom / 100% 110px no-repeat; }
+}
+@media (max-width: 600px) {
+  .detail[data-game="shadow-side"] .news { background-image: url(images/street-narrow-shadow-side.svg), linear-gradient(#6f5aa8, #6f5aa8), linear-gradient(#35265c, #221642); background-size: 360px 150px, 100% 6px, 100% 110px; }
+}
 
 /* The tiles of a room, and echoes that follow behind */
 [data-game="i-was-here-before-me"] { background-image: conic-gradient(#f9c3aa 25%, #0000 0 50%, #f9c3aa 0 75%, #0000 0); background-size: 96px 96px; }
@@ -312,9 +352,8 @@ img, svg { display: block; max-width: 100%; }
 [data-game="forge-table"] .tilt { transform: perspective(900px) rotateX(var(--turn-x)) rotateY(var(--turn-y)); transition-duration: .08s; }
 [data-game="forge-table"] .tilt::after { content: ''; position: absolute; inset: 0; border-radius: 14px; background: radial-gradient(circle at var(--shine-x) var(--shine-y), #fff6, #fff0 45%), linear-gradient(115deg, #ff7ab800 calc(var(--shine-x) - 40%), #ffd76a66 calc(var(--shine-x) - 15%), #7affd366 var(--shine-x), #7ab0ff66 calc(var(--shine-x) + 15%), #ff7ab800 calc(var(--shine-x) + 40%)); mix-blend-mode: screen; opacity: .6; pointer-events: none; }
 [data-game="forge-table"] .picture .tilt::after { border-radius: 20px; }
-.lit { --shadow-x: .5; --shadow-y: .5; }
-.lit[data-game] :is(h1, h2, h3) { text-shadow: calc(var(--shadow-x) * .08em) calc(var(--shadow-y) * .08em) #1d0b26, calc(var(--shadow-x) * .16em) calc(var(--shadow-y) * .16em) #1d0b26c0, calc(var(--shadow-x) * .26em) calc(var(--shadow-y) * .26em) .03em #1d0b2680, calc(var(--shadow-x) * .38em) calc(var(--shadow-y) * .38em) .06em #1d0b2650; }
-.lit :is(.picture, .button, figure img) { box-shadow: calc(var(--shadow-x) * 22px) calc(var(--shadow-y) * 22px) 0 -2px #1d0b2680; }
+.lit[data-game] :is(h2, h3) { text-shadow: calc(var(--shadow-x) * .08em) calc(var(--shadow-y) * .08em) #06030f, calc(var(--shadow-x) * .16em) calc(var(--shadow-y) * .16em) #06030fc0, calc(var(--shadow-x) * .26em) calc(var(--shadow-y) * .26em) .03em #06030f80, calc(var(--shadow-x) * .38em) calc(var(--shadow-y) * .38em) .06em #06030f50; }
+.lit :is(.gallery img, .news .button) { box-shadow: calc(var(--shadow-x) * 22px) calc(var(--shadow-y) * 22px) 0 -2px #06030f90; }
 .letter { position: relative; top: 0; transition: top .5s cubic-bezier(.3, 1.5, .6, 1), opacity .3s; }
 .letter.taken { top: .5em; opacity: 0; transition: top .25s ease-in, opacity .25s; }
 
