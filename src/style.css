@@ -298,6 +298,26 @@ img, svg { display: block; max-width: 100%; }
   & .news li time { margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); font: var(--typed); }
 }
 
+/* The layer of src/effects.js, below the words and pictures. Only the stamps of the ministry are on top of its papers. */
+.detail { position: relative; }
+.detail > section { position: relative; z-index: 1; }
+.effects { position: absolute; inset: 0; overflow: clip; pointer-events: none; }
+.effects.above { z-index: 2; }
+.effects canvas { position: absolute; left: 0; max-width: none; }
+.effects .kevin { position: absolute; clip-path: inset(0 0 16.6%); transform: translateY(100%); visibility: hidden; transition: transform .2s ease-in, visibility 0s .2s; }
+.effects .kevin.up { transform: none; visibility: visible; transition: transform .45s cubic-bezier(.3, 1.6, .6, 1), visibility 0s; }
+[data-game="forge-table"] .zoom { position: relative; transition: transform .25s; }
+[data-game="forge-table"] .picture:has(.tilt) { overflow: visible; box-shadow: none; }
+[data-game="forge-table"] .picture .tilt img { border-radius: 20px; }
+[data-game="forge-table"] .tilt { transform: perspective(900px) rotateX(var(--turn-x)) rotateY(var(--turn-y)); transition-duration: .08s; }
+[data-game="forge-table"] .tilt::after { content: ''; position: absolute; inset: 0; border-radius: 14px; background: radial-gradient(circle at var(--shine-x) var(--shine-y), #fff6, #fff0 45%), linear-gradient(115deg, #ff7ab800 calc(var(--shine-x) - 40%), #ffd76a66 calc(var(--shine-x) - 15%), #7affd366 var(--shine-x), #7ab0ff66 calc(var(--shine-x) + 15%), #ff7ab800 calc(var(--shine-x) + 40%)); mix-blend-mode: screen; opacity: .6; pointer-events: none; }
+[data-game="forge-table"] .picture .tilt::after { border-radius: 20px; }
+.lit { --shadow-x: .5; --shadow-y: .5; }
+.lit[data-game] :is(h1, h2, h3) { text-shadow: calc(var(--shadow-x) * .08em) calc(var(--shadow-y) * .08em) #1d0b26, calc(var(--shadow-x) * .16em) calc(var(--shadow-y) * .16em) #1d0b26c0, calc(var(--shadow-x) * .26em) calc(var(--shadow-y) * .26em) .03em #1d0b2680, calc(var(--shadow-x) * .38em) calc(var(--shadow-y) * .38em) .06em #1d0b2650; }
+.lit :is(.picture, .button, figure img) { box-shadow: calc(var(--shadow-x) * 22px) calc(var(--shadow-y) * 22px) 0 -2px #1d0b2680; }
+.letter { position: relative; top: 0; transition: top .5s cubic-bezier(.3, 1.5, .6, 1), opacity .3s; }
+.letter.taken { top: .5em; opacity: 0; transition: top .25s ease-in, opacity .25s; }
+
 /* Its pictures in large, see src/viewer.js */
 .zoom { display: block; cursor: zoom-in; }
 .picture .zoom:focus-visible { outline-offset: -6px; border-radius: 20px; }
