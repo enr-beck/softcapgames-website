@@ -1,0 +1,15 @@
+<!-- The pavement in front of the theatre, with people waiting to get in -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="150" viewBox="0 0 1000 150" fill="#08041a">
+  <radialGradient id="light">
+    <stop stop-color="#ffcf6a" stop-opacity=".6"/><stop offset="1" stop-color="#ffcf6a" stop-opacity="0"/>
+  </radialGradient>
+  <ellipse cx="500" cy="75" rx="500" ry="75" fill="url(#light)"/>
+  <g transform="translate(110 108) scale(1.7)"><path d="M-6-32H6L12-10H-12zM-6-12H-2V2H-6zM2-12H6V2H2z"/><circle cy="-35" r="9"/><path d="M-9-39H9L-7-54z"/></g>
+  <g transform="translate(190 108) scale(1.3)"><path d="M-6-32H6L12-10H-12zM-6-12H-2V2H-6zM2-12H6V2H2z"/><circle cy="-35" r="9"/><path d="M-9-39H9L7-54z"/></g>
+  <g transform="translate(255 108) scale(1.7)"><path d="M-6-32H6L12-10H-12zM-6-12H-2V2H-6zM2-12H6V2H2z"/><circle cy="-35" r="9"/><path d="M-13-41H13V-38H-13zM-7-54H7V-38H-7z"/></g>
+  <g transform="translate(330 108) scale(1.7)"><path d="M-6-32H6L12-10H-12zM-6-12H-2V2H-6zM2-12H6V2H2z"/><circle cy="-35" r="9"/><path d="M-9-39H9L-7-54z"/></g>
+  <g transform="translate(690 108) scale(1.3)"><path d="M-6-32H6L12-10H-12zM-6-12H-2V2H-6zM2-12H6V2H2z"/><circle cy="-35" r="9"/><path d="M-9-39H9L7-54z"/></g>
+  <g transform="translate(760 108) scale(1.7)"><path d="M-6-32H6L12-10H-12zM-6-12H-2V2H-6zM2-12H6V2H2z"/><circle cy="-35" r="9"/><path d="M-9-39H9L-7-54z"/></g>
+  <g transform="translate(845 108) scale(1.7)"><path d="M-6-32H6L12-10H-12zM-6-12H-2V2H-6zM2-12H6V2H2z"/><circle cy="-35" r="9"/><path d="M-13-41H13V-38H-13zM-7-54H7V-38H-7z"/></g>
+  <g transform="translate(910 108) scale(1.35)"><path d="M-6-32H6L12-10H-12zM-6-12H-2V2H-6zM2-12H6V2H2z"/><circle cy="-35" r="9"/><path d="M-9-39H9L7-54z"/></g>
+</svg>
