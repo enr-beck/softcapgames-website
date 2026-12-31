@@ -1,0 +1,8 @@
+<!-- Mask for lines in chalk and soot: grainy, with gaps -->
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160">
+  <filter id="dust" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="2" seed="3" stitchTiles="stitch" />
+    <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 8 0 0 -2.9" />
+  </filter>
+  <rect width="160" height="160" filter="url(#dust)" />
+</svg>
