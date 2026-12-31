@@ -565,8 +565,8 @@ const effects = {
         const [x, y] = [lamp.x * width, from + lamp.y * innerHeight];
         const swing = clamp((aim.x - lamp.x) * 1.2, -0.35, 0.35);
         const light = c.createRadialGradient(x, y + 10, 0, x, y + 10, 430);
-        light.addColorStop(0, '#ffe3a35c');
-        light.addColorStop(0.35, '#ffc86126');
+        light.addColorStop(0, '#ffe3a340');
+        light.addColorStop(0.35, '#ffc86120');
         light.addColorStop(1, '#ffc86100');
         c.fillStyle = light;
         c.fillRect(x - 430, y - 420, 860, 860);
