@@ -2,8 +2,9 @@
 // Every game with "page" in src/games.json publishes page.json and its pictures under website/, see README.md.
 // "page" is true if that is next to the game, otherwise it is the address of the folder with website/.
 // If anything is missing or wrong, this fails, so nothing is published and the website stays as it is.
+// On GitHub, a table on the page of the run shows what every game brought or what is wrong with it.
 // To try a local build of a game: node fetch.mjs not-next-to-kevin=http://localhost:4175/
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { appendFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { LANGUAGES } from './build.mjs';
 
@@ -78,12 +79,43 @@ export async function fetchGame(id, url, content) {
   await mkdir(folder, { recursive: true });
   for (const [file, data] of files) await writeFile(new URL(file, folder), data);
   await writeFile(new URL('page.json', folder), JSON.stringify(page));
-  console.log(`${id}: ${files.length} pictures, updated ${page.updated}`);
+  return { pictures: files.length, updated: page.updated };
+}
+
+// Table for the page of the run. results: what fetchGame returned, or the error, with the id and the address of the game
+export function summary(results) {
+  const plain = (text) => String(text).replace(/\s+/g, ' ').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('|', '&#124;');
+  const failed = results.filter(({ error }) => error).length;
+  return [
+    '## Pages of the games',
+    '',
+    failed ? `**${failed} of ${results.length} games failed, so nothing is published.**` : `All ${results.length} games are fine.`,
+    '',
+    '| | Game | Pictures | Updated | Problem |',
+    '|---|---|---:|---|---|',
+    ...results.map(({ id, url, pictures = '', updated, error }) => `| ${error ? '❌' : '✅'} | [${id}](${url}) | ${pictures} | ${updated ? `${updated.slice(0, 16).replace('T', ' ')} UTC` : ''} | ${error ? plain(error.message) : ''} |`),
+    '',
+  ].join('\n');
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const root = new URL('./', import.meta.url);
   const local = Object.fromEntries(process.argv.slice(2).map((argument) => argument.split(/=(.*)/)));
-  for (const { id, url, page } of JSON.parse(await readFile(new URL('src/games.json', root), 'utf8')))
-    if (page) await fetchGame(id, local[id] ?? (page === true ? url : page), new URL('content/', root));
+  const results = [];
+  // Also looks at the other games if one fails, so that all problems show at once
+  for (const { id, url, page } of JSON.parse(await readFile(new URL('src/games.json', root), 'utf8'))) {
+    if (!page) continue;
+    try {
+      const result = await fetchGame(id, local[id] ?? (page === true ? url : page), new URL('content/', root));
+      console.log(`${id}: ${result.pictures} pictures, updated ${result.updated}`);
+      results.push({ id, url, ...result });
+    } catch (error) {
+      const message = `${id}: ${error.message}`;
+      if (process.env.GITHUB_ACTIONS) console.log(`::error title=Page of a game::${message.replaceAll('%', '%25').replaceAll('\r', '%0D').replaceAll('\n', '%0A')}`);
+      else console.error(message);
+      results.push({ id, url, error });
+      process.exitCode = 1;
+    }
+  }
+  if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, summary(results));
 }
