@@ -118,13 +118,13 @@ function gamePage(game, t) {
     title: `${t.games[game.id].title} – ${t.siteName}`,
     description: own.text,
     image: `images/${game.id}/${own.picture.file}`,
-    main: `<div class="detail" data-game="${game.id}">${gameBand(game, t, { up: '../../', heading: 'h1', more: `<a class="more" href="../">${esc(t.page.all)}</a>` })}
+    main: `<div class="detail" data-game="${game.id}"${game.id in t.stamps ? ` data-stamps="${esc(t.stamps[game.id].join('|'))}"` : ''}>${gameBand(game, t, { up: '../../', heading: 'h1', more: `<a class="more" href="../">${esc(t.page.all)}</a>` })}
 ${part('features', `<ul>${features.map(({ title, text }) => `<li><h2>${esc(title)}</h2><p>${esc(text)}</p></li>`).join('')}</ul>`)}
 ${screens.length ? part('screens', screens.map(figure).join('')) : ''}
 ${events ? pictures('gallery events', events) : ''}
 ${gallery.pictures.length ? pictures('gallery', gallery) : ''}
 ${part('news', `${highlights.length ? `<h2>${esc(t.page.highlights)}</h2><ul>${highlights.map(({ time, title, text }) => `<li>${date(time, t)}<h3>${esc(title)}</h3><p>${esc(text)}</p></li>`).join('')}</ul>` : ''}<p class="updated">${updated(game, t)}</p>
-<p class="actions"><a class="button" href="../#games">${esc(t.page.all)}</a><a class="more" href="#top">${esc(t.controls.top)}</a></p>`)}</div>${viewer(t)}`,
+<p class="actions"><a class="button" href="../#games">${esc(t.page.all)}</a><a class="more" href="#top">${esc(t.controls.top)}</a></p>`)}</div>${viewer(t)}<script type="module" src="../../effects.js"></script>`,
   };
 }
 
@@ -260,7 +260,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const dist = new URL('dist/', root);
   await rm(dist, { recursive: true, force: true });
   await cp(new URL('public/', root), dist, { recursive: true });
-  for (const file of ['style.css', 'start.js', 'imprint.js', 'site.js', 'viewer.js', 'secret.js', 'secret.css']) await cp(new URL(`src/${file}`, root), new URL(file, dist));
+  for (const file of ['style.css', 'start.js', 'imprint.js', 'site.js', 'viewer.js', 'effects.js', 'secret.js', 'secret.css']) await cp(new URL(`src/${file}`, root), new URL(file, dist));
   for (const { id, page } of JSON.parse(await read('src/games.json')))
     if (page) await cp(new URL(`content/${id}/`, root), new URL(`images/${id}/`, dist), { recursive: true, filter: (file) => !file.endsWith('.json') });
   for (const [path, html] of Object.entries(await pages())) {
