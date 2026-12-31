@@ -6,7 +6,7 @@
 // To try a local build of a game: node fetch.mjs not-next-to-kevin=http://localhost:4175/
 import { appendFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { LANGUAGES } from './build.mjs';
+import { LANGUAGES, SITE } from './build.mjs';
 
 const MAX_SIZE = 2_000_000;
 
@@ -91,9 +91,9 @@ export function summary(results) {
     '',
     failed ? `**${failed} of ${results.length} games failed, so nothing is published.**` : `All ${results.length} games are fine.`,
     '',
-    '| | Game | Pictures | Updated | Problem |',
-    '|---|---|---:|---|---|',
-    ...results.map(({ id, url, pictures = '', updated, error }) => `| ${error ? '❌' : '✅'} | [${id}](${url}) | ${pictures} | ${updated ? `${updated.slice(0, 16).replace('T', ' ')} UTC` : ''} | ${error ? plain(error.message) : ''} |`),
+    '| | Game | Page | Pictures | Updated | Problem |',
+    '|---|---|---|---:|---|---|',
+    ...results.map(({ id, url, pictures = '', updated, error }) => `| ${error ? '❌' : '✅'} | [${id}](${url}) | ${LANGUAGES.map((code) => `[${code.toUpperCase()}](${SITE}/${code}/${id}/)`).join(' · ')} | ${pictures} | ${updated ? `${updated.slice(0, 16).replace('T', ' ')} UTC` : ''} | ${error ? plain(error.message) : ''} |`),
     '',
   ].join('\n');
 }
