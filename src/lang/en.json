@@ -28,7 +28,8 @@
         "forge-table": "Kevin’s Table",
         "shadow-side": "Kevin Side",
         "i-was-here-before-me": "Kevin Was Here Before Me",
-        "who-took-the-e": "Who Took the Kevin?"
+        "who-took-the-e": "Who Took the Kevin?",
+        "maulwurf": "Kevin the Mole"
       }
     },
     "night": {
@@ -81,6 +82,10 @@
     "who-took-the-e": {
       "short": "Who Took the E?",
       "title": "Who Took the E?"
+    },
+    "maulwurf": {
+      "short": "Mole",
+      "title": "Mole"
     }
   },
   "about": {
