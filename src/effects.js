@@ -72,7 +72,8 @@ const PATIENCE = 3;
 const leaving = (idle) => clamp(PATIENCE + 1 - idle, 0, 1);
 
 // Each effect: move(point) for the mouse, tap(point) for a click or tap next to links, arrive() once at the beginning, scroll(),
-// and draw(seconds, now). With "early", it arrives at once, otherwise when an empty place comes into view. draw says if it has to go on: true, false or the milliseconds until then.
+// and draw(seconds, now). With "early", it arrives at once, otherwise when an empty place comes into view,
+// or the one that place() names. draw says if it has to go on: true, false or the milliseconds until then.
 const effects = {
   // Sticky notes and binders run after the pointer, which throws paper clips at them
   'cubicle-survivors'() {
@@ -678,8 +679,10 @@ const effects = {
     };
   },
 
-  // Whoever taps takes an E: it is missing in a heading and lies there as a wooden letter
+  // The magpie of the game steals an E from a heading. Until it is back, only its outline in chalk is left.
   'who-took-the-e'() {
+    // On top of the headings, and of the case file at the end
+    layer.classList.add('above');
     const letters = [];
     for (const heading of all('h1, h2, h3')) {
       const parts = heading.textContent.split(/(e)/i).map((part) => {
@@ -692,15 +695,66 @@ const effects = {
       });
       heading.replaceChildren(...parts);
     }
-    let tiles = [];
+    // The flying magpie of the game, from its src/index.html, in the colours of its dark scheme. Its beak points to the left.
+    const [BLACK, BLUE, WHITE, RIM] = ['#49423a', '#2c4f86', '#fffdf7', '#a08a5c'];
+    const part = (colour, path, rim = colour === WHITE ? null : RIM) => ({ colour, path: new Path2D(path), rim });
+    const TAIL = [part(BLUE, 'M140 92 226 122 222 134 134 108Z'), part(BLACK, 'M138 90 228 112 227 122 132 104Z')];
+    const FAR_WING = [part(BLUE, 'M112 76C104 40 122 10 168 0 160 14 164 20 156 28 160 34 150 42 152 50 146 60 140 74 134 86Z')];
+    const BODY = [part(BLACK, 'M56 74C76 60 112 66 144 92 134 112 92 116 68 102Z'), part(WHITE, 'M74 102C92 112 118 112 134 100 116 92 92 92 74 102Z')];
+    const WING = [
+      part(BLACK, 'M98 78C70 52 66 22 84 0 88 12 96 14 98 24 108 28 106 36 114 42 122 52 126 66 126 80Z'),
+      part(WHITE, 'M97 74C84 58 78 38 82 20 94 34 106 54 114 76Z'),
+    ];
+    const HEAD = [part(BLACK, 'M38 80C38 62 56 56 68 62 80 68 82 86 74 96 62 106 40 100 38 80Z'), part('#756b5e', 'M41 74C28 74 16 80 6 88 20 92 34 92 42 89Z', null)];
+    const LETTER = new Path2D('M-12-11H9V-3H4V-6H-2V-3H3V2H-2V5H4V2H9V10H-12V5H-9V-6H-12Z');
+    const CLAW = new Path2D('M-14 0H14M-2 0 9-10M-2 0 9 10');
+    // Where the magpie holds the letter, and the middle of its wings
+    const BEAK = { x: 12, y: 103 };
+    const SHOULDER = 85;
+    const SIZE = innerWidth < 700 ? 0.5 : 0.66;
+    const [COMES, TAKES, LEAVES] = [0.9, 0.25, 1];
     const BACK = 7000;
-    const take = (letter, { x, y, ground }) => {
-      const from = place(letter);
-      letter.classList.add('taken');
-      tiles.push({ from: [from.x + from.width / 2, from.y + from.height / 2], x, y, ground, age: 0, turn: random(-0.4, 0.4), text: 'E', colour: '#c8321f' });
-      setTimeout(() => letter.classList.remove('taken'), BACK);
+    let [bird, next, prints] = [null, null, []];
+
+    const draw = (parts) => {
+      for (const { colour, path, rim } of parts) {
+        fill(colour, path);
+        if (rim) stroke(rim, 1.6, path);
+      }
     };
-    const drop = ({ x, y, ground }) => tiles.push({ from: [x, y - 170], x, y, ground, age: 0, turn: random(-0.4, 0.4), text: pick([...'ABDGHKLMNORSTU']), colour: '#1b1713' });
+    const flap = (parts, wing) => {
+      c.save();
+      c.translate(0, SHOULDER * (1 - wing));
+      c.scale(1, wing);
+      draw(parts);
+      c.restore();
+    };
+    // x and y are the place of the beak
+    const drawMagpie = (x, y, side, wing, loot) =>
+      at(x, y, () => {
+        c.scale(side, 1);
+        c.translate(-BEAK.x, -BEAK.y);
+        draw(TAIL);
+        flap(FAR_WING, wing);
+        draw(BODY);
+        flap(WING, wing);
+        draw(HEAD);
+        dot(WHITE, 55, 76, 5);
+        dot('#1b1713', 53.6, 76, 2.8);
+        if (!loot) return;
+        c.translate(BEAK.x, BEAK.y);
+        // The letter must not be mirrored
+        c.scale(side, 1);
+        c.rotate(0.24 * side);
+        box('#8d887b', -17, -17, 34, 36, 2.5);
+        box('#f1efe9', -17, -17, 31, 32, 2);
+        fill('#b8231a', LETTER);
+      }, { size: SIZE });
+
+    const middle = (letter) => {
+      const { x, y, width: w, height: h } = place(letter);
+      return { x: x + w / 2, y: y + h / 2 };
+    };
     const visible = () => {
       const { top: from, bottom } = view();
       return letters.filter((letter) => {
@@ -709,35 +763,66 @@ const effects = {
       });
     };
     const tap = (point) => {
-      const distance = (letter) => Math.hypot(place(letter).x - point.x, place(letter).y - point.y);
-      const near = visible().toSorted((a, b) => distance(a) - distance(b))[0];
-      // The type case has only a few. Then there are just other letters.
-      if (near) take(near, point);
-      else drop(point);
-      tiles = tiles.slice(-26);
+      // There is only one thief. It comes back for the last tap.
+      if (bird) {
+        next = point;
+        return;
+      }
+      const distance = (letter) => Math.hypot(middle(letter).x - point.x, middle(letter).y - point.y);
+      const letter = visible().toSorted((a, b) => distance(a) - distance(b))[0];
+      if (letter) {
+        const target = middle(letter);
+        // It comes and leaves over the closer edge, so it stays away from the pictures and links beside a heading
+        const edge = target.x < width / 2 ? -1 : 1;
+        bird = { letter, target, edge, away: (edge < 0 ? target.x : width - target.x) + 240 * SIZE, age: 0 };
+        return;
+      }
+      // No E left to steal here. The thief has already been there.
+      const colour = point.target.closest('.news li') ? '#1b1713' : '#f0d9b0';
+      const turn = random(-0.5, 0.5);
+      [-1, 1].forEach((side, i) => prints.push({ x: point.x + side * 13, y: point.y + side * 7, turn: turn + side * 0.15, colour, age: -i * 0.18 }));
+      prints = prints.slice(-24);
     };
+    const steal = (letter) => {
+      bird.loot = true;
+      letter.classList.remove('back');
+      letter.classList.add('taken');
+      setTimeout(() => letter.classList.replace('taken', 'back'), BACK);
+    };
+    const title = letters.findLast((letter) => letter.closest('h1') && letter.textContent === 'E');
     return {
+      // It begins with the E in the name of the game, or with another one for who is already further down
+      place() {
+        const { top: from, bottom } = view();
+        const first = title && middle(title).y > from + 60 ? title : visible().find((letter) => middle(letter).y > from + 60 && middle(letter).y < bottom - 30);
+        return first && { ...middle(first), target: first, ground: false };
+      },
       tap,
       arrive: tap,
-      draw(dt) {
-        let moving = false;
-        for (const tile of tiles) {
-          tile.age += dt;
-          const t = clamp(tile.age / 0.55, 0, 1);
-          if (tile.age < 1 || !tile.ground) moving = true;
-          const [x, y] = [tile.from[0] + (tile.x - tile.from[0]) * t, tile.from[1] + (tile.y - tile.from[1]) * t - Math.sin(t * Math.PI) * 70];
-          const bounce = t < 1 ? 0 : Math.abs(Math.sin((tile.age - 0.55) * 14)) * 9 * Math.max(0, 1 - (tile.age - 0.55) / 0.45);
-          at(x, y - bounce, () => {
-            box('#0007', -15, -14, 36, 38, 4);
-            box('#a9834f', -18, -17, 36, 38, 4);
-            box('#f1efe9', -18, -20, 36, 36, 4);
-            c.font = "400 24px 'Alfa Slab One', Georgia, serif";
-            Object.assign(c, { textAlign: 'center', textBaseline: 'middle', fillStyle: tile.colour });
-            c.fillText(tile.text, 0, -1);
-          }, { turn: tile.turn + (1 - t) * 5, alpha: fading(tile) });
+      draw(dt, now) {
+        for (const print of prints) {
+          print.age += dt;
+          if (print.age > 0) at(print.x, print.y, () => stroke(print.colour, 3.2, CLAW), { size: 0.7, turn: print.turn, alpha: 0.8 * clamp(STAY + 1 - print.age, 0, 1) });
         }
-        tiles = tiles.filter((tile) => !gone(tile));
-        return moving;
+        prints = prints.filter(({ age }) => age < STAY + 1);
+        if (bird) {
+          bird.age += dt;
+          const { letter, target, edge, away, age } = bird;
+          if (age > COMES && !bird.loot) steal(letter);
+          const comes = 1 - (1 - clamp(age / COMES, 0, 1)) ** 2;
+          const leaves = clamp((age - COMES - TAKES) / LEAVES, 0, 1) ** 2;
+          const far = 1 - comes + leaves;
+          // Looks to the letter, and turns around with it
+          const side = leaves > 0 ? -edge : edge;
+          const wing = 0.35 + 0.65 * (0.5 + 0.5 * Math.cos((now / 220) * Math.PI));
+          drawMagpie(target.x + edge * away * far, target.y - 90 * far, side, wing, bird.loot);
+          if (leaves === 1) {
+            bird = null;
+            if (next) tap(next);
+            next = null;
+          }
+        }
+        return Boolean(bird) || prints.length > 0;
       },
     };
   },
@@ -916,7 +1001,7 @@ function start() {
   addEventListener('resize', () => started && wake());
   // Shows once what there is to discover. The canvas needs the fonts of the page.
   const arrive = () => {
-    const point = free();
+    const point = effect.place?.() ?? free();
     if (!effect.early && (point.y > view().bottom - 30 || point.y < view().top + 60)) return;
     removeEventListener('scroll', arrive);
     run('arrive', point);

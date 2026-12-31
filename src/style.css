@@ -289,6 +289,19 @@ img, svg { display: block; max-width: 100%; }
 [data-game="who-took-the-e"] ul { counter-reset: letter; }
 [data-game="who-took-the-e"] :is(.facts, .details) li::before { counter-increment: letter; content: counter(letter, upper-alpha) / ''; border-radius: 3px; background: #f1efe9; box-shadow: 0 0 0 1px #1b1713, 1.5px 2.5px #1b1713; color: #1b1713; font: 400 12px/18px 'Alfa Slab One', Georgia, serif; text-align: center; }
 
+/* The scene of the crime: footprints of the magpie in chalk. What is new lies in a case file, on printed paper and with the seal
+   of a solved case. Colours, paper and footprints come from the dark scheme of the game. */
+.detail[data-game="who-took-the-e"] {
+  --chalk: #f0d9b0;
+  background-image: url(images/pattern-who-took-the-e.svg), radial-gradient(circle, var(--dots, #f8ecd012) 1.8px, #0000 2.3px), radial-gradient(circle, var(--dots, #f8ecd012) 1.8px, #0000 2.3px); background-position: 50% 0, 0 0, 7px 7px; background-size: 1400px 1100px, 14px 14px, 14px 14px;
+  & .news h2 { position: relative; justify-self: start; margin-bottom: -20px; padding: .4em 2.7em .3em .75em; border-radius: 14px 14px 0 0; background: #4a3b26; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+  & .news h2::after { content: '✓' / ''; position: absolute; top: -.45em; right: .55em; width: 1.7em; border-radius: 50%; background: #b8231a; box-shadow: 0 2px 3px #0006; color: #ffd97a; font: 700 .95em/1.7 Nunito, system-ui, sans-serif; text-align: center; rotate: -9deg; }
+  & .news ul { gap: 20px; margin: 0 0 12px; padding: clamp(14px, 2.4vw, 28px); border-radius: 0 6px 6px; background: #4a3b26; box-shadow: 6px 6px 0 #000; }
+  & .news li { --chalk: #1b1713; padding: 18px 20px 22px; background: url(images/paper-who-took-the-e.svg) #f4ead2; box-shadow: 4px 4px 0 #1b1713; color: #1b1713; }
+  & .news li time { margin-bottom: 12px; padding-bottom: 8px; border-bottom: 3px solid; }
+  & .news h3 { color: #a01c14; mask: url(images/ink-who-took-the-e.svg); }
+}
+
 /* The night above the allotments, with molehills. The page ends at the fence and in the soil. */
 [data-game="blame-the-hedgehog"] { --weight: 700; --mark: url(images/mark-blame-the-hedgehog.svg); background-image: radial-gradient(circle, #fff6d870 1.2px, #0000 1.8px), radial-gradient(circle, #fff6d84d 1px, #0000 1.6px), radial-gradient(circle, #fff6d838 1px, #0000 1.6px); background-position: 23px 31px, 88px 74px, 140px 12px; background-size: 173px 149px, 131px 167px, 211px 113px; }
 [data-game="blame-the-hedgehog"] :is(.tile h3, .words h1, .words h2) { text-shadow: 0 .09em #0c1638; }
@@ -354,8 +367,10 @@ img, svg { display: block; max-width: 100%; }
 [data-game="forge-table"] .picture .tilt::after { border-radius: 20px; }
 .lit[data-game] :is(h2, h3) { text-shadow: calc(var(--shadow-x) * .08em) calc(var(--shadow-y) * .08em) #06030f, calc(var(--shadow-x) * .16em) calc(var(--shadow-y) * .16em) #06030fc0, calc(var(--shadow-x) * .26em) calc(var(--shadow-y) * .26em) .03em #06030f80, calc(var(--shadow-x) * .38em) calc(var(--shadow-y) * .38em) .06em #06030f50; }
 .lit :is(.gallery img, .news .button) { box-shadow: calc(var(--shadow-x) * 22px) calc(var(--shadow-y) * 22px) 0 -2px #06030f90; }
-.letter { position: relative; top: 0; transition: top .5s cubic-bezier(.3, 1.5, .6, 1), opacity .3s; }
-.letter.taken { top: .5em; opacity: 0; transition: top .25s ease-in, opacity .25s; }
+/* A stolen E leaves its outline in chalk behind, on paper in soot */
+.letter.taken { color: #0000; -webkit-text-stroke: .05em var(--chalk); mask: url(images/dust-who-took-the-e.svg); }
+.letter.back { position: relative; animation: back .5s cubic-bezier(.3, 1.5, .6, 1); }
+@keyframes back { from { top: .5em; opacity: 0; } }
 
 /* Its pictures in large, see src/viewer.js */
 .zoom { display: block; cursor: zoom-in; }
