@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { after, test } from 'node:test';
 import { pathToFileURL } from 'node:url';
 import { LANGUAGES, pages } from '../build.mjs';
-import { checkPage, fetchGame } from '../fetch.mjs';
+import { checkPage, fetchGame, summary } from '../fetch.mjs';
 
 const file = (path) => new URL(`../${path}`, import.meta.url);
 const json = (path) => JSON.parse(readFileSync(file(path), 'utf8'));
@@ -295,6 +295,16 @@ test('fetching takes all pictures and changes nothing if one is missing', async 
   } finally {
     server.close();
   }
+});
+
+test('the summary on GitHub names the games that failed, and why', () => {
+  const url = 'https://game.example/';
+  const good = { id: 'good', url, pictures: 3, updated: '2026-12-31T16:24Z' };
+  assert.match(summary([good]), /All 1 games are fine[^]*\| ✅ \| \[good\]\(https:\/\/game\.example\/\) \| 3 \| 2026-12-31 16:24 UTC \|  \|\n$/);
+  assert.match(summary([{ ...good, updated: '2026-12-29T12:00:05.123Z' }]), /2026-12-29 12:00 UTC/);
+  const bad = summary([good, { id: 'bad', url, error: new Error('a | <b>\nc') }]);
+  assert.match(bad, /1 of 2 games failed/);
+  assert.match(bad, /\| ❌ \| \[bad\]\(.*\) \|  \|  \| a &#124; &lt;b> c \|\n$/);
 });
 
 test('the privacy notice covers the room server of Ministry of Everything', () => {
