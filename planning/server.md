@@ -16,7 +16,7 @@ The website is the one project that belongs to all games, so the basics fit here
 
 | Project | Address | Deploy user | Service, local port |
 |---|---|---|---|
-| Website | `www.softcapgames.com`, three redirects | `deploy-website` | – |
+| Website | `www.softcapgames.com`, three redirects | `deploy-website` | `softcapgames-contact`, 18450 |
 | Not Next to Kevin | `not-next-to-kevin.softcapgames.com` | `deploy-kevin` | – |
 | Parzelle 17 | `parzelle-17.softcapgames.com` | `deploy-parzelle` | – |
 | Ministry of Everything | `ministry-of-everything.softcapgames.com` | `deploy-ministry` | `ministry-rooms`, 18431 |

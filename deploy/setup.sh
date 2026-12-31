@@ -23,7 +23,7 @@ CADDYFILE=/etc/caddy/Caddyfile
 SITES_DIR=/etc/caddy/sites
 LIB_DIR=/usr/local/lib/$APP
 SERVICE=$APP-contact
-CONTACT_PORT=${CONTACT_PORT:-18432} # only on this computer, another one if it is taken
+CONTACT_PORT=${CONTACT_PORT:-18450} # only on this computer, another one if it is taken
 
 step() { echo; echo "==> $*"; }
 fail() { echo "$*" >&2; exit 1; }
