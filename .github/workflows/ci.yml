@@ -29,7 +29,8 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # If the server does not answer, fetching waits about a minute for each game
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -62,9 +63,10 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
+      # Without the table of the games, the job "test" already shows it
       - name: Build
         run: |
-          npm run build
+          GITHUB_STEP_SUMMARY= npm run build
           echo "$GITHUB_SHA" > dist/version.txt
           tar -czf release.tgz -C dist .
       - name: Upload and switch over
@@ -81,3 +83,7 @@ jobs:
           ssh -o StrictHostKeyChecking=yes "$HOST" bash -s -- "$GITHUB_SHA" "$archive" < deploy/deploy.sh
       - name: Check from outside
         run: test "$(curl -fsS --retry 5 --retry-all-errors --retry-delay 5 https://www.softcapgames.com/version.txt)" = "$GITHUB_SHA"
+      - name: Show what was published
+        run: |
+          commit="[${GITHUB_SHA::7}]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/commit/$GITHUB_SHA)"
+          echo "Published: <https://www.softcapgames.com/>, commit $commit" >> "$GITHUB_STEP_SUMMARY"

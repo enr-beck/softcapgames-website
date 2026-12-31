@@ -1,0 +1,32 @@
+<!-- The front row, seen from behind. It repeats to the side, and the page goes on in its colour below. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="130" viewBox="0 0 1280 130" fill="#0d0307">
+  <path d="M5 130V104q0-14 14-14h42q14 0 14 14v26z"/>
+  <g transform="translate(43 40)"><path d="M-24 62q0-28 18-34V14H6V28q18 6 18 34z"/><ellipse cy="4" rx="13" ry="16"/><path d="M-15-2H15L10-34z"/></g>
+  <path d="M85 130V104q0-14 14-14h42q14 0 14 14v26z"/>
+  <g transform="translate(125 41)"><path d="M-24 62q0-28 18-34V14H6V28q18 6 18 34z"/><ellipse cy="4" rx="13" ry="16"/><circle cx="-13" cy="-9" r="8"/><circle cx="13" cy="-9" r="8"/></g>
+  <path d="M165 130V104q0-14 14-14h42q14 0 14 14v26z"/>
+  <g transform="translate(206 46)"><path d="M-24 62q0-28 18-34V14H6V28q18 6 18 34z"/><ellipse cy="4" rx="13" ry="16"/><path d="M-14-4q-6-16 6-16 8-6 16 0 10 0 6 16z"/></g>
+  <path d="M245 130V104q0-14 14-14h42q14 0 14 14v26z"/>
+  <g transform="translate(282 36)"><path d="M-24 62q0-28 18-34V14H6V28q18 6 18 34z"/><ellipse cy="4" rx="13" ry="16"/></g>
+  <path d="M325 130V104q0-14 14-14h42q14 0 14 14v26z"/>
+  <path d="M405 130V104q0-14 14-14h42q14 0 14 14v26z"/>
+  <g transform="translate(441 39)"><path d="M-24 62q0-28 18-34V14H6V28q18 6 18 34z"/><ellipse cy="4" rx="13" ry="16"/><circle cy="-15" r="8"/></g>
+  <path d="M485 130V104q0-14 14-14h42q14 0 14 14v26z"/>
+  <g transform="translate(524 36)"><path d="M-24 62q0-28 18-34V14H6V28q18 6 18 34z"/><ellipse cy="4" rx="13" ry="16"/><path d="M-15 0q-4 24 2 30h26q6-6 2-30z"/></g>
+  <path d="M565 130V104q0-14 14-14h42q14 0 14 14v26z"/>
+  <g transform="translate(596 37)"><path d="M-24 62q0-28 18-34V14H6V28q18 6 18 34z"/><ellipse cy="4" rx="13" ry="16"/><path d="M-15-2H15L-9-34z"/></g>
+  <path d="M645 130V104q0-14 14-14h42q14 0 14 14v26z"/>
+  <path d="M725 130V104q0-14 14-14h42q14 0 14 14v26z"/>
+  <g transform="translate(759 43)"><path d="M-24 62q0-28 18-34V14H6V28q18 6 18 34z"/><ellipse cy="4" rx="13" ry="16"/><path d="M-14-4q-6-16 6-16 8-6 16 0 10 0 6 16z"/></g>
+  <path d="M805 130V104q0-14 14-14h42q14 0 14 14v26z"/>
+  <g transform="translate(837 42)"><path d="M-24 62q0-28 18-34V14H6V28q18 6 18 34z"/><ellipse cy="4" rx="13" ry="16"/><path d="M-22-6H22V-2H-22zM-12-28H12V-4H-12z"/></g>
+  <path d="M885 130V104q0-14 14-14h42q14 0 14 14v26z"/>
+  <g transform="translate(922 37)"><path d="M-24 62q0-28 18-34V14H6V28q18 6 18 34z"/><ellipse cy="4" rx="13" ry="16"/></g>
+  <path d="M965 130V104q0-14 14-14h42q14 0 14 14v26z"/>
+  <g transform="translate(1003 39)"><path d="M-24 62q0-28 18-34V14H6V28q18 6 18 34z"/><ellipse cy="4" rx="13" ry="16"/><circle cx="-13" cy="-9" r="8"/><circle cx="13" cy="-9" r="8"/></g>
+  <path d="M1045 130V104q0-14 14-14h42q14 0 14 14v26z"/>
+  <path d="M1125 130V104q0-14 14-14h42q14 0 14 14v26z"/>
+  <g transform="translate(1154 39)"><path d="M-24 62q0-28 18-34V14H6V28q18 6 18 34z"/><ellipse cy="4" rx="13" ry="16"/><path d="M-15-2H15L-9-34z"/></g>
+  <path d="M1205 130V104q0-14 14-14h42q14 0 14 14v26z"/>
+  <g transform="translate(1240 40)"><path d="M-24 62q0-28 18-34V14H6V28q18 6 18 34z"/><ellipse cy="4" rx="13" ry="16"/><circle cy="-15" r="8"/></g>
+</svg>

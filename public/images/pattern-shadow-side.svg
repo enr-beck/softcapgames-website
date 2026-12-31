@@ -1,0 +1,5 @@
+<!-- Bricks of the wall outside the theatre, laid over its colour -->
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="48" viewBox="0 0 96 48">
+  <path d="M0 0H96V2H0zM0 24H96V26H0zM0 2H2V24H0zM48 26H50V48H48z" fill="#0d0720" opacity=".55"/>
+  <path d="M2 2H96V5H2zM50 26H96V29H50zM0 26H48V29H0z" fill="#7a63b5" opacity=".13"/>
+</svg>
