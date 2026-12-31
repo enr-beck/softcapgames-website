@@ -199,6 +199,17 @@ test('the page of a game shows what the game says, without its HTML', () => {
     }
 });
 
+test('the page of a game ends with the ways to all games and back to its top', () => {
+  for (const code of LANGUAGES) {
+    const t = json(`src/lang/${code}.json`);
+    assert.ok(built[`${code}/index.html`].includes(' id="games"'), code);
+    for (const { id } of withPage) {
+      const end = built[`${code}/${id}/index.html`].split('class="updated"')[1];
+      assert.ok(end.includes(`href="../#games">${t.page.all}</a>`) && end.includes(`href="#top">${t.controls.top}</a>`), `${code}/${id}`);
+    }
+  }
+});
+
 test('every picture on the page of a game opens in large, also without scripts', () => {
   for (const { id } of withPage)
     for (const code of LANGUAGES) {

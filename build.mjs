@@ -123,7 +123,8 @@ ${part('features', `<ul>${features.map(({ title, text }) => `<li><h2>${esc(title
 ${screens.length ? part('screens', screens.map(figure).join('')) : ''}
 ${events ? pictures('gallery events', events) : ''}
 ${gallery.pictures.length ? pictures('gallery', gallery) : ''}
-${part('news', `${highlights.length ? `<h2>${esc(t.page.highlights)}</h2><ul>${highlights.map(({ time, title, text }) => `<li>${date(time, t)}<h3>${esc(title)}</h3><p>${esc(text)}</p></li>`).join('')}</ul>` : ''}<p class="updated">${updated(game, t)}</p>`)}</div>${viewer(t)}`,
+${part('news', `${highlights.length ? `<h2>${esc(t.page.highlights)}</h2><ul>${highlights.map(({ time, title, text }) => `<li>${date(time, t)}<h3>${esc(title)}</h3><p>${esc(text)}</p></li>`).join('')}</ul>` : ''}<p class="updated">${updated(game, t)}</p>
+<p class="actions"><a class="button" href="../#games">${esc(t.page.all)}</a><a class="more" href="#top">${esc(t.controls.top)}</a></p>`)}</div>${viewer(t)}`,
   };
 }
 
