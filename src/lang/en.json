@@ -27,8 +27,8 @@
         "quadrant-reign": "Quadrant Kevin",
         "forge-table": "Kevin’s Table",
         "shadow-side": "Kevin Side",
-        "echo": "Kevin, Kevin, Kevin",
-        "last-line": "Kevin’s Last Line"
+        "i-was-here-before-me": "Kevin Was Here Before Me",
+        "who-took-the-e": "Who Took the Kevin?"
       }
     },
     "night": {
@@ -74,13 +74,13 @@
       "short": "Shadow Side",
       "title": "Shadow Side"
     },
-    "echo": {
-      "short": "Echo",
-      "title": "Echo"
+    "i-was-here-before-me": {
+      "short": "I Was Here Before Me",
+      "title": "I Was Here Before Me"
     },
-    "last-line": {
-      "short": "Last Line",
-      "title": "Last Line"
+    "who-took-the-e": {
+      "short": "Who Took the E?",
+      "title": "Who Took the E?"
     }
   },
   "about": {
@@ -112,7 +112,7 @@
       { "title": "Connected devices in Ministry of Everything", "text": "If you enter a shift code in Ministry of Everything, or choose “Connect the devices” at the counter, your device connects to our server. It sends the shift code, your desk in the game, the state of the clock, events such as a power cut, whether a form is in the tube post and which seal a desk puts on it, the result of the shift once it is over (how it ended, the time for each case and the mistakes), the code, settings and seating of the next shift when it is started, a random key for the room or your device and, for technical reasons, your IP address. The server passes the clock, the events, the tube post, the result, the desks that are taken and the next shift on to the devices in the room. It keeps the room only in memory and deletes it when the counter leaves the shift. If the next shift is started for everyone instead, or the counter’s connection breaks, it deletes the room about an hour later. It keeps no logs. The legal basis is the legitimate interest in making it possible to play together (Art. 6(1)(f) GDPR)." },
       { "title": "Feierabend: Cubicle Survivors", "text": "The game at cubicle-survivors.softcapgames.com is on the same server. It has a voluntary leaderboard, which stores your name and your results, and therefore a privacy notice of its own. You can find it on the start screen of the game." },
       { "title": "Quadrant Reign", "text": "The game at quadrant-reign.softcapgames.com is on the same server. Online play uses accounts, so the game has a privacy notice of its own. You can find it on the start page of the game." },
-      { "title": "Other games and links", "text": "Fonts and images come from this server, and reading this page contacts no other provider. Once you open another game or GitHub, the privacy notice of that site applies. The prototypes Shadow Side, Echo and Last Line and the old addresses of the games are on GitHub Pages, a service of GitHub Inc. in the USA." },
+      { "title": "Other games and links", "text": "Fonts and images come from this server, and reading this page contacts no other provider. Once you open another game or GitHub, the privacy notice of that site applies. The prototypes “Shadow Side”, “I Was Here Before Me” and “Who Took the E?” and the old addresses of the games are on GitHub Pages, a service of GitHub Inc. in the USA." },
       { "title": "Your rights", "text": "You can ask for access, correction, deletion, restriction and transfer of your data, and object to its processing. Please write to the address in the imprint. You can also complain to a data protection authority." }
     ]
   }
