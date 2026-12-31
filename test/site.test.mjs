@@ -300,11 +300,11 @@ test('fetching takes all pictures and changes nothing if one is missing', async 
 test('the summary on GitHub names the games that failed, and why', () => {
   const url = 'https://game.example/';
   const good = { id: 'good', url, pictures: 3, updated: '2026-12-31T16:24Z' };
-  assert.match(summary([good]), /All 1 games are fine[^]*\| ✅ \| \[good\]\(https:\/\/game\.example\/\) \| 3 \| 2026-12-31 16:24 UTC \|  \|\n$/);
+  assert.match(summary([good]), /All 1 games are fine[^]*\| ✅ \| \[good\]\(https:\/\/game\.example\/\) \| \[DE\]\(https:\/\/www\.softcapgames\.com\/de\/good\/\) · \[EN\]\(https:\/\/www\.softcapgames\.com\/en\/good\/\) \| 3 \| 2026-12-31 16:24 UTC \|  \|\n$/);
   assert.match(summary([{ ...good, updated: '2026-12-29T12:00:05.123Z' }]), /2026-12-29 12:00 UTC/);
   const bad = summary([good, { id: 'bad', url, error: new Error('a | <b>\nc') }]);
   assert.match(bad, /1 of 2 games failed/);
-  assert.match(bad, /\| ❌ \| \[bad\]\(.*\) \|  \|  \| a &#124; &lt;b> c \|\n$/);
+  assert.match(bad, /\| ❌ \| \[bad\]\(.*\) \| \[DE\]\(.*\) \|  \|  \| a &#124; &lt;b> c \|\n$/);
 });
 
 test('the privacy notice covers the room server of Ministry of Everything', () => {
