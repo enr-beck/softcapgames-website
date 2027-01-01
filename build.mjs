@@ -95,6 +95,16 @@ function gameScene(game, t) {
 <p class="speaks">${speaks(text, t)}</p></div>${facts(text)}</div></div></section>`;
 }
 
+// The top of the page of a game that is a table: the friends above, between them and the player the phases of a turn
+function gameTable(game, t) {
+  const text = aboutGame(game, t);
+  const { opponent, you, prompt, turn } = game.content[t.code].table;
+  return `<section class="game table" data-game="${game.id}"><div class="wrap"><p class="seat">${esc(opponent)}</p>
+<div class="words"><div>${prototype(game, t)}<h1>${esc(text.title)}</h1><p>${esc(text.text)}</p>${facts(text)}<p class="speaks">${speaks(text, t)}</p></div>
+<div class="prompt"><p>${esc(prompt)}</p>${actions(game, text, t, allGames(t))}</div></div></div>
+<div class="phases"><div class="wrap"><b>${esc(you)}</b><span>${esc(turn)}</span></div></div></section>`;
+}
+
 const prototype = (game, t) => (game.prototype ? `<p class="badge-prototype">${esc(t.overview.prototype)}</p>` : '');
 const facts = (text) => `<ul class="facts">${text.facts.map((fact) => `<li>${esc(fact)}</li>`).join('')}</ul>`;
 const allGames = (t) => `<a class="more" href="../">${esc(t.page.all)}</a>`;
@@ -128,23 +138,24 @@ function gamePage(game, t) {
     title ? `<figcaption data-caption="${esc(caption)}">${tag ? `<span class="tag">${esc(tag)}</span>` : ''}<h3>${esc(title)}</h3><p>${esc(text)}</p></figcaption>` : caption ? `<figcaption>${esc(caption)}</figcaption>` : '';
   const figure = (picture) => `<figure>${zoom(`../../images/${game.id}/${picture.file}`, picture.alt, image(picture, picture.alt === picture.caption ? '' : picture.alt), t)}${captionOf(picture)}</figure>`;
   const part = (name, content) => `<section class="${name}"><div class="wrap">${content}</div></section>`;
-  const { features, screens, events, gallery, garden, looks, highlights, titles = {} } = own;
+  const { table, features, screens, events, gallery, garden, looks, highlights, notice, titles = {} } = own;
   const level = titles.features ? 'h3' : 'h2';
-  const pictures = (name, { title, text, pictures: list }) =>
-    part(name, `<h2>${esc(title)}</h2><p>${esc(text)}</p><div class="pictures${list.every(({ width, height }) => width > height * 1.3) ? ' wide' : ''}">${list.map(figure).join('')}</div>`);
+  const pictures = (name, { title, text, more, pictures: list }) =>
+    part(name, `<h2>${esc(title)}</h2><p>${esc(text)}</p><div class="pictures${list.every(({ width, height }) => width > height * 1.3) ? ' wide' : ''}">${list.map(figure).join('')}${more ? `<p class="more-there">${esc(more)}</p>` : ''}</div>`);
+  const top = own.scene ? gameScene(game, t) : table ? gameTable(game, t) : gameBand(game, t, { up: '../../', heading: 'h1', more: allGames(t) });
   return {
     title: `${t.games[game.id].title} – ${t.siteName}`,
     description: own.text,
     image: `images/${game.id}/${own.picture.file}`,
-    main: `<div class="detail" data-game="${game.id}"${game.id in t.stamps ? ` data-stamps="${esc(t.stamps[game.id].join('|'))}"` : ''}>${own.scene ? gameScene(game, t) : gameBand(game, t, { up: '../../', heading: 'h1', more: allGames(t) })}
-${part('features', `${titles.features ? `<h2>${esc(titles.features)}</h2>` : ''}<ul>${features.map(({ title, text, picture, colour }) => `<li${colour ? ` data-colour="${esc(colour)}"` : ''}>${picture ? image(picture) : ''}<${level}>${esc(title)}</${level}><p>${esc(text)}</p></li>`).join('')}</ul>`)}
+    main: `<div class="detail" data-game="${game.id}"${game.id in t.stamps ? ` data-stamps="${esc(t.stamps[game.id].join('|'))}"` : ''}>${top}
+${part('features', `${table ? `<p class="seat">${esc(table.you)}</p>` : ''}${titles.features ? `<h2>${esc(titles.features)}</h2>` : ''}<ul>${features.map(({ title, text, picture, colour, tag, value }) => `<li${colour ? ` data-colour="${esc(colour)}"` : ''}>${picture ? image(picture) : ''}<${level}>${esc(title)}</${level}>${tag ? `<p class="tag">${esc(tag)}</p>` : ''}<p>${esc(text)}</p>${value ? `<p class="value">${esc(value)}</p>` : ''}</li>`).join('')}</ul>`)}
 ${screens.length ? part('screens', titles.screens ? `<h2>${esc(titles.screens)}</h2><div class="pictures">${screens.map(figure).join('')}</div>` : screens.map(figure).join('')) : ''}
 ${events ? pictures('gallery events', events) : ''}
 ${gallery.pictures.length ? pictures('gallery', gallery) : ''}
 ${garden ? part('garden', `<div class="card"><div><h2>${esc(garden.title)}</h2><p>${esc(garden.text)}</p><div class="plots">${garden.pictures.map((picture) => image(picture)).join('')}</div></div>${figure(garden.picture)}</div>`) : ''}
 ${looks ? part('looks', `<div class="card"><h2>${esc(looks.title)}</h2><p>${esc(looks.text)}</p><div class="pictures">${looks.pictures.map(figure).join('')}</div></div>`) : ''}
-${part('news', `${highlights.length ? `<h2>${esc(t.page.highlights)}</h2><ul>${highlights.map(({ time, title, text }) => `<li>${date(time, t)}<h3>${esc(title)}</h3><p>${esc(text)}</p></li>`).join('')}</ul>` : ''}<p class="updated">${updated(game, t)}</p>
-<p class="actions"><a class="button" href="../#games">${esc(t.page.all)}</a><a class="more" href="#top">${esc(t.controls.top)}</a></p>`)}</div>${viewer(t)}<script type="module" src="../../effects.js"></script>`,
+${part('news', `${highlights.length ? `<h2>${esc(titles.news ?? t.page.highlights)}</h2><ul>${highlights.map(({ time, title, text }) => `<li>${date(time, t)}<h3>${esc(title)}</h3><p>${esc(text)}</p></li>`).join('')}</ul>` : ''}<p class="updated">${updated(game, t)}</p>
+<p class="actions"><a class="button" href="../#games">${esc(t.page.all)}</a><a class="more" href="#top">${esc(t.controls.top)}</a></p>${notice ? `<p class="notice">${esc(notice)}</p>` : ''}`)}</div>${viewer(t)}<script type="module" src="../../effects.js"></script>`,
   };
 }
 
@@ -154,7 +165,7 @@ ${part('news', `${highlights.length ? `<h2>${esc(t.page.highlights)}</h2><ul>${h
 function thumb(game, text, t) {
   const image = game.tile?.image.replace('{language}', t.code);
   const [folder, file] = image?.split('/') ?? [];
-  const pictures = file && game.content ? [game.content[t.code].picture, ...game.content[t.code].screens, ...game.content[t.code].gallery.pictures] : [];
+  const pictures = file && game.content ? [game.content[t.code].picture, ...game.content[t.code].screens, ...(game.content[t.code].events?.pictures ?? []), ...game.content[t.code].gallery.pictures] : [];
   if (!image || (file && !(folder === game.id && pictures.some((picture) => picture.file === file))))
     return `<img src="../${text.image}" width="${text.size[0]}" height="${text.size[1]}" loading="lazy" alt="">`;
   return `<div class="crop"><img src="../images/${image}" loading="lazy" alt=""></div>`;

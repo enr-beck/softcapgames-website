@@ -12,7 +12,7 @@ Website of Soft Cap Games: an overview of the games in German and English, with 
 - **Effects:** On the page of a game, `src/effects.js` plays a little with the game: ships follow the pointer, a tap plants a flower, sets a stamp or sends the magpie that steals an E. All of it is drawn there, the games need not provide anything. Each effect shows itself once on arrival, comes to rest on its own, stays away from links and is off for people who prefer less motion. A new game needs an entry in `effects`. The words on the stamps of Ministry of Everything are under `stamps` in `src/lang/`.
 - **The code:** a well-known sequence of buttons, on the cap or the keyboard, loads `src/secret.js`. Its drawing of Kevin comes from [not-next-to-kevin](https://github.com/enr-beck/not-next-to-kevin), its font is Pixelify Sans (SIL Open Font License).
 - **Operator details:** not in the repository. The server serves them as `/imprint.json`: `{ "name": "…", "address": ["…"], "email": "…" }`.
-- **Logo and colours** come from [soft-cap-brand](https://github.com/enr-beck/soft-cap-brand), fonts are Fredoka and Nunito (SIL Open Font License). The page and the tile of Ministry of Everything look like the office in the game and also use its fonts Chivo and Courier Prime (same license), under `[data-game="ministry-of-everything"]` in `src/style.css`. The other games have lettering, a ground and bullets of their own there too, with fonts of the same license and `mark-*.svg` and `pattern-*.svg` in `public/images/`. A new game works without them and then has plain ones. The page and the tile of Shadow Side look like the theatre in the game. Its bricks, pavement and audience (`public/images/*-shadow-side.svg`) are copies from `src/art/` in [shadow-side](https://github.com/enr-beck/shadow-side). The page of Who Took the E? is the scene of its crime, under `.detail[data-game="who-took-the-e"]`: footprints in chalk, and what is new as a case file. The magpie in `src/effects.js` and the pictures `*-who-took-the-e.svg` come from the dark scheme of [who-took-the-e](https://github.com/enr-beck/who-took-the-e) (`src/index.html`, `src/art/` and `src/style.css`).
+- **Logo and colours** come from [soft-cap-brand](https://github.com/enr-beck/soft-cap-brand), fonts are Fredoka and Nunito (SIL Open Font License). The page and the tile of Ministry of Everything look like the office in the game and also use its fonts Chivo and Courier Prime (same license), under `[data-game="ministry-of-everything"]` in `src/style.css`. The other games have lettering, a ground and bullets of their own there too, with fonts of the same license and `mark-*.svg` and `pattern-*.svg` in `public/images/`. A new game works without them and then has plain ones. The page and the tile of Shadow Side look like the theatre in the game. Its bricks, pavement and audience (`public/images/*-shadow-side.svg`) are copies from `src/art/` in [shadow-side](https://github.com/enr-beck/shadow-side). The page of Who Took the E? is the scene of its crime, under `.detail[data-game="who-took-the-e"]`: footprints in chalk, and what is new as a case file. The magpie in `src/effects.js` and the pictures `*-who-took-the-e.svg` come from the dark scheme of [who-took-the-e](https://github.com/enr-beck/who-took-the-e) (`src/index.html`, `src/art/` and `src/style.css`). The page of Forge Table is its game table, under `.detail[data-game="forge-table"]:has(.table)`, with the features as a hand of cards. Its grounds `volcano-`, `stars-` and `forest-forge-table.webp` come from `apps/web/e2e/website-images.ts` in [forge-table](https://github.com/enr-beck/forge-table), the symbols of the phases from `PhaseIcon.tsx` there.
 
 ## Pages of the games
 
@@ -37,6 +37,16 @@ A game can also bring more, [blame-the-hedgehog](https://github.com/enr-beck/bla
 | `title`, `text` and `tag` in a picture of `gallery` or `looks` | stand below the picture instead of `caption`, which is shown with it in large |
 | `garden` | `title`, `text`, a `picture` and small `pictures` |
 | `looks` | like `gallery` |
+
+[forge-table](https://github.com/enr-beck/forge-table) is the example for these:
+
+| In `de`, `en` | Content |
+|---|---|
+| `table` | `opponent`, `you`, `prompt` and `turn`: the words on a game table, which is at the top of the page instead of `picture` |
+| `tag` and `value` in `features` | the kind of a card and what is in its corner |
+| `more` in `gallery` | a last place without a picture |
+| `news` in `titles` | heading above `highlights` |
+| `notice` | legal notice at the end of the page |
 
 **Update right after publishing:** after publishing, a game starts the workflow CI here, so its page is up to date a few minutes later. The run is then called “Update from cubicle-survivors”, for example. For that, its repository needs the secret `WEBSITE_TOKEN`. Without it, the page is updated at night. By hand: Actions → CI → Run workflow.
 

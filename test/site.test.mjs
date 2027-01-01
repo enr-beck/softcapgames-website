@@ -94,12 +94,12 @@ test('a tile shows its own picture, or the main one if the game does not have it
   assert.ok(reign.includes('src="../images/quadrant-reign-tile.webp"'));
   assert.ok(forge.includes('src="../images/forge-table/main-de.webp"'));
   const own = sample();
-  own.de.gallery.pictures[0].file = 'text-cards.webp';
+  own.de.gallery.pictures[0].file = 'stack-de.webp';
   const path = join(work, 'forge-table/page.json');
   writeFileSync(path, JSON.stringify(own));
   const again = await pages(content);
   writeFileSync(path, JSON.stringify(sample()));
-  assert.match(tileOf(again['de/index.html'], 'forge-table'), /class="crop"><img src="..\/images\/forge-table\/text-cards.webp"/);
+  assert.match(tileOf(again['de/index.html'], 'forge-table'), /class="crop"><img src="..\/images\/forge-table\/stack-de.webp"/);
 });
 
 test('the list says more about every game', () => {
@@ -265,6 +265,37 @@ const rich = () => {
   }
   return page;
 };
+
+test('a game may bring a table, with its features as cards and a notice', async () => {
+  const withTable = () => {
+    const page = sample();
+    for (const code of LANGUAGES)
+      Object.assign(page[code], {
+        table: { opponent: 'Friends <3', you: 'You', prompt: 'Your move', turn: 'Turn 1' },
+        titles: { news: 'Log' },
+        features: [{ title: 'Feature', text: 'Text', tag: 'Rule', value: '1 <link>' }],
+        gallery: { ...page[code].gallery, more: 'Or random' },
+        notice: 'Not official',
+      });
+    return page;
+  };
+  const path = join(work, 'forge-table/page.json');
+  writeFileSync(path, JSON.stringify(checkPage(withTable())));
+  const html = await pages(content);
+  writeFileSync(path, JSON.stringify(sample()));
+  for (const code of LANGUAGES) {
+    const t = json(`src/lang/${code}.json`);
+    const page = html[`${code}/forge-table/index.html`];
+    for (const text of ['<p class="seat">Friends &lt;3</p>', '<p class="seat">You</p>', '<p>Your move</p>', '<span>Turn 1</span>', '<p class="tag">Rule</p>', '<p class="value">1 &lt;link&gt;</p>', '<p class="more-there">Or random</p>', '<h2>Log</h2>', '<p class="notice">Not official</p>', `>${t.project}</a>`]) assert.ok(page.includes(text), `${code}: ${text}`);
+    assert.doesNotMatch(page, / style=|undefined/, code);
+    assert.equal(page.match(/<h1>/g).length, 1, code);
+  }
+  for (const spoil of [(t) => delete t.table.prompt, (t) => (t.notice = ' '), (t) => (t.gallery.more = ''), (t) => (t.features[0].tag = ''), (t) => (t.features[0].value = 5)]) {
+    const page = withTable();
+    spoil(page.de);
+    assert.throws(() => checkPage(page), /^Error: page.json: de\./);
+  }
+});
 
 test('a game may bring a scene, titles, pictures for its features, a garden and looks', async () => {
   const { id } = withPage.at(-1);
