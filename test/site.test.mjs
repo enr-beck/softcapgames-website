@@ -102,6 +102,18 @@ test('a tile shows its own picture, or the main one if the game does not have it
   assert.match(tileOf(again['de/index.html'], 'forge-table'), /class="crop"><img src="..\/images\/forge-table\/text-cards.webp"/);
 });
 
+test('the tile of Who Took the E? misses the E in its name', async () => {
+  const path = join(work, 'who-took-the-e/page.json');
+  const own = sample();
+  for (const code of LANGUAGES) own[code].title = { de: 'Wer hat das E?', en: 'Who Took the E?' }[code];
+  writeFileSync(path, JSON.stringify(own));
+  const again = await pages(content);
+  writeFileSync(path, JSON.stringify(sample()));
+  assert.match(tileOf(again['de/index.html'], 'who-took-the-e'), />Wer hat das <span class="stolen">E<\/span>\?<\/a>/);
+  assert.match(tileOf(again['en/index.html'], 'who-took-the-e'), />Who Took the <span class="stolen">E<\/span>\?<\/a>/);
+  assert.ok(existsSync(file('public/images/who-took-the-e-tile.svg')));
+});
+
 test('the list says more about every game', () => {
   for (const code of LANGUAGES) {
     const t = json(`src/lang/${code}.json`);
