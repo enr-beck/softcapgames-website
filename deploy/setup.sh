@@ -108,13 +108,16 @@ CONTACT_CODE=$(dirname "$0")/contact.mjs
 [ -s "$CONTACT_CODE" ] || fail "contact.mjs is missing next to this script"
 { command -v caddy > /dev/null && [ -f "$CADDYFILE" ]; } || fail "Caddy is missing, run setup-server.sh of quadrant-reign first"
 
+# The uploads of GitHub Actions need it on both sides
+command -v rsync > /dev/null || { step "rsync"; apt-get update -q && apt-get install -y -q rsync; }
+
 step "User and folders"
 id "$DEPLOY_USER" > /dev/null 2>&1 || useradd --create-home --user-group --shell /bin/bash "$DEPLOY_USER"
 install -d -o root -g root -m 755 /var/www "$CONF_DIR"
 install -d -o "$DEPLOY_USER" -g "$DEPLOY_USER" -m 755 "$WEB_DIR" "$WEB_DIR/releases"
 DEPLOY_HOME=$(getent passwd "$DEPLOY_USER" | cut -d: -f6)
 install -d -o "$DEPLOY_USER" -g "$DEPLOY_USER" -m 700 "$DEPLOY_HOME/.ssh" "$DEPLOY_HOME/incoming"
-# restrict: commands and scp only, no forwarding and no terminal
+# restrict: commands and rsync only, no forwarding and no terminal
 [ -z "$KEY_FILE" ] || sed 's/^/restrict /' "$KEY_FILE" > "$DEPLOY_HOME/.ssh/authorized_keys"
 chown "$DEPLOY_USER:$DEPLOY_USER" "$DEPLOY_HOME/.ssh/authorized_keys"
 chmod 600 "$DEPLOY_HOME/.ssh/authorized_keys"

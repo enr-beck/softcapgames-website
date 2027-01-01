@@ -695,6 +695,93 @@ const effects = {
     };
   },
 
+  // Who walks here leaves footprints in the mud, and rings on the water once the tide is in. A tap rings a bell.
+  'ebb-and-toll'() {
+    const SOLE = new Path2D('M-4-9Q0-13 4-9 6-3 3 1H-3Q-6-3-4-9ZM-3 4H3Q4 9 0 10-4 9-3 4Z');
+    const BELL = new Path2D('M0-22Q13-22 14-4 15 9 22 15H-22Q-15 9-14-4-13-22 0-22Z');
+    const SHADE = new Path2D('M0-22Q13-22 14-4 15 9 22 15H4Q11-4 0-22Z');
+    const [LASTS, RINGS] = [2.6, 2.4];
+    // The pictures of the coast would cover it
+    layer.classList.add('above');
+    let [traces, bells, last, side] = [[], [], null, 1];
+    const water = detail.querySelector('.turning');
+    const isWet = ({ x, y }) => {
+      if (!water) return false;
+      const sea = place(water);
+      // The picture of both tides is dry on its left
+      return y > sea.y + place(water.firstElementChild).height || (y > sea.y && x > width * 0.42);
+    };
+    const ring = ({ x, y }) => {
+      bells.push({ x, y, age: 0 });
+      if (bells.length > 4) bells.shift();
+    };
+    return {
+      move(point) {
+        const distance = last ? Math.hypot(point.x - last.x, point.y - last.y) : Infinity;
+        const wet = isWet(point);
+        if (distance < (wet ? 46 : 30)) return;
+        if (last && distance < 300 && point.ground && !point.target.closest('.party')) {
+          side = -side;
+          const turn = Math.atan2(point.y - last.y, point.x - last.x);
+          traces.push({ x: point.x - Math.sin(turn) * 8 * side, y: point.y + Math.cos(turn) * 8 * side, turn: turn + Math.PI / 2, wet, age: 0 });
+          if (traces.length > 40) traces.shift();
+        }
+        last = point;
+      },
+      tap: ring,
+      // Above the heads of the heroes
+      place() {
+        const party = detail.querySelector('.party');
+        if (!party) return free();
+        const { x, y, width: w } = place(party);
+        return { x: x + w / 2, y: y - 26 };
+      },
+      arrive: ring,
+      draw(dt) {
+        for (const trace of traces) {
+          trace.age += dt;
+          const left = clamp(1 - trace.age / LASTS, 0, 1);
+          if (trace.wet)
+            at(trace.x, trace.y, () => {
+              c.strokeStyle = '#e8f7f1';
+              c.lineWidth = 2;
+              c.beginPath();
+              c.ellipse(0, 0, 6 + trace.age * 22, 2.5 + trace.age * 9, 0, 0, TAU);
+              c.stroke();
+            }, { alpha: left * 0.45 });
+          else at(trace.x, trace.y, () => fill('#0b1a1c', SOLE), { turn: trace.turn, alpha: left * 0.5 });
+        }
+        for (const bell of bells) {
+          bell.age += dt;
+          const alpha = clamp((RINGS - bell.age) * 2, 0, 1);
+          for (const start of [0, 0.45, 0.9]) {
+            const age = bell.age - start;
+            if (age <= 0) continue;
+            at(bell.x, bell.y, () => {
+              c.strokeStyle = '#ffd98a';
+              c.lineWidth = 2.5;
+              c.beginPath();
+              c.arc(0, 0, 26 + age * 70, 0, TAU);
+              c.stroke();
+            }, { alpha: clamp(0.6 - age * 0.45, 0, 1) });
+          }
+          // It hangs from its top, the clapper comes after it
+          const swing = Math.sin(bell.age * 7) * 0.5 * Math.exp(-bell.age);
+          at(bell.x, bell.y - 24, () => {
+            c.translate(0, 24);
+            dot('#5b4318', -swing * 14, 18, 5);
+            fill('#d8a850', BELL);
+            fill('#a97c2f', SHADE);
+            stroke('#5b4318', 3, 'M0-22V-27');
+          }, { turn: swing, alpha, size: spring(Math.min(1, bell.age * 2)) });
+        }
+        traces = traces.filter((trace) => trace.age < LASTS);
+        bells = bells.filter((bell) => bell.age < RINGS);
+        return traces.length + bells.length > 0;
+      },
+    };
+  },
+
   // The magpie of the game steals an E from a heading. Until it is back, only its outline in chalk is left.
   'who-took-the-e'() {
     // On top of the headings, and of the case file at the end

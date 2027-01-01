@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, test } from 'node:test';
@@ -18,9 +18,9 @@ function deploy(n, { name = version(n), without } = {}) {
   const files = { 'version.txt': name, 'index.html': 'x', 'style.css': 'x', 'de/index.html': `de ${n}`, 'en/index.html': 'x' };
   for (const dir of ['de', 'en']) mkdirSync(join(build, dir));
   for (const [file, text] of Object.entries(files)) if (file !== without) writeFileSync(join(build, file), text);
-  const archive = `${build}.tgz`;
-  execFileSync('tar', ['-czf', archive, '-C', build, '.']);
-  return spawnSync('bash', [script, version(n), archive], { env: { ...process.env, TEST_WEB_DIR: web }, encoding: 'utf8' });
+  utimesSync(join(build, 'style.css'), 1e9, 1e9);
+  const result = spawnSync('bash', [script, version(n), build], { env: { ...process.env, TEST_WEB_DIR: web }, encoding: 'utf8' });
+  return { ...result, build };
 }
 const live = () => readFileSync(join(web, 'current/de/index.html'), 'utf8');
 
@@ -33,7 +33,15 @@ test('a deployment goes live and only the three newest stay', () => {
   assert.equal(readdirSync(join(web, 'releases')).length, 3);
 });
 
-test('a broken archive changes nothing', () => {
+test('the upload stays for the next one, and the files keep their dates', () => {
+  const { build } = deploy(4);
+  assert.ok(existsSync(join(build, 'index.html')));
+  assert.equal(statSync(join(web, 'current/style.css')).mtimeMs, 1e12);
+  writeFileSync(join(build, 'de/index.html'), 'next upload');
+  assert.equal(live(), 'de 4');
+});
+
+test('a broken upload changes nothing', () => {
   for (const options of [{ name: version(9) }, { without: 'en/index.html' }]) {
     assert.notEqual(deploy(5, options).status, 0);
     assert.equal(live(), 'de 4');

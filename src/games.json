@@ -8,5 +8,6 @@
   { "id": "shadow-side", "url": "https://shadow-side.softcapgames.com/", "page": true, "players": ["alone"] },
   { "id": "i-was-here-before-me", "url": "https://i-was-here-before-me.softcapgames.com/", "page": true, "prototype": true, "players": ["alone"], "tile": { "image": "i-was-here-before-me/door-light-{language}.webp" } },
   { "id": "ministry-of-everything", "url": "https://ministry-of-everything.softcapgames.com/", "page": true, "prototype": true, "players": ["together"] },
-  { "id": "blame-the-hedgehog", "url": "https://blame-the-hedgehog.softcapgames.com/", "page": true, "prototype": true, "players": ["together"], "tile": { "image": "blame-the-hedgehog/scene.webp" } }
+  { "id": "blame-the-hedgehog", "url": "https://blame-the-hedgehog.softcapgames.com/", "page": true, "prototype": true, "players": ["together"], "tile": { "image": "blame-the-hedgehog/scene.webp" } },
+  { "id": "ebb-and-toll", "url": "https://enr-beck.github.io/ebb-and-toll/", "page": true, "prototype": true, "players": ["alone"] }
 ]

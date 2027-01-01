@@ -335,8 +335,38 @@ test('a game may bring a table, with its features as cards and a notice', async 
   }
 });
 
+test('a game may bring a subtitle and its tides', async () => {
+  const id = 'ebb-and-toll';
+  const withTide = () => {
+    const page = sample();
+    for (const code of LANGUAGES)
+      Object.assign(page[code], {
+        subtitle: 'The <bells>',
+        scene: picture('scene.webp'),
+        tide: { ebb: 'Ebb <2>', flood: 'Flood', title: 'The tide', text: 'It turns', party: picture('party.webp'), picture: picture('tide.webp'), cards: [picture('card.webp')] },
+      });
+    return page;
+  };
+  assert.deepEqual(['party.webp', 'tide.webp', 'card.webp'].filter((file) => !picturesOf(withTide()).some((one) => one.file === file)), []);
+  const path = join(work, id, 'page.json');
+  writeFileSync(path, JSON.stringify(checkPage(withTide())));
+  const html = await pages(content);
+  writeFileSync(path, JSON.stringify(sample()));
+  for (const code of LANGUAGES) {
+    const page = html[`${code}/${id}/index.html`];
+    for (const text of ['<small>The &lt;bells&gt;</small>', '<p class="tide-now">Ebb &lt;2&gt;</p>', '<p class="tide-now flood">Flood</p>', '<h2>The tide</h2>', '<p>It turns</p>', `images/${id}/party.webp`, `images/${id}/tide.webp`, `<a class="zoom" href="../../images/${id}/card.webp"`]) assert.ok(page.includes(text), `${code}: ${text}`);
+    assert.doesNotMatch(page, / style=|undefined/, code);
+    assert.equal(page.match(/<h1>/g).length, 1, code);
+  }
+  for (const spoil of [(t) => (t.subtitle = ' '), (t) => delete t.scene, (t) => delete t.tide.flood, (t) => (t.tide.party.file = 'party.png'), (t) => (t.tide.cards = [])]) {
+    const page = withTide();
+    spoil(page.de);
+    assert.throws(() => checkPage(page), /^Error: page.json: de\./);
+  }
+});
+
 test('a game may bring a scene, titles, pictures for its features, a garden and looks', async () => {
-  const { id } = withPage.at(-1);
+  const id = 'blame-the-hedgehog';
   const folder = join(mkdtempSync(join(work, 'rich-')), 'content');
   for (const game of withPage) {
     mkdirSync(join(folder, game.id), { recursive: true });

@@ -107,6 +107,16 @@ function gameTable(game, t) {
 <div class="phases"><div class="wrap"><b>${esc(you)}</b><span>${esc(turn)}</span></div></div></section>`;
 }
 
+// The top of the page of a game with tides: the coast at ebb, with its heroes
+function gameShore(game, t) {
+  const text = aboutGame(game, t);
+  const { scene, subtitle, tide } = game.content[t.code];
+  const image = ({ file, width, height, alt }, name) => `<img class="${name}" src="../../images/${game.id}/${file}" width="${width}" height="${height}" alt="${esc(alt)}">`;
+  return `<section class="game shore" data-game="${game.id}">${image(scene, 'landscape')}<p class="tide-now">${esc(tide.ebb)}</p>
+<div class="wrap"><div class="words">${prototype(game, t)}<h1>${esc(text.title)}${subtitle ? ` <small>${esc(subtitle)}</small>` : ''}</h1><p>${esc(text.text)}</p>${actions(game, text, t, allGames(t))}${facts(text)}<p class="speaks">${speaks(text, t)}</p></div>
+${image(tide.party, 'party')}</div></section>`;
+}
+
 // The page of a game with a door into each of its looks: everything stands behind one of them, in the look it leads to
 const DOORS = 3;
 const hasDoors = ({ looks }) => looks?.pictures.length === DOORS && looks.pictures.every(({ door }) => door);
@@ -163,21 +173,25 @@ function gamePage(game, t) {
     title ? `<figcaption data-caption="${esc(caption)}">${tag ? `<span class="tag">${esc(tag)}</span>` : ''}<h3>${emblem ? image(emblem) : ''}${esc(title)}</h3><p>${esc(text)}</p>${facts ? `<ul>${facts.map((fact) => `<li>${esc(fact)}</li>`).join('')}</ul>` : ''}</figcaption>` : caption ? `<figcaption>${esc(caption)}</figcaption>` : '';
   const figure = (picture) => `<figure${picture.colour ? ` data-colour="${esc(picture.colour)}"` : ''}>${zoom(`../../images/${game.id}/${picture.file}`, picture.alt, image(picture, picture.alt === picture.caption ? '' : picture.alt), t)}${captionOf(picture)}</figure>`;
   const part = (name, content) => `<section class="${name}"><div class="wrap">${content}</div></section>`;
-  const { table, features, screens, events, gallery, garden, looks, highlights, notice, titles = {} } = own;
+  const { table, tide, scene, features, screens, events, gallery, garden, looks, highlights, notice, titles = {} } = own;
   const level = titles.features ? 'h3' : 'h2';
   const picturesOf = (list, more) => `<div class="pictures${list.every(({ width, height }) => width > height * 1.3) ? ' wide' : ''}">${list.map(figure).join('')}${more ? `<p class="more-there">${esc(more)}</p>` : ''}</div>`;
   const pictures = (name, { title, text, more, pictures: list }) => part(name, `<h2>${esc(title)}</h2><p>${esc(text)}</p>${picturesOf(list, more)}`);
   const news = `${highlights.length ? `<h2>${esc(titles.news ?? t.page.highlights)}</h2><ul>${highlights.map(({ time, title, text }) => `<li>${date(time, t)}<h3>${esc(title)}</h3><p>${esc(text)}</p></li>`).join('')}</ul>` : ''}<p class="updated">${updated(game, t)}</p>
 <p class="actions"><a class="button" href="../#games">${esc(t.page.all)}</a><a class="more" href="#top">${esc(t.controls.top)}</a></p>${notice ? `<p class="notice">${esc(notice)}</p>` : ''}`;
   const doors = hasDoors(own);
-  const parts = () => `${own.scene ? gameScene(game, t) : table ? gameTable(game, t) : gameBand(game, t, { up: '../../', heading: 'h1', more: allGames(t) })}
-${part('features', `${table ? `<p class="seat">${esc(table.you)}</p>` : ''}${titles.features ? `<h2>${esc(titles.features)}</h2>` : ''}<ul>${features.map(({ title, text, picture, colour, tag, value }) => `<li${colour ? ` data-colour="${esc(colour)}"` : ''}>${picture ? image(picture) : ''}<${level}>${esc(title)}</${level}>${tag ? `<p class="tag">${esc(tag)}</p>` : ''}<p>${esc(text)}</p>${value ? `<p class="value">${esc(value)}</p>` : ''}</li>`).join('')}</ul>`)}
+  // The same place at ebb and at flood, and below it cards that depend on the tide
+  const turning = () => `<section class="turning"><div class="both">${image(tide.picture, tide.picture.alt)}<p class="tide-now">${esc(tide.ebb)}</p><p class="tide-now flood">${esc(tide.flood)}</p></div>
+<div class="wrap"><div><h2>${esc(tide.title)}</h2><p>${esc(tide.text)}</p></div><div class="fan">${tide.cards.map((card) => zoom(`../../images/${game.id}/${card.file}`, card.alt, image(card, card.alt), t)).join('')}</div></div></section>`;
+  const classes = () => (gallery.pictures.length ? pictures('gallery', gallery) : '');
+  const parts = () => `${tide ? gameShore(game, t) : scene ? gameScene(game, t) : table ? gameTable(game, t) : gameBand(game, t, { up: '../../', heading: 'h1', more: allGames(t) })}
+${tide ? classes() + turning() : ''}${part('features', `${table ? `<p class="seat">${esc(table.you)}</p>` : ''}${titles.features ? `<h2>${esc(titles.features)}</h2>` : ''}<ul>${features.map(({ title, text, picture, colour, tag, value }) => `<li${colour ? ` data-colour="${esc(colour)}"` : ''}>${picture ? image(picture) : ''}<${level}>${esc(title)}</${level}>${tag ? `<p class="tag">${esc(tag)}</p>` : ''}<p>${esc(text)}</p>${value ? `<p class="value">${esc(value)}</p>` : ''}</li>`).join('')}</ul>`)}
 ${screens.length ? part('screens', titles.screens ? `<h2>${esc(titles.screens)}</h2><div class="pictures">${screens.map(figure).join('')}</div>` : screens.map(figure).join('')) : ''}
 ${events ? pictures('gallery events', events) : ''}
-${gallery.pictures.length ? pictures('gallery', gallery) : ''}
+${tide ? '' : classes()}
 ${garden ? part('garden', `<div class="card"><div><h2>${esc(garden.title)}</h2><p>${esc(garden.text)}</p><div class="plots">${garden.pictures.map((picture) => image(picture)).join('')}</div></div>${figure(garden.picture)}</div>`) : ''}
 ${looks ? part('looks', `<div class="card"><h2>${esc(looks.title)}</h2><p>${esc(looks.text)}</p><div class="pictures">${looks.pictures.map(figure).join('')}</div></div>`) : ''}
-${part('news', news)}`;
+${part('news', `${tide ? image(scene).replace('<img ', '<img class="sunk" ') : ''}${news}`)}`;
   return {
     title: `${t.games[game.id].title} – ${t.siteName}`,
     description: own.text,
