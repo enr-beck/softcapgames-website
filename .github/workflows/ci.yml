@@ -74,7 +74,8 @@ jobs:
         run: |
           GITHUB_STEP_SUMMARY= npm run build
           echo "$GITHUB_SHA" > dist/version.txt
-          tar -czf release.tgz -C dist .
+      # Only sends what differs from the last upload, which stays on the server in incoming/site. Without --times, a file
+      # that did not change keeps its date there, so browsers do not load it again either.
       - name: Upload and switch over
         env:
           HOST: deploy-website@${{ vars.WEBSITE_HOST }}
@@ -84,9 +85,8 @@ jobs:
           install -d -m 700 ~/.ssh
           (umask 077 && printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519)
           printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
-          archive="incoming/$GITHUB_SHA.tgz"
-          scp -q -o StrictHostKeyChecking=yes release.tgz "$HOST:$archive"
-          ssh -o StrictHostKeyChecking=yes "$HOST" bash -s -- "$GITHUB_SHA" "$archive" < deploy/deploy.sh
+          rsync -e 'ssh -o StrictHostKeyChecking=yes' --recursive --checksum --delete --compress --stats dist/ "$HOST:incoming/site/"
+          ssh -o StrictHostKeyChecking=yes "$HOST" bash -s -- "$GITHUB_SHA" incoming/site < deploy/deploy.sh
       - name: Check from outside
         run: test "$(curl -fsS --retry 5 --retry-all-errors --retry-delay 5 https://www.softcapgames.com/version.txt)" = "$GITHUB_SHA"
       - name: Show what was published
