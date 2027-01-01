@@ -47,7 +47,7 @@ test('no page has styles or scripts of its own', () => {
 
 test('every picture of a tile has the part to show', () => {
   const css = readFileSync(file('src/style.css'), 'utf8');
-  for (const { id, tile } of games) if (tile) assert.ok(css.includes(`#${id} .crop {`), id);
+  for (const { id, tile } of games) if (tile) assert.ok(css.includes(`:is(#${id}, .preview[data-game="${id}"]) .crop {`), id);
 });
 
 test('every font is there, with its license, and named at the bottom of the page', () => {
@@ -74,7 +74,7 @@ test('every game has a tile, its link and its image, featured ones a band as wel
       assert.ok(tile.includes(`data-url="${game.url}"`), game.id);
       assert.ok(html.includes(`<li><a href="#${game.id}">`), game.id);
       assert.equal(html.includes(`<section class="game" data-game="${game.id}">`), Boolean(game.featured), game.id);
-      if (game.page) assert.ok(tile.includes(`data-image="../images/${game.id}/main-${code}.webp"`) && tile.includes(`href="${game.id}/"`), game.id);
+      if (game.page) assert.ok(tile.includes(`href="${game.id}/"`), game.id);
       else assert.ok(existsSync(file(`public/images/${game.id}${game.localImage ? `-${code}` : ''}.webp`)), game.id);
     }
   }
@@ -102,6 +102,30 @@ test('a tile shows its own picture, or the main one if the game does not have it
   const again = await pages(content);
   writeFileSync(path, JSON.stringify(sample()));
   assert.ok(tileOf(again['de/index.html'], id).includes(`class="crop"><img src="../images/${wanted}"`));
+});
+
+test('a band shows its own picture, the page of the game keeps the one from the game', () => {
+  for (const game of games.filter(({ band }) => band)) {
+    const { image, size } = game.band;
+    assert.ok(existsSync(file(`public/images/${image}`)), image);
+    for (const code of LANGUAGES) {
+      const band = built[`${code}/index.html`].split(`<section class="game" data-game="${game.id}">`)[1].split('</section>')[0];
+      const { band: alt } = json(`src/lang/${code}.json`).games[game.id];
+      assert.ok(alt && band.includes(`<img src="../images/${image}" width="${size[0]}" height="${size[1]}" loading="lazy" alt="${alt}">`), code);
+      assert.ok(!built[`${code}/${game.id}/index.html`].includes(image));
+    }
+  }
+});
+
+test('the cap shows the same picture as the tile of its first game', () => {
+  const pictureIn = (html) => html.match(/<div class="thumb">.*?<img src="([^"]+)"/s)[1];
+  for (const code of LANGUAGES) {
+    const html = built[`${code}/index.html`];
+    const first = games.find((game) => game.featured).id;
+    const screen = html.split('<div class="screen">')[1].split('</p></div>')[0];
+    assert.ok(screen.includes(`<div class="preview" data-game="${first}">`));
+    assert.equal(pictureIn(screen), pictureIn(tileOf(html, first)));
+  }
 });
 
 test('the tile of Who Took the E? misses the E in its name', async () => {

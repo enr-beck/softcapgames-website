@@ -48,6 +48,7 @@
   "languageNames": { "de": "German", "en": "English", "es": "Spanish", "fr": "French", "pl": "Polish", "pt": "Portuguese", "tr": "Turkish", "ru": "Russian" },
   "games": {
     "cubicle-survivors": {
+      "band": "Open-plan office from above: the intern throws coffee mugs, surrounded by angry sticky notes, binders, phones and a large printer.",
       "short": "Cubicle Survivors",
       "title": "Feierabend: Cubicle Survivors"
     },

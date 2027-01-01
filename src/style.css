@@ -43,7 +43,8 @@ img, svg { display: block; max-width: 100%; }
 .hero-text p { font-size: 1.2rem; max-width: 34rem; }
 .hero .hint { font-size: 1rem; }
 .screen { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 4px 18px; align-items: center; width: 100%; max-width: 34rem; padding: 14px; border-radius: 22px; background: var(--navy); color: var(--cream); }
-.screen img { grid-row: span 2; width: 100%; height: 108px; object-fit: cover; border-radius: 12px; }
+.preview { grid-row: span 2; overflow: hidden; border-radius: 12px; }
+.preview .thumb { aspect-ratio: 16 / 10; }
 .screen strong { display: block; font: 600 1.45rem/1.15 Fredoka, Nunito, system-ui, sans-serif; }
 .screen p { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; font-size: 1rem; }
 .screen .button { min-height: 44px; padding: 6px 20px; font-size: 1.05rem; background: #4cc46a; color: var(--navy); }
@@ -145,12 +146,14 @@ img, svg { display: block; max-width: 100%; }
 .thumb { position: relative; }
 .thumb img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
 /* Part of a picture, always filling the tile: left and top in percent of the picture, and how much it is enlarged */
-#quadrant-reign .crop { --x: 12%; --y: 0%; --width: 208%; }
-#forge-table .crop { --x: 0%; --y: 0%; --width: 100%; left: 50%; translate: -50%; }
-#blame-the-hedgehog .crop { --x: 32.4%; --y: 0%; --width: 239%; left: 50%; translate: -50%; }
-#who-took-the-e .crop { --x: 0%; --y: 0%; --width: 100%; left: 50%; translate: -50%; }
+/* The list cuts off the left, so that the printer stays whole. On a phone only the worker fits, see below. */
+:is(#cubicle-survivors, .preview[data-game="cubicle-survivors"]) .crop { --x: 0%; --y: 0%; --width: 100%; left: 86%; translate: -86%; }
+:is(#quadrant-reign, .preview[data-game="quadrant-reign"]) .crop { --x: 12%; --y: 0%; --width: 208%; }
+:is(#forge-table, .preview[data-game="forge-table"]) .crop { --x: 0%; --y: 0%; --width: 100%; left: 50%; translate: -50%; }
+:is(#blame-the-hedgehog, .preview[data-game="blame-the-hedgehog"]) .crop { --x: 32.4%; --y: 0%; --width: 239%; left: 50%; translate: -50%; }
+:is(#who-took-the-e, .preview[data-game="who-took-the-e"]) .crop { --x: 0%; --y: 0%; --width: 100%; left: 50%; translate: -50%; }
 /* The door is cut out, so the floor and the wall are here, as on its page. In a narrow frame, the door stays in the middle. */
-#i-was-here-before-me .crop { --x: 22%; --y: 0%; --width: 178.8%; left: 50%; translate: -50%; background: linear-gradient(90deg, #8f3f38, #c56a58 50%, #8f3f38) bottom / 100% 37.5% no-repeat, url(images/bricks-i-was-here-before-me.svg) 50% 0 / 130px 56px, radial-gradient(circle at 50% 60%, #b8342c, #641219 75%); }
+:is(#i-was-here-before-me, .preview[data-game="i-was-here-before-me"]) .crop { --x: 22%; --y: 0%; --width: 178.8%; left: 50%; translate: -50%; background: linear-gradient(90deg, #8f3f38, #c56a58 50%, #8f3f38) bottom / 100% 37.5% no-repeat, url(images/bricks-i-was-here-before-me.svg) 50% 0 / 130px 56px, radial-gradient(circle at 50% 60%, #b8342c, #641219 75%); }
 .thumb { overflow: hidden; }
 .crop { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
 .thumb .crop :is(img, canvas) { position: static; width: var(--width); max-width: none; height: auto; aspect-ratio: auto; transform: translate(calc(-1 * var(--x)), calc(-1 * var(--y))); }
@@ -804,6 +807,7 @@ html:has(.viewer[open]) { overflow: hidden; }
   .tile { display: grid; grid-template-columns: 116px minmax(0, 1fr); min-height: 116px; }
   .thumb img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
   .crop { position: absolute; inset: 0 auto 0 0; }
+  #cubicle-survivors .crop { left: 37%; translate: -37%; }
   .players { min-height: 0; margin-top: 0; }
   .about-tile { justify-content: center; padding: 12px 68px 12px 14px; gap: 2px; font-size: 1rem; }
   .tile[data-game] h3 { font-size: calc(1.2rem * var(--scale, 1)); }
@@ -825,5 +829,5 @@ html:has(.viewer[open]) { overflow: hidden; }
   .view span { display: none; }
 }
 @media (max-width: 380px) { .tile { grid-template-columns: 84px minmax(0, 1fr); } .about-tile { padding: 12px 58px 12px 12px; } .start { right: 8px; bottom: calc(50% - 22px); width: 44px; height: 44px; } .list .tile { grid-template-columns: 84px minmax(0, 1fr); } .list .about-tile { padding: 12px 58px 12px 12px; } .list .start { right: 8px; } }
-@media (max-width: 460px) { .bar .logo img { width: 142px; } .menu a { padding: 0 9px; } .screen { grid-template-columns: 104px minmax(0, 1fr); column-gap: 14px; } .screen img { grid-row: auto; height: 76px; } .screen p { grid-column: 1 / -1; } .hero-text { gap: 16px; } .dock .keys .top { display: none; } }
+@media (max-width: 460px) { .bar .logo img { width: 142px; } .menu a { padding: 0 9px; } .screen { grid-template-columns: 104px minmax(0, 1fr); column-gap: 14px; } .preview { grid-row: auto; } .screen p { grid-column: 1 / -1; } .hero-text { gap: 16px; } .dock .keys .top { display: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } .figure, .cap, .hand, .eye { animation: none !important; } }

@@ -13,8 +13,12 @@ let locked = 0;
 function select(index) {
   current = (index + games.length) % games.length;
   const game = games[current];
-  const { short, kind, url, actionText, more, image } = game.dataset;
-  if (screen.querySelector('img').getAttribute('src') !== image) screen.querySelector('img').src = image;
+  const { short, kind, url, actionText, more } = game.dataset;
+  // The picture of the tile, with the same part of it
+  const [picture, shown] = [game.querySelector('.thumb img'), screen.querySelector('.thumb img')];
+  screen.querySelector('.preview').dataset.game = game.id;
+  shown.parentElement.className = picture.closest('.crop') ? 'crop' : '';
+  if (shown.getAttribute('src') !== picture.getAttribute('src')) shown.src = picture.getAttribute('src');
   screen.querySelector('strong').textContent = short;
   screen.querySelector('span').textContent = kind;
   screen.querySelector('.button').textContent = actionText;

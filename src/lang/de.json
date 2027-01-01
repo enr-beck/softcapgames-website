@@ -48,6 +48,7 @@
   "languageNames": { "de": "Deutsch", "en": "Englisch", "es": "Spanisch", "fr": "Französisch", "pl": "Polnisch", "pt": "Portugiesisch", "tr": "Türkisch", "ru": "Russisch" },
   "games": {
     "cubicle-survivors": {
+      "band": "Großraumbüro von oben: Die Praktikantin wirft Kaffeetassen, um sie herum wütende Haftnotizen, Ordner, Telefone und ein großer Drucker.",
       "short": "Feierabend",
       "title": "Feierabend: Cubicle Survivors"
     },

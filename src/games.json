@@ -1,5 +1,5 @@
 [
-  { "id": "cubicle-survivors", "url": "https://cubicle-survivors.softcapgames.com/", "page": true, "players": ["alone"], "featured": true },
+  { "id": "cubicle-survivors", "url": "https://cubicle-survivors.softcapgames.com/", "page": true, "players": ["alone"], "featured": true, "tile": { "image": "cubicle-survivors-tile.webp" }, "band": { "image": "cubicle-survivors-band.webp", "size": [1344, 756] } },
   { "id": "not-next-to-kevin", "url": "https://not-next-to-kevin.softcapgames.com/", "page": true, "players": ["alone"], "featured": true },
   { "id": "parzelle-17", "url": "https://parzelle-17.softcapgames.com/", "page": true, "players": ["alone"], "featured": true },
   { "id": "quadrant-reign", "url": "https://quadrant-reign.softcapgames.com/", "page": true, "players": ["alone", "together"], "tile": { "image": "quadrant-reign-tile.webp" } },
