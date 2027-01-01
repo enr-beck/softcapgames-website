@@ -90,16 +90,16 @@ test('all games are in alphabetical order, in the tiles and in the fixed bar', (
 });
 
 test('a tile shows its own picture, or the main one if the game does not have it', async () => {
-  const [forge, reign] = ['forge-table', 'quadrant-reign'].map((id) => tileOf(built['de/index.html'], id));
+  const [theft, reign] = ['who-took-the-e', 'quadrant-reign'].map((id) => tileOf(built['de/index.html'], id));
   assert.ok(reign.includes('src="../images/quadrant-reign-tile.webp"'));
-  assert.ok(forge.includes('src="../images/forge-table/main-de.webp"'));
+  assert.ok(theft.includes('src="../images/who-took-the-e/main-de.webp"'));
   const own = sample();
-  own.de.gallery.pictures[0].file = 'stack-de.webp';
-  const path = join(work, 'forge-table/page.json');
+  own.de.gallery.pictures[0].file = 'game-de.webp';
+  const path = join(work, 'who-took-the-e/page.json');
   writeFileSync(path, JSON.stringify(own));
   const again = await pages(content);
   writeFileSync(path, JSON.stringify(sample()));
-  assert.match(tileOf(again['de/index.html'], 'forge-table'), /class="crop"><img src="..\/images\/forge-table\/stack-de.webp"/);
+  assert.match(tileOf(again['de/index.html'], 'who-took-the-e'), /class="crop"><img src="..\/images\/who-took-the-e\/game-de.webp"/);
 });
 
 test('the list says more about every game', () => {
@@ -310,6 +310,8 @@ test('a game may bring a scene, titles, pictures for its features, a garden and 
     for (const text of ['class="game scene"', `images/${id}/scene.webp`, '<h2>All &lt;features&gt;</h2>', '<li data-colour="red"><img', '<h3>Feature</h3>', '<h2>A round</h2>', '<section class="garden">', `images/${id}/designer.webp`, '<section class="looks">', '<figcaption data-caption="Night: dark"><h3>Night</h3><p>dark</p>', '<span class="tag">always &lt;there&gt;</span><h3>Mole</h3>', `Picture designer.webp`]) assert.ok(page.includes(text), `${code}: ${text}`);
     assert.equal(page.match(/<h1>/g).length, 1);
     assert.ok(!html[`${code}/${withPage[0].id}/index.html`].includes('scene'), code);
+    // Its tile may show the scene
+    assert.match(tileOf(html[`${code}/index.html`], 'blame-the-hedgehog'), /class="crop"><img src="..\/images\/blame-the-hedgehog\/scene.webp"/);
   }
   for (const spoil of [
     (t) => delete t.scene.alt,
@@ -358,6 +360,11 @@ test('a game with a door into each of its three looks leads through them', async
     assert.equal(page.match(/<h1>/g).length, 1);
     assert.doesNotMatch(page, /undefined/);
   }
+  // Its tile may show a door
+  const own = doors(3);
+  own.de.looks.pictures[0].door.file = 'door-light-de.webp';
+  writeFileSync(join(folder, 'i-was-here-before-me/page.json'), JSON.stringify(own));
+  assert.match(tileOf((await pages(pathToFileURL(`${folder}/`)))['de/index.html'], 'i-was-here-before-me'), /class="crop"><img src="..\/images\/i-was-here-before-me\/door-light-de.webp"/);
   // Without one of the doors, it is the usual page
   assert.ok(!(await build(doors(2)))[`de/${id}/index.html`].includes('class="detail doors"'));
   assert.ok(picturesOf(doors(3)).some(({ file }) => file === 'door-2.webp'));
