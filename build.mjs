@@ -177,7 +177,7 @@ ${part('news', news)}`;
 function thumb(game, text, t) {
   const image = game.tile?.image.replace('{language}', t.code);
   const [folder, file] = image?.split('/') ?? [];
-  const pictures = file && game.content ? [game.content[t.code].picture, ...game.content[t.code].screens, ...game.content[t.code].gallery.pictures, ...(game.content[t.code].looks?.pictures ?? []).flatMap(({ door }) => door ?? [])] : [];
+  const pictures = file && game.content ? [game.content[t.code].picture, ...game.content[t.code].screens, ...game.content[t.code].gallery.pictures, game.content[t.code].scene ?? [], ...(game.content[t.code].looks?.pictures ?? []).map(({ door }) => door ?? [])].flat() : [];
   if (!image || (file && !(folder === game.id && pictures.some((picture) => picture.file === file))))
     return `<img src="../${text.image}" width="${text.size[0]}" height="${text.size[1]}" loading="lazy" alt="">`;
   return `<div class="crop"><img src="../images/${image}" loading="lazy" alt=""></div>`;
