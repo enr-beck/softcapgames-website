@@ -44,8 +44,12 @@ export function checkPage(page) {
       need(isText(feature.title) && isText(feature.text), `${code}.features has an incomplete entry`);
       if (feature.picture) picture(feature.picture, `${code}.features: ${feature.picture.file}`);
       need(feature.colour === undefined || /^[a-z]+$/.test(feature.colour), `${code}.features has an invalid colour`);
+      for (const name of ['tag', 'value']) need(feature[name] === undefined || isText(feature[name]), `${code}.features has an empty ${name}`);
     }
     for (const title of Object.values(t.titles ?? {})) need(isText(title), `${code}.titles has an empty entry`);
+    if (t.table) for (const name of ['opponent', 'you', 'prompt', 'turn']) need(isText(t.table[name]), `${code}.table.${name} is missing`);
+    need(t.notice === undefined || isText(t.notice), `${code}.notice is empty`);
+    need(t.gallery?.more === undefined || isText(t.gallery.more), `${code}.gallery.more is empty`);
     picture(t.picture, `${code}.picture`);
     if (t.scene) picture(t.scene, `${code}.scene`);
     if (t.garden) {
