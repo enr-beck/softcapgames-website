@@ -8,6 +8,7 @@ Website of Soft Cap Games: an overview of the games in German and English, with 
 - **Pages of the games:** A game with `page` in `src/games.json` has a page of its own, see [below](#pages-of-the-games).
 - **Cap and fixed bar:** `src/site.js` makes them one controller for all games in `src/games.json`. A new game needs no change there. The mascot moves as in the intro of the games, the movements are in `src/style.css`.
 - **Picture for shared links:** `public/images/share-de.png` and `share-en.png` are for all pages except those of the games. After a change to the name, the headline or the mascot, draw them again with `CHROMIUM_PATH=<path to Chromium> node share/share.mjs`. The parts of the games in them are next to that script.
+- **Contact form:** `src/contact.js` sends it to `contact/contact.mjs`, a small service on the server that passes it on by email. See [below](#contact-form).
 - **Large pictures:** On the page of a game, `src/viewer.js` shows the pictures on top of the page. Without scripts, a click opens the picture itself.
 - **Effects:** On the page of a game, `src/effects.js` plays a little with the game: ships follow the pointer, a tap plants a flower, sets a stamp or sends the magpie that steals an E. All of it is drawn there, the games need not provide anything. Each effect shows itself once on arrival, comes to rest on its own, stays away from links and is off for people who prefer less motion. A new game needs an entry in `effects`. The words on the stamps of Ministry of Everything are under `stamps` in `src/lang/`.
 - **The code:** a well-known sequence of buttons, on the cap or the keyboard, loads `src/secret.js`. Its drawing of Kevin comes from [not-next-to-kevin](https://github.com/enr-beck/not-next-to-kevin), its font is Pixelify Sans (SIL Open Font License).
@@ -83,8 +84,8 @@ Only files that differ from the last upload are sent, with `rsync`. The summary 
    ```sh
    ssh-keygen -t ed25519 -N "" -C softcapgames-website-deploy -f deploy_key
    ssh root@<server> mkdir -p /root/website-setup
-   scp deploy/setup.sh deploy_key.pub root@<server>:/root/website-setup/
-   ssh root@<server> bash /root/website-setup/setup.sh /root/website-setup/deploy_key.pub
+   scp deploy/setup.sh contact/contact.mjs deploy_key.pub root@<server>:/root/website-setup/
+   ssh -t root@<server> bash /root/website-setup/setup.sh /root/website-setup/deploy_key.pub
    ```
 
 3. **GitHub**, under Settings → Secrets and variables → Actions:
@@ -98,3 +99,17 @@ Only files that differ from the last upload are sent, with `rsync`. The summary 
 4. **First time:** Actions → CI → Run workflow.
 
 `setup.sh` copies the operator details from Quadrant Reign to `/etc/softcapgames/imprint.json` if they are there. If Caddy does not accept the new site, the script restores the previous configuration.
+
+## Contact form
+
+The service only listens on the server itself, Caddy passes `/api/contact` on to it. It stores no messages, accepts five an hour from one sender and 40 in total, and has a hidden field against programs that fill in every form. Without the service, the form says that it did not work and points to the imprint.
+
+`deploy/setup.sh` sets it up and asks for the mail account, which stays in `/etc/softcapgames/contact.json` on the server. With Strato, that is `smtp.strato.de`, port 587 and the full address of the mailbox as user name and sender. Strato recommends port 465 for mail programs, but Hetzner blocks it on cloud servers. If the mailbox moves to another provider, change the privacy notice as well. Publishing does not update the service. After a change to `contact/contact.mjs` or `deploy/setup.sh`, and for the first setup on a server that already has the website:
+
+```sh
+scp deploy/setup.sh contact/contact.mjs root@<server>:/root/website-setup/
+ssh -t root@<server> bash /root/website-setup/setup.sh
+```
+
+- **Another mail account:** delete `/etc/softcapgames/contact.json` and run the script again.
+- **Messages do not arrive:** `journalctl -u softcapgames-contact` shows what the mail server says.

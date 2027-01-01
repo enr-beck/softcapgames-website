@@ -102,7 +102,8 @@
       { "title": "Nichts zu installieren", "text": "Ein Browser genügt, am Rechner wie auf dem Handy. Nur Forge Table muss bei einem von euch auf dem Rechner laufen." },
       { "title": "Nichts zu verstecken", "text": "Kein Tracking, keine Cookies. Der Quellcode liegt offen auf GitHub." }
     ],
-    "source": "Quellcode auf GitHub"
+    "source": "Quellcode auf GitHub",
+    "contact": "Schreib uns"
   },
   "footer": { "label": "Rechtliches", "imprint": "Impressum", "privacy": "Datenschutz", "fonts": "Schriften: Fredoka, Nunito, Chivo, Courier Prime, Alfa Slab One, Barlow Condensed, Caveat Brush, Cinzel, Dela Gothic One, Gabarito, Grenze Gotisch und Rubik (SIL Open Font License)" },
   "imprint": {
@@ -113,12 +114,30 @@
     "noscript": "Zum Anzeigen der Angaben wird JavaScript benötigt.",
     "email": "E-Mail"
   },
+  "contact": {
+    "title": "Kontakt",
+    "intro": "Eine Idee, ein Fehler, eine Frage oder ein Lob? Schreib uns.",
+    "message": "Nachricht",
+    "name": "Name (freiwillig)",
+    "email": "E-Mail (freiwillig)",
+    "emailHint": "Nur nötig, wenn du eine Antwort möchtest.",
+    "trap": "Bitte leer lassen",
+    "privacy": "Was mit deinen Angaben passiert, steht hier:",
+    "send": "Nachricht senden",
+    "sending": "Wird gesendet …",
+    "sent": "Danke, deine Nachricht ist angekommen.",
+    "failed": "Das hat gerade nicht geklappt. Deine Nachricht steht noch im Formular. Versuch es später noch einmal oder schreib an die Adresse im Impressum.",
+    "limit": "Gerade kommen zu viele Nachrichten an. Versuch es in einer Stunde noch einmal.",
+    "invalid": "Bitte prüfe deine Angaben, vor allem die E-Mail-Adresse.",
+    "noscript": "Zum Absenden wird JavaScript benötigt. Du kannst uns auch an die Adresse im Impressum schreiben."
+  },
   "privacy": {
     "title": "Datenschutz",
     "updated": "Stand: 1. Januar 2027",
     "sections": [
       { "title": "Kurz gesagt", "text": "Diese Website setzt keine Cookies, speichert außerhalb der Spiele nichts in deinem Browser und wertet dein Verhalten nicht aus. Verantwortlich ist, wer im Impressum steht." },
       { "title": "Aufruf der Website", "text": "Dein Browser überträgt technisch nötige Daten, vor allem deine IP-Adresse, damit die Seite ausgeliefert werden kann. Der Webserver speichert dazu keine Zugriffsprotokolle. Grundlage ist das berechtigte Interesse an der Auslieferung der Seite (Art. 6 Abs. 1 lit. f DSGVO)." },
+      { "title": "Kontaktformular", "text": "Wenn du uns über das Formular schreibst, bekommen wir deine Nachricht und, falls du sie angibst, deinen Namen und deine E-Mail-Adresse. Der Server schickt alles als E-Mail in unser Postfach und speichert es selbst nicht. Das Postfach liegt bei der STRATO GmbH, Otto-Ostrowski-Straße 7, 10249 Berlin, Deutschland, die die Daten in unserem Auftrag verarbeitet (Art. 28 DSGVO). Damit niemand das Formular missbraucht, merkt er sich deine IP-Adresse bis zu eine Stunde im Arbeitsspeicher. Wir verwenden deine Angaben nur, um deine Nachricht zu bearbeiten, und löschen sie, sobald sie dafür nicht mehr nötig sind. Grundlage ist das berechtigte Interesse, Nachrichten zu beantworten und Missbrauch zu verhindern (Art. 6 Abs. 1 lit. f DSGVO)." },
       { "title": "Hosting", "text": "Die Website liegt auf einem Server der Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Deutschland, in einem Rechenzentrum in Finnland. Hetzner verarbeitet die Daten in unserem Auftrag (Art. 28 DSGVO). Alle Verbindungen sind verschlüsselt." },
       { "title": "Nicht neben Kevin, Parzelle 17, Amt für Alles, Der Igel war’s, Schattenseite, Ich war schon hier und Wer hat das E?", "text": "Dieser Datenschutzhinweis gilt auch für die Spiele unter not-next-to-kevin.softcapgames.com, parzelle-17.softcapgames.com, ministry-of-everything.softcapgames.com, blame-the-hedgehog.softcapgames.com, shadow-side.softcapgames.com, i-was-here-before-me.softcapgames.com und who-took-the-e.softcapgames.com. Sie liegen auf demselben Server. Spielstand und Einstellungen speichern sie nur in deinem Browser, ebenso eine Kopie des Spiels, damit es ohne Netz läuft. Das ist nötig, damit die Spiele funktionieren (§ 25 Abs. 2 Nr. 2 TDDDG). Bis auf die Angaben in den nächsten beiden Abschnitten wird nichts davon an uns gesendet, auch nicht beim Umzug von der alten Adresse: Der Spielstand steht dabei in einem Teil des Links, den dein Browser an keinen Server überträgt. Löschst du die Daten der Seite im Browser, ist er weg." },
       { "title": "Verbundene Geräte in Amt für Alles", "text": "Wer in Amt für Alles einen Schichtcode eingibt oder am Schalter „Geräte verbinden“ wählt, verbindet sich mit unserem Server. Übertragen werden der Schichtcode, dein Platz im Spiel, der Stand der Uhr, Ereignisse wie ein Stromausfall, ob ein Formular in der Rohrpost unterwegs ist und welches Siegel ein Platz darauf stempelt, nach der Schicht deren Ergebnis (wie sie endete, die Zeit pro Fall und die Fehler), beim Start der nächsten Schicht deren Code, Einstellungen und Platzverteilung, ein zufälliger Schlüssel für den Raum oder dein Gerät und technisch bedingt deine IP-Adresse. Der Server gibt Uhr, Ereignisse, Rohrpost, Ergebnis, die vergebenen Plätze und die nächste Schicht an die Geräte im Raum weiter. Er hält den Raum nur im Arbeitsspeicher und löscht ihn, wenn der Schalter die Schicht verlässt. Startet stattdessen für alle die nächste Schicht oder bricht seine Verbindung ab, löscht er ihn etwa eine Stunde danach. Protokolle führt er nicht. Grundlage ist das berechtigte Interesse, das gemeinsame Spiel zu ermöglichen (Art. 6 Abs. 1 lit. f DSGVO)." },
