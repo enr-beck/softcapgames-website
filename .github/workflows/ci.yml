@@ -85,7 +85,8 @@ jobs:
           install -d -m 700 ~/.ssh
           (umask 077 && printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519)
           printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
-          rsync -e 'ssh -o StrictHostKeyChecking=yes' --recursive --checksum --delete --compress --stats dist/ "$HOST:incoming/site/"
+          rsync -e 'ssh -o StrictHostKeyChecking=yes' --recursive --checksum --delete --compress --stats dist/ "$HOST:incoming/site/" > "$RUNNER_TEMP/upload.txt"
+          bash deploy/upload-summary.sh "$SECONDS" < "$RUNNER_TEMP/upload.txt" | tee "$RUNNER_TEMP/upload-summary.txt"
           ssh -o StrictHostKeyChecking=yes "$HOST" bash -s -- "$GITHUB_SHA" incoming/site < deploy/deploy.sh
       - name: Check from outside
         run: test "$(curl -fsS --retry 5 --retry-all-errors --retry-delay 5 https://www.softcapgames.com/version.txt)" = "$GITHUB_SHA"
@@ -93,6 +94,7 @@ jobs:
         run: |
           commit="[${GITHUB_SHA::7}]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/commit/$GITHUB_SHA)"
           echo "Published: <https://www.softcapgames.com/>, commit $commit" >> "$GITHUB_STEP_SUMMARY"
+          { echo; cat "$RUNNER_TEMP/upload-summary.txt"; } >> "$GITHUB_STEP_SUMMARY"
 
   # Red if the website had to keep what it shows of a game, so that somebody notices. It stops nothing: everything else
   # is published by then. What counts is the build that was published, or the one of the tests if there is none.
