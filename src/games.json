@@ -7,6 +7,6 @@
   { "id": "forge-table", "url": "https://github.com/enr-beck/forge-table", "selfHosted": true, "page": "https://raw.githubusercontent.com/enr-beck/forge-table/main/docs/", "players": ["alone", "together"], "tile": { "image": "forge-table-tile.webp" } },
   { "id": "shadow-side", "url": "https://shadow-side.softcapgames.com/", "page": true, "prototype": true, "players": ["alone"] },
   { "id": "i-was-here-before-me", "url": "https://i-was-here-before-me.softcapgames.com/", "page": true, "prototype": true, "players": ["alone"], "tile": { "image": "i-was-here-before-me/door-light-{language}.webp" } },
-  { "id": "who-took-the-e", "url": "https://who-took-the-e.softcapgames.com/", "page": true, "prototype": true, "players": ["alone"], "tile": { "image": "who-took-the-e/game-{language}.webp" } },
+  { "id": "who-took-the-e", "url": "https://who-took-the-e.softcapgames.com/", "page": true, "prototype": true, "players": ["alone"], "tile": { "image": "who-took-the-e-tile.svg", "stolen": "E" } },
   { "id": "blame-the-hedgehog", "url": "https://blame-the-hedgehog.softcapgames.com/", "page": true, "prototype": true, "players": ["together"], "tile": { "image": "blame-the-hedgehog/scene.webp" } }
 ]

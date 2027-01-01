@@ -193,6 +193,12 @@ function thumb(game, text, t) {
   return `<div class="crop"><img src="../images/${image}" loading="lazy" alt=""></div>`;
 }
 
+// The name on a tile. "stolen" in src/games.json is a letter of which only the outline is left, the last one in the name.
+function tileName(game, title) {
+  const at = game.tile?.stolen ? title.lastIndexOf(game.tile.stolen) : -1;
+  return at < 0 ? esc(title) : `${esc(title.slice(0, at))}<span class="stolen">${esc(title[at])}</span>${esc(title.slice(at + 1))}`;
+}
+
 // One tile per game, in the list it also shows the details. src/site.js reads from it what the cap and the fixed bar show.
 function tile(game, t) {
   const text = aboutGame(game, t);
@@ -201,7 +207,7 @@ function tile(game, t) {
   const hint = game.prototype ? t.overview.prototype : game.selfHosted && t.overview.selfHosted;
   return `<li class="tile" id="${game.id}" data-game="${game.id}" data-players="${game.players.join(' ')}" data-short="${esc(text.short)}" data-kind="${esc(text.facts[0])}" data-url="${esc(game.url)}" data-action-text="${esc(action)}" data-more="${moreOf(game)}" data-image="../${text.image}">
 <div class="thumb">${thumb(game, text, t)}</div>
-<div class="about-tile"><h3><a ${game.content ? `href="${moreOf(game)}"` : toGame(game)}>${esc(text.title)}</a></h3><p>${esc(text.facts[0])}</p><p class="players">${esc(players)}${hint ? ` <span${game.prototype ? ' class="badge-prototype"' : ''}>${esc(hint)}</span>` : ''}</p></div>
+<div class="about-tile"><h3><a ${game.content ? `href="${moreOf(game)}"` : toGame(game)}>${tileName(game, text.title)}</a></h3><p>${esc(text.facts[0])}</p><p class="players">${esc(players)}${hint ? ` <span${game.prototype ? ' class="badge-prototype"' : ''}>${esc(hint)}</span>` : ''}</p></div>
 <div class="details"><p>${esc(text.text)}</p>${text.note ? `<p class="note">${esc(text.note)}</p>` : ''}
 <ul>${[...text.facts.slice(2).map(esc), speaks(text, t), ...(game.content ? [updated(game, t)] : [])].map((info) => `<li><span>${info}</span></li>`).join('')}</ul></div>
 ${game.selfHosted ? '' : `<a class="start" ${toGame(game)} aria-label="${esc(`${action}: ${text.title}`)}" title="${esc(action)}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5L15.5 10L7 15.5Z"/></svg></a>`}</li>`;
