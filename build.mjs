@@ -158,9 +158,9 @@ function gamePage(game, t) {
   const own = game.content[t.code];
   const image = ({ file, width, height }, alt = '') => `<img src="../../images/${game.id}/${file}" width="${width}" height="${height}" loading="lazy" alt="${esc(alt)}">`;
   // With a title, it stands on its own above the text. In large, src/viewer.js shows the caption.
-  const captionOf = ({ caption, title, text, tag }) =>
-    title ? `<figcaption data-caption="${esc(caption)}">${tag ? `<span class="tag">${esc(tag)}</span>` : ''}<h3>${esc(title)}</h3><p>${esc(text)}</p></figcaption>` : caption ? `<figcaption>${esc(caption)}</figcaption>` : '';
-  const figure = (picture) => `<figure>${zoom(`../../images/${game.id}/${picture.file}`, picture.alt, image(picture, picture.alt === picture.caption ? '' : picture.alt), t)}${captionOf(picture)}</figure>`;
+  const captionOf = ({ caption, title, text, tag, emblem, facts }) =>
+    title ? `<figcaption data-caption="${esc(caption)}">${tag ? `<span class="tag">${esc(tag)}</span>` : ''}<h3>${emblem ? image(emblem) : ''}${esc(title)}</h3><p>${esc(text)}</p>${facts ? `<ul>${facts.map((fact) => `<li>${esc(fact)}</li>`).join('')}</ul>` : ''}</figcaption>` : caption ? `<figcaption>${esc(caption)}</figcaption>` : '';
+  const figure = (picture) => `<figure${picture.colour ? ` data-colour="${esc(picture.colour)}"` : ''}>${zoom(`../../images/${game.id}/${picture.file}`, picture.alt, image(picture, picture.alt === picture.caption ? '' : picture.alt), t)}${captionOf(picture)}</figure>`;
   const part = (name, content) => `<section class="${name}"><div class="wrap">${content}</div></section>`;
   const { table, features, screens, events, gallery, garden, looks, highlights, notice, titles = {} } = own;
   const level = titles.features ? 'h3' : 'h2';

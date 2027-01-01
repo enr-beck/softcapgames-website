@@ -35,6 +35,7 @@ A game can also bring more, [blame-the-hedgehog](https://github.com/enr-beck/bla
 | `titles` | headings, `features` and `screens` |
 | `picture` and `colour` in `features` | a small picture, and the name of a colour for the heading |
 | `title`, `text` and `tag` in a picture of `gallery` or `looks` | stand below the picture instead of `caption`, which is shown with it in large |
+| `emblem`, `facts` and `colour` in a picture of `gallery` | a small picture next to `title`, a short list below `text`, and the name of a colour for the card. [quadrant-reign](https://github.com/enr-beck/quadrant-reign) is the example, its colours are in `src/style.css` |
 | `garden` | `title`, `text`, a `picture` and small `pictures` |
 | `looks` | like `gallery` |
 | `door` in a picture of `looks` | a wide picture of a door with nothing around it. If all three looks have one, the page leads through these doors instead: behind the first one are features and screens, behind the second the gallery, behind the third the third look and what is new. Then `scene`, `titles`, `events` and `garden` are not shown. [echo](https://github.com/enr-beck/echo) is the example |
