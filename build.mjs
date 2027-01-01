@@ -51,10 +51,11 @@ const moreOf = (game) => (game.content ? `${game.id}/` : `#${game.id}`);
 // Games open in a new tab, the website stays open
 const toGame = (game) => `href="${esc(game.url)}" target="_blank" rel="noopener"`;
 
-// Shows the game that the cap has selected
+// Shows the game that the cap has selected, with the picture of its tile. src/site.js exchanges it.
 function screen(game, t) {
   const text = aboutGame(game, t);
-  return `<div class="screen"><img src="../${text.image}" width="${text.size[0]}" height="${text.size[1]}" alt=""><div aria-live="polite"><strong>${esc(text.short)}</strong><span>${esc(text.facts[0])}</span></div><p><a class="button" ${toGame(game)}>${esc(actionOf(game, t))}</a><a class="more" href="${moreOf(game)}">${esc(t.hero.more)}</a></p></div>`;
+  const picture = thumb(game, text, t).replace(' loading="lazy"', '');
+  return `<div class="screen"><div class="preview" data-game="${game.id}"><div class="thumb">${picture.startsWith('<img') ? `<div>${picture}</div>` : picture}</div></div><div aria-live="polite"><strong>${esc(text.short)}</strong><span>${esc(text.facts[0])}</span></div><p><a class="button" ${toGame(game)}>${esc(actionOf(game, t))}</a><a class="more" href="${moreOf(game)}">${esc(t.hero.more)}</a></p></div>`;
 }
 
 // Texts for src/secret.js, the page does not show them
@@ -205,7 +206,7 @@ function tile(game, t) {
   const action = actionOf(game, t);
   const players = t.overview[game.players.length > 1 ? 'both' : game.players[0]];
   const hint = game.prototype ? t.overview.prototype : game.selfHosted && t.overview.selfHosted;
-  return `<li class="tile" id="${game.id}" data-game="${game.id}" data-players="${game.players.join(' ')}" data-short="${esc(text.short)}" data-kind="${esc(text.facts[0])}" data-url="${esc(game.url)}" data-action-text="${esc(action)}" data-more="${moreOf(game)}" data-image="../${text.image}">
+  return `<li class="tile" id="${game.id}" data-game="${game.id}" data-players="${game.players.join(' ')}" data-short="${esc(text.short)}" data-kind="${esc(text.facts[0])}" data-url="${esc(game.url)}" data-action-text="${esc(action)}" data-more="${moreOf(game)}">
 <div class="thumb">${thumb(game, text, t)}</div>
 <div class="about-tile"><h3><a ${game.content ? `href="${moreOf(game)}"` : toGame(game)}>${tileName(game, text.title)}</a></h3><p>${esc(text.facts[0])}</p><p class="players">${esc(players)}${hint ? ` <span${game.prototype ? ' class="badge-prototype"' : ''}>${esc(hint)}</span>` : ''}</p></div>
 <div class="details"><p>${esc(text.text)}</p>${text.note ? `<p class="note">${esc(text.note)}</p>` : ''}
