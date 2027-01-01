@@ -298,6 +298,43 @@ test('a game may bring a scene, titles, pictures for its features, a garden and 
   assert.deepEqual([...new Set(picturesOf(rich()).map(({ file }) => file))].sort(), ['designer.webp', 'look.webp', 'main-de.webp', 'main-en.webp', 'plot.webp', 'scene.webp', 'screen.webp', 'style.webp']);
 });
 
+test('a game with a door into each of its three looks leads through them', async () => {
+  const { id } = withPage.at(-1);
+  const folder = join(mkdtempSync(join(work, 'doors-')), 'content');
+  const doors = (count) => {
+    const page = sample();
+    for (const code of LANGUAGES)
+      page[code].looks = {
+        title: 'Looks',
+        text: 'Choose <one>',
+        pictures: [1, 2, 3].map((n) => ({ ...picture(`look-${n}.webp`), caption: `Look ${n}`, title: `Look <${n}>`, text: 'Text', tag: `${n} of 3`, ...(n <= count && { door: picture(`door-${n}.webp`) }) })),
+      };
+    return checkPage(page);
+  };
+  const build = async (page) => {
+    for (const game of withPage) {
+      mkdirSync(join(folder, game.id), { recursive: true });
+      writeFileSync(join(folder, game.id, 'page.json'), JSON.stringify(game.id === id ? page : sample()));
+    }
+    return pages(pathToFileURL(`${folder}/`));
+  };
+  const html = await build(doors(3));
+  for (const code of LANGUAGES) {
+    const page = html[`${code}/${id}/index.html`];
+    const order = ['<h1>', 'door-1.webp', 'Look &lt;1&gt;', 'Feature', 'screen.webp', 'door-2.webp', 'Look &lt;2&gt;', 'style.webp', 'door-3.webp', 'Look &lt;3&gt;', 'Choose &lt;one&gt;', 'look-3.webp', `Highlight ${code}`].map((text) => page.indexOf(text));
+    assert.ok(!order.includes(-1));
+    assert.deepEqual(order, order.toSorted((a, b) => a - b));
+    assert.equal(page.match(/<h1>/g).length, 1);
+    assert.doesNotMatch(page, /undefined/);
+  }
+  // Without one of the doors, it is the usual page
+  assert.ok(!(await build(doors(2)))[`de/${id}/index.html`].includes('class="detail doors"'));
+  assert.ok(picturesOf(doors(3)).some(({ file }) => file === 'door-2.webp'));
+  const broken = doors(3);
+  broken.en.looks.pictures[1].door.file = 'door.png';
+  assert.throws(() => checkPage(broken), /page\.json/);
+});
+
 test('an incomplete page of a game is noticed', () => {
   checkPage(sample());
   const none = sample();
