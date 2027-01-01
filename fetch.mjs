@@ -13,7 +13,7 @@ const MAX_SIZE = 2_000_000;
 export function picturesOf(page) {
   return LANGUAGES.flatMap((code) => {
     const { picture, scene, features, screens, events, gallery, garden, looks } = page[code];
-    return [picture, scene, ...features.map((feature) => feature.picture), ...screens, ...(events?.pictures ?? []), ...gallery.pictures, garden?.picture, ...(garden?.pictures ?? []), ...(looks?.pictures ?? [])].filter(Boolean);
+    return [picture, scene, ...features.map((feature) => feature.picture), ...screens, ...(events?.pictures ?? []), ...gallery.pictures, garden?.picture, ...(garden?.pictures ?? []), ...(looks?.pictures ?? []).flatMap((look) => [look, look.door])].filter(Boolean);
   });
 }
 
@@ -60,6 +60,7 @@ export function checkPage(page) {
     for (const shot of [...list(t.screens, `${code}.screens`, 0), ...(t.events ? list(t.events.pictures, `${code}.events`) : []), ...(t.looks ? list(t.looks.pictures, `${code}.looks`) : []), ...list(t.gallery?.pictures, `${code}.gallery`, 0)]) {
       picture(shot, `${code}: ${shot?.file}`);
       need(isText(shot.caption), `${code}: ${shot.file} has no caption`);
+      if (shot.door) picture(shot.door, `${code}: ${shot.door.file}`);
       need(shot.title === undefined || (isText(shot.title) && isText(shot.text)), `${code}: ${shot.file} has a title or text missing`);
     }
     need(!t.gallery.pictures.length || (isText(t.gallery.title) && isText(t.gallery.text)), `${code}.gallery has no title or text`);

@@ -105,6 +105,26 @@ function gameTable(game, t) {
 <div class="phases"><div class="wrap"><b>${esc(you)}</b><span>${esc(turn)}</span></div></div></section>`;
 }
 
+// The page of a game with a door into each of its looks: everything stands behind one of them, in the look it leads to
+const DOORS = 3;
+const hasDoors = ({ looks }) => looks?.pictures.length === DOORS && looks.pictures.every(({ door }) => door);
+function behindDoors(game, t, { part, figure, image, picturesOf, news }) {
+  const text = aboutGame(game, t);
+  const { features, screens, gallery, looks } = game.content[t.code];
+  const [first, second, third] = looks.pictures;
+  const door = ({ file, width, height, alt }, more = '') => `<img class="door" src="../../images/${game.id}/${file}" width="${width}" height="${height}"${more} alt="${esc(alt)}">`;
+  const gate = (n, look) => `<section class="gate gate-${n}">${door(look.door, ' loading="lazy"')}</section>`;
+  const intro = (look, more = '') => `<div class="intro">${look.tag ? `<p class="tag">${esc(look.tag)}</p>` : ''}<h2>${esc(look.title)}</h2><p>${esc(look.text)}</p>${more}</div>`;
+  const list = features.map(({ title, text, picture }) => `<li>${picture ? image(picture) : ''}<h3>${esc(title)}</h3><p>${esc(text)}</p></li>`).join('');
+  return `<section class="game gate gate-1"><div class="wrap"><div class="words">${prototype(game, t)}<h1>${esc(text.title)}</h1><p>${esc(text.text)}</p>
+${actions(game, text, t, allGames(t))}</div></div>${door(first.door)}</section>
+${part('look look-1 features', `<div class="about-game">${facts(text)}<p class="speaks">${speaks(text, t)}</p></div>${intro(first)}<ul>${list}</ul>${screens.length ? `<div class="phones">${screens.map(figure).join('')}</div>` : ''}`)}
+${gate(2, second)}
+${part('look look-2 gallery', `${intro(second)}${gallery.pictures.length ? `<h3>${esc(gallery.title)}</h3><p>${esc(gallery.text)}</p>${picturesOf(gallery.pictures)}` : ''}`)}
+${gate(3, third)}
+${part('look look-3 news', `<div class="beside">${intro(third, `<p>${esc(looks.text)}</p>`)}${figure({ ...third, title: undefined, caption: undefined })}</div>${news}`)}`;
+}
+
 const prototype = (game, t) => (game.prototype ? `<p class="badge-prototype">${esc(t.overview.prototype)}</p>` : '');
 const facts = (text) => `<ul class="facts">${text.facts.map((fact) => `<li>${esc(fact)}</li>`).join('')}</ul>`;
 const allGames = (t) => `<a class="more" href="../">${esc(t.page.all)}</a>`;
@@ -140,22 +160,24 @@ function gamePage(game, t) {
   const part = (name, content) => `<section class="${name}"><div class="wrap">${content}</div></section>`;
   const { table, features, screens, events, gallery, garden, looks, highlights, notice, titles = {} } = own;
   const level = titles.features ? 'h3' : 'h2';
-  const pictures = (name, { title, text, more, pictures: list }) =>
-    part(name, `<h2>${esc(title)}</h2><p>${esc(text)}</p><div class="pictures${list.every(({ width, height }) => width > height * 1.3) ? ' wide' : ''}">${list.map(figure).join('')}${more ? `<p class="more-there">${esc(more)}</p>` : ''}</div>`);
-  const top = own.scene ? gameScene(game, t) : table ? gameTable(game, t) : gameBand(game, t, { up: '../../', heading: 'h1', more: allGames(t) });
-  return {
-    title: `${t.games[game.id].title} – ${t.siteName}`,
-    description: own.text,
-    image: `images/${game.id}/${own.picture.file}`,
-    main: `<div class="detail" data-game="${game.id}"${game.id in t.stamps ? ` data-stamps="${esc(t.stamps[game.id].join('|'))}"` : ''}>${top}
+  const picturesOf = (list, more) => `<div class="pictures${list.every(({ width, height }) => width > height * 1.3) ? ' wide' : ''}">${list.map(figure).join('')}${more ? `<p class="more-there">${esc(more)}</p>` : ''}</div>`;
+  const pictures = (name, { title, text, more, pictures: list }) => part(name, `<h2>${esc(title)}</h2><p>${esc(text)}</p>${picturesOf(list, more)}`);
+  const news = `${highlights.length ? `<h2>${esc(titles.news ?? t.page.highlights)}</h2><ul>${highlights.map(({ time, title, text }) => `<li>${date(time, t)}<h3>${esc(title)}</h3><p>${esc(text)}</p></li>`).join('')}</ul>` : ''}<p class="updated">${updated(game, t)}</p>
+<p class="actions"><a class="button" href="../#games">${esc(t.page.all)}</a><a class="more" href="#top">${esc(t.controls.top)}</a></p>${notice ? `<p class="notice">${esc(notice)}</p>` : ''}`;
+  const doors = hasDoors(own);
+  const parts = () => `${own.scene ? gameScene(game, t) : table ? gameTable(game, t) : gameBand(game, t, { up: '../../', heading: 'h1', more: allGames(t) })}
 ${part('features', `${table ? `<p class="seat">${esc(table.you)}</p>` : ''}${titles.features ? `<h2>${esc(titles.features)}</h2>` : ''}<ul>${features.map(({ title, text, picture, colour, tag, value }) => `<li${colour ? ` data-colour="${esc(colour)}"` : ''}>${picture ? image(picture) : ''}<${level}>${esc(title)}</${level}>${tag ? `<p class="tag">${esc(tag)}</p>` : ''}<p>${esc(text)}</p>${value ? `<p class="value">${esc(value)}</p>` : ''}</li>`).join('')}</ul>`)}
 ${screens.length ? part('screens', titles.screens ? `<h2>${esc(titles.screens)}</h2><div class="pictures">${screens.map(figure).join('')}</div>` : screens.map(figure).join('')) : ''}
 ${events ? pictures('gallery events', events) : ''}
 ${gallery.pictures.length ? pictures('gallery', gallery) : ''}
 ${garden ? part('garden', `<div class="card"><div><h2>${esc(garden.title)}</h2><p>${esc(garden.text)}</p><div class="plots">${garden.pictures.map((picture) => image(picture)).join('')}</div></div>${figure(garden.picture)}</div>`) : ''}
 ${looks ? part('looks', `<div class="card"><h2>${esc(looks.title)}</h2><p>${esc(looks.text)}</p><div class="pictures">${looks.pictures.map(figure).join('')}</div></div>`) : ''}
-${part('news', `${highlights.length ? `<h2>${esc(titles.news ?? t.page.highlights)}</h2><ul>${highlights.map(({ time, title, text }) => `<li>${date(time, t)}<h3>${esc(title)}</h3><p>${esc(text)}</p></li>`).join('')}</ul>` : ''}<p class="updated">${updated(game, t)}</p>
-<p class="actions"><a class="button" href="../#games">${esc(t.page.all)}</a><a class="more" href="#top">${esc(t.controls.top)}</a></p>${notice ? `<p class="notice">${esc(notice)}</p>` : ''}`)}</div>${viewer(t)}<script type="module" src="../../effects.js"></script>`,
+${part('news', news)}`;
+  return {
+    title: `${t.games[game.id].title} – ${t.siteName}`,
+    description: own.text,
+    image: `images/${game.id}/${own.picture.file}`,
+    main: `<div class="detail${doors ? ' doors' : ''}" data-game="${game.id}"${game.id in t.stamps ? ` data-stamps="${esc(t.stamps[game.id].join('|'))}"` : ''}>${doors ? behindDoors(game, t, { part, figure, image, picturesOf, news }) : parts()}</div>${viewer(t)}<script type="module" src="../../effects.js"></script>`,
   };
 }
 

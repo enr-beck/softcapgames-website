@@ -597,25 +597,41 @@ const effects = {
   },
 
   // You are the one in front, and your echoes take the same way. A tap leaves one behind that repeats your last steps.
+  // On the way down the page, all of them change into the look of the part they are in.
   'i-was-here-before-me'() {
     // The figures of the game, from its src/board.ts
     const PLAYER = new Path2D('M8 34V16a12 12 0 0 1 24 0v18z');
     const ECHO = new Path2D('M8 34V16a12 12 0 0 1 24 0v18l-6-5-6 5-6-5z');
-    const COLOURS = ['#e8792d', '#2f9d94', '#d8527c'];
+    const LOOKS = [
+      { player: '#1f3fc4', echoes: ['#e8792d', '#2f9d94', '#d8527c'], pupil: '#3d0c12', shaded: true },
+      { player: '#ff6f4e', echoes: ['#6ff0cf', '#c7a6ff', '#ffe07a'], pupil: '#06262d', shaded: true, glow: '#ffb38a' },
+      { player: '#1d1a6b', echoes: ['#ff4d8d', '#1fa8ff', '#ffc400'], pupil: '#1d1a6b', slip: '#ff4d8d' },
+    ];
+    const parts = all('.look');
+    const lookAt = (y) => LOOKS[Math.max(0, parts.findLastIndex((part) => place(part).y < y))];
     const GAP = 50;
     let me = null;
     let [target, way, steps, left, idle] = [null, [], [], [], 0];
-    const figure = (x, y, path, colour, look, alpha = 1) =>
+    // Without the number of an echo, it is the player
+    const figure = (x, y, side, alpha = 1, echo = -1) => {
+      const look = lookAt(y);
+      const isEcho = echo >= 0;
+      const [path, colour] = isEcho ? [ECHO, look.echoes[echo]] : [PLAYER, look.player];
       at(x, y, () => {
         c.translate(-20, -34);
-        fill('#3d0c1226', 'M10 34l-8 4h22l8-4z');
-        fill(colour, path);
-        fill('#0002', 'M8 34V16a12 12 0 0 1 7-10.900q-3 5.900-2.500 14.900t1.500 9z');
+        if (look.glow && !isEcho) for (const radius of [30, 24, 19]) dot(`${look.glow}21`, 20, 20, radius);
+        if (look.shaded) fill('#3d0c1226', 'M10 34l-8 4h22l8-4z');
+        if (look.slip && !isEcho) at(-2.5, 1.5, () => fill(look.slip, path), { alpha });
+        fill(look.glow && isEcho ? `${colour}73` : colour, path);
+        if (look.glow && isEcho) stroke(colour, 2, path);
+        if (look.slip && isEcho) at(2.5, 2, () => stroke(look.player, 1.6, path), { alpha });
+        if (look.shaded && !(look.glow && isEcho)) fill('#0002', 'M8 34V16a12 12 0 0 1 7-10.900q-3 5.900-2.500 14.900t1.500 9z');
         for (const eye of [16, 25]) {
           dot('#fff', eye, 17, 3.6);
-          dot('#3d0c12', eye + look, 17, 1.8);
+          dot(look.pupil, eye + side, 17, 1.8);
         }
       }, { size: 1.25, alpha });
+    };
     const go = ({ x, y }) => {
       idle = 0;
       const { left: edge } = view();
@@ -642,7 +658,7 @@ const effects = {
       tap(point) {
         go(point);
         if (steps.length < 20) return;
-        left.push({ steps: steps.slice(), age: 0, colour: COLOURS[left.length % 3] });
+        left.push({ steps: steps.slice(), age: 0, echo: left.length % 3 });
         left = left.slice(-3);
       },
       draw(dt) {
@@ -664,16 +680,16 @@ const effects = {
           echo.age += dt;
           let time = echo.age;
           const now = echo.steps.find((one) => (time -= one.dt) < 0);
-          if (now) figure(now.x, now.y, ECHO, echo.colour, now.look, 0.55 * clamp(echo.age * 3, 0, 1));
+          if (now) figure(now.x, now.y, now.look, 0.55 * clamp(echo.age * 3, 0, 1), echo.echo);
           else echo.done = true;
         }
         left = left.filter(({ done }) => !done);
         const hop = moving ? Math.abs(Math.sin((me.x + me.y) / 16)) * 5 : 0;
         for (let i = 3; i > 0; i--) {
           const echo = behind(i * GAP);
-          figure(echo.x, echo.y - (hop * (4 - i)) / 4, ECHO, COLOURS[i - 1], echo.look, (0.85 - i * 0.12) * here);
+          figure(echo.x, echo.y - (hop * (4 - i)) / 4, echo.look, (0.85 - i * 0.12) * here, i - 1);
         }
-        figure(me.x, me.y - hop, PLAYER, '#1f3fc4', me.look, here);
+        figure(me.x, me.y - hop, me.look, here);
         return idle < PATIENCE + 1 || left.length > 0;
       },
     };
