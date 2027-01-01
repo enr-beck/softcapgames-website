@@ -99,7 +99,15 @@
     "source": "Source code on GitHub",
     "contact": "Write to us"
   },
-  "footer": { "label": "Contact and legal", "contact": "Contact", "imprint": "Imprint", "privacy": "Privacy", "fonts": "Fonts: Fredoka, Nunito, Chivo, Courier Prime, Alfa Slab One, Barlow Condensed, Caveat Brush, Cinzel and Grenze Gotisch (SIL Open Font License)" },
+  "footer": { "label": "Legal", "imprint": "Imprint", "privacy": "Privacy", "fonts": "Fonts: Fredoka, Nunito, Chivo, Courier Prime, Alfa Slab One, Barlow Condensed, Caveat Brush, Cinzel, Dela Gothic One, Gabarito, Grenze Gotisch and Rubik (SIL Open Font License)" },
+  "imprint": {
+    "title": "Imprint",
+    "intro": "Provider of this website:",
+    "loading": "Loading details …",
+    "missing": "The operator details have not been added to this server yet.",
+    "noscript": "JavaScript is needed to show the details.",
+    "email": "Email"
+  },
   "contact": {
     "title": "Contact",
     "intro": "An idea, a bug, a question or some praise? Write to us.",
@@ -116,14 +124,6 @@
     "limit": "Too many messages are coming in right now. Try again in an hour.",
     "invalid": "Please check your details, above all the email address.",
     "noscript": "JavaScript is needed to send the form. You can also write to the address in the imprint."
-  },
-  "imprint": {
-    "title": "Imprint",
-    "intro": "Provider of this website:",
-    "loading": "Loading details …",
-    "missing": "The operator details have not been added to this server yet.",
-    "noscript": "JavaScript is needed to show the details.",
-    "email": "Email"
   },
   "privacy": {
     "title": "Privacy",

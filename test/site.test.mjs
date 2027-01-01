@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { after, test } from 'node:test';
 import { pathToFileURL } from 'node:url';
 import { LANGUAGES, pages } from '../build.mjs';
-import { checkPage, fetchGame, summary } from '../fetch.mjs';
+import { checkPage, fetchGame, picturesOf, summary } from '../fetch.mjs';
 
 const file = (path) => new URL(`../${path}`, import.meta.url);
 const json = (path) => JSON.parse(readFileSync(file(path), 'utf8'));
@@ -247,6 +247,92 @@ test('only a game that says what can happen in it has a part about that', async 
   const html = await pages(pathToFileURL(`${folder}/`));
   for (const text of ['<section class="gallery events">', 'Out of &lt;order&gt;', 'Oh no', `images/${id}/fire.webp`, '<figcaption>Fire</figcaption>']) assert.ok(html[`de/${id}/index.html`].includes(text), text);
   assert.ok(!html[`en/${id}/index.html`].includes('gallery events'));
+});
+
+// A page with everything that a game may add
+const rich = () => {
+  const page = sample();
+  for (const code of LANGUAGES) {
+    const t = page[code];
+    Object.assign(t, {
+      scene: picture('scene.webp'),
+      titles: { features: 'All <features>', screens: 'A round' },
+      garden: { title: 'Garden', text: 'Yours', picture: picture('designer.webp'), pictures: [picture('plot.webp')] },
+      looks: { title: 'Looks', text: 'Two', pictures: [{ ...picture('look.webp'), caption: 'Night: dark', title: 'Night', text: 'dark' }] },
+    });
+    Object.assign(t.features[0], { picture: picture('plot.webp'), colour: 'red' });
+    Object.assign(t.gallery.pictures[0], { title: 'Mole', text: 'Digs', tag: 'always <there>' });
+  }
+  return page;
+};
+
+test('a game may bring a scene, titles, pictures for its features, a garden and looks', async () => {
+  const { id } = withPage.at(-1);
+  const folder = join(mkdtempSync(join(work, 'rich-')), 'content');
+  for (const game of withPage) {
+    mkdirSync(join(folder, game.id), { recursive: true });
+    writeFileSync(join(folder, game.id, 'page.json'), JSON.stringify(checkPage(game.id === id ? rich() : sample())));
+  }
+  const html = await pages(pathToFileURL(`${folder}/`));
+  for (const code of LANGUAGES) {
+    const page = html[`${code}/${id}/index.html`];
+    for (const text of ['class="game scene"', `images/${id}/scene.webp`, '<h2>All &lt;features&gt;</h2>', '<li data-colour="red"><img', '<h3>Feature</h3>', '<h2>A round</h2>', '<section class="garden">', `images/${id}/designer.webp`, '<section class="looks">', '<figcaption data-caption="Night: dark"><h3>Night</h3><p>dark</p>', '<span class="tag">always &lt;there&gt;</span><h3>Mole</h3>', `Picture designer.webp`]) assert.ok(page.includes(text), `${code}: ${text}`);
+    assert.equal(page.match(/<h1>/g).length, 1);
+    assert.ok(!html[`${code}/${withPage[0].id}/index.html`].includes('scene'), code);
+  }
+  for (const spoil of [
+    (t) => delete t.scene.alt,
+    (t) => (t.titles.screens = ' '),
+    (t) => (t.features[0].picture.file = 'plot.png'),
+    (t) => (t.features[0].colour = '"red"'),
+    (t) => (t.garden.pictures = []),
+    (t) => delete t.garden.text,
+    (t) => delete t.garden.picture,
+    (t) => delete t.looks.title,
+    (t) => delete t.looks.pictures[0].text,
+  ]) {
+    const page = rich();
+    spoil(page.en);
+    assert.throws(() => checkPage(page), /page\.json/, String(spoil));
+  }
+  assert.deepEqual([...new Set(picturesOf(rich()).map(({ file }) => file))].sort(), ['designer.webp', 'look.webp', 'main-de.webp', 'main-en.webp', 'plot.webp', 'scene.webp', 'screen.webp', 'style.webp']);
+});
+
+test('a game with a door into each of its three looks leads through them', async () => {
+  const { id } = withPage.at(-1);
+  const folder = join(mkdtempSync(join(work, 'doors-')), 'content');
+  const doors = (count) => {
+    const page = sample();
+    for (const code of LANGUAGES)
+      page[code].looks = {
+        title: 'Looks',
+        text: 'Choose <one>',
+        pictures: [1, 2, 3].map((n) => ({ ...picture(`look-${n}.webp`), caption: `Look ${n}`, title: `Look <${n}>`, text: 'Text', tag: `${n} of 3`, ...(n <= count && { door: picture(`door-${n}.webp`) }) })),
+      };
+    return checkPage(page);
+  };
+  const build = async (page) => {
+    for (const game of withPage) {
+      mkdirSync(join(folder, game.id), { recursive: true });
+      writeFileSync(join(folder, game.id, 'page.json'), JSON.stringify(game.id === id ? page : sample()));
+    }
+    return pages(pathToFileURL(`${folder}/`));
+  };
+  const html = await build(doors(3));
+  for (const code of LANGUAGES) {
+    const page = html[`${code}/${id}/index.html`];
+    const order = ['<h1>', 'door-1.webp', 'Look &lt;1&gt;', 'Feature', 'screen.webp', 'door-2.webp', 'Look &lt;2&gt;', 'style.webp', 'door-3.webp', 'Look &lt;3&gt;', 'Choose &lt;one&gt;', 'look-3.webp', `Highlight ${code}`].map((text) => page.indexOf(text));
+    assert.ok(!order.includes(-1));
+    assert.deepEqual(order, order.toSorted((a, b) => a - b));
+    assert.equal(page.match(/<h1>/g).length, 1);
+    assert.doesNotMatch(page, /undefined/);
+  }
+  // Without one of the doors, it is the usual page
+  assert.ok(!(await build(doors(2)))[`de/${id}/index.html`].includes('class="detail doors"'));
+  assert.ok(picturesOf(doors(3)).some(({ file }) => file === 'door-2.webp'));
+  const broken = doors(3);
+  broken.en.looks.pictures[1].door.file = 'door.png';
+  assert.throws(() => checkPage(broken), /page\.json/);
 });
 
 test('an incomplete page of a game is noticed', () => {

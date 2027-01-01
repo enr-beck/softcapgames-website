@@ -99,7 +99,15 @@
     "source": "Quellcode auf GitHub",
     "contact": "Schreib uns"
   },
-  "footer": { "label": "Kontakt und Rechtliches", "contact": "Kontakt", "imprint": "Impressum", "privacy": "Datenschutz", "fonts": "Schriften: Fredoka, Nunito, Chivo, Courier Prime, Alfa Slab One, Barlow Condensed, Caveat Brush, Cinzel und Grenze Gotisch (SIL Open Font License)" },
+  "footer": { "label": "Rechtliches", "imprint": "Impressum", "privacy": "Datenschutz", "fonts": "Schriften: Fredoka, Nunito, Chivo, Courier Prime, Alfa Slab One, Barlow Condensed, Caveat Brush, Cinzel, Dela Gothic One, Gabarito, Grenze Gotisch und Rubik (SIL Open Font License)" },
+  "imprint": {
+    "title": "Impressum",
+    "intro": "Angaben zum Anbieter dieser Website:",
+    "loading": "Angaben werden geladen …",
+    "missing": "Die Angaben zum Betreiber sind auf diesem Server noch nicht hinterlegt.",
+    "noscript": "Zum Anzeigen der Angaben wird JavaScript benötigt.",
+    "email": "E-Mail"
+  },
   "contact": {
     "title": "Kontakt",
     "intro": "Eine Idee, ein Fehler, eine Frage oder ein Lob? Schreib uns.",
@@ -116,14 +124,6 @@
     "limit": "Gerade kommen zu viele Nachrichten an. Versuch es in einer Stunde noch einmal.",
     "invalid": "Bitte prüfe deine Angaben, vor allem die E-Mail-Adresse.",
     "noscript": "Zum Absenden wird JavaScript benötigt. Du kannst uns auch an die Adresse im Impressum schreiben."
-  },
-  "imprint": {
-    "title": "Impressum",
-    "intro": "Angaben zum Anbieter dieser Website:",
-    "loading": "Angaben werden geladen …",
-    "missing": "Die Angaben zum Betreiber sind auf diesem Server noch nicht hinterlegt.",
-    "noscript": "Zum Anzeigen der Angaben wird JavaScript benötigt.",
-    "email": "E-Mail"
   },
   "privacy": {
     "title": "Datenschutz",
