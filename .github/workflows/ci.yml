@@ -31,6 +31,8 @@ jobs:
     runs-on: ubuntu-latest
     # If the server does not answer, fetching waits about a minute for each game
     timeout-minutes: 15
+    outputs:
+      failed: ${{ steps.build.outputs.failed }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -48,7 +50,8 @@ jobs:
           tar -xzf "$archive" -C "$RUNNER_TEMP" caddy
           echo "CADDY=$RUNNER_TEMP/caddy" >> "$GITHUB_ENV"
       - run: npm test
-      - run: npm run build
+      - id: build
+        run: npm run build
 
   publish:
     needs: test
@@ -58,6 +61,8 @@ jobs:
     concurrency:
       group: publish
       cancel-in-progress: false
+    outputs:
+      failed: ${{ steps.build.outputs.failed }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -65,6 +70,7 @@ jobs:
           node-version: '24'
       # Without the table of the games, the job "test" already shows it
       - name: Build
+        id: build
         run: |
           GITHUB_STEP_SUMMARY= npm run build
           echo "$GITHUB_SHA" > dist/version.txt
@@ -87,3 +93,21 @@ jobs:
         run: |
           commit="[${GITHUB_SHA::7}]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/commit/$GITHUB_SHA)"
           echo "Published: <https://www.softcapgames.com/>, commit $commit" >> "$GITHUB_STEP_SUMMARY"
+
+  # Red if the website had to keep what it shows of a game, so that somebody notices. It stops nothing: everything else
+  # is published by then. What counts is the build that was published, or the one of the tests if there is none.
+  games:
+    needs: [test, publish]
+    if: >-
+      !cancelled() && needs.test.result == 'success' &&
+      ((needs.publish.result == 'success' && needs.publish.outputs.failed != '') ||
+      (needs.publish.result != 'success' && needs.test.outputs.failed != ''))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Name the games with a problem
+        env:
+          FAILED: ${{ needs.publish.result == 'success' && needs.publish.outputs.failed || needs.test.outputs.failed }}
+        run: |
+          echo "::error title=Not updated::The website keeps what it shows of: $FAILED. The table on the page of the run says why."
+          exit 1

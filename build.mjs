@@ -52,10 +52,11 @@ const moreOf = (game) => (game.content ? `${game.id}/` : `#${game.id}`);
 // Games open in a new tab, the website stays open
 const toGame = (game) => `href="${esc(game.url)}" target="_blank" rel="noopener"`;
 
-// Shows the game that the cap has selected
+// Shows the game that the cap has selected, with the picture of its tile. src/site.js exchanges it.
 function screen(game, t) {
   const text = aboutGame(game, t);
-  return `<div class="screen"><img src="../${text.image}" width="${text.size[0]}" height="${text.size[1]}" alt=""><div aria-live="polite"><strong>${esc(text.short)}</strong><span>${esc(text.facts[0])}</span></div><p><a class="button" ${toGame(game)}>${esc(actionOf(game, t))}</a><a class="more" href="${moreOf(game)}">${esc(t.hero.more)}</a></p></div>`;
+  const picture = thumb(game, text, t).replace(' loading="lazy"', '');
+  return `<div class="screen"><div class="preview" data-game="${game.id}"><div class="thumb">${picture.startsWith('<img') ? `<div>${picture}</div>` : picture}</div></div><div aria-live="polite"><strong>${esc(text.short)}</strong><span>${esc(text.facts[0])}</span></div><p><a class="button" ${toGame(game)}>${esc(actionOf(game, t))}</a><a class="more" href="${moreOf(game)}">${esc(t.hero.more)}</a></p></div>`;
 }
 
 // Texts for src/secret.js, the page does not show them
@@ -96,6 +97,16 @@ function gameScene(game, t) {
 <p class="speaks">${speaks(text, t)}</p></div>${facts(text)}</div></div></section>`;
 }
 
+// The top of the page of a game that is a table: the friends above, between them and the player the phases of a turn
+function gameTable(game, t) {
+  const text = aboutGame(game, t);
+  const { opponent, you, prompt, turn } = game.content[t.code].table;
+  return `<section class="game table" data-game="${game.id}"><div class="wrap"><p class="seat">${esc(opponent)}</p>
+<div class="words"><div>${prototype(game, t)}<h1>${esc(text.title)}</h1><p>${esc(text.text)}</p>${facts(text)}<p class="speaks">${speaks(text, t)}</p></div>
+<div class="prompt"><p>${esc(prompt)}</p>${actions(game, text, t, allGames(t))}</div></div></div>
+<div class="phases"><div class="wrap"><b>${esc(you)}</b><span>${esc(turn)}</span></div></div></section>`;
+}
+
 // The page of a game with a door into each of its looks: everything stands behind one of them, in the look it leads to
 const DOORS = 3;
 const hasDoors = ({ looks }) => looks?.pictures.length === DOORS && looks.pictures.every(({ door }) => door);
@@ -121,10 +132,13 @@ const facts = (text) => `<ul class="facts">${text.facts.map((fact) => `<li>${esc
 const allGames = (t) => `<a class="more" href="../">${esc(t.page.all)}</a>`;
 const actions = (game, text, t, more) => `<p class="actions"><a class="button" ${toGame(game)} aria-label="${esc(`${actionOf(game, t)}: ${text.title}`)}">${esc(actionOf(game, t))}</a>${more}</p>`;
 
-// Heading, facts and button, on the home page (up: '../') and on top of the page of a game
+// Heading, facts and button, on the home page (up: '../') and on top of the page of a game. On the home page, "band" in
+// src/games.json can name another picture under images/, with its description in src/lang/.
 function gameBand(game, t, { up = '../', heading = 'h2', more = '' } = {}) {
   const text = aboutGame(game, t);
-  const image = `<img src="${up}${text.image}" width="${text.size[0]}" height="${text.size[1]}"${heading === 'h2' ? ' loading="lazy"' : ''} alt="${esc(text.alt)}">`;
+  const own = heading === 'h2' && game.band;
+  const [file, [width, height], alt] = own ? [`images/${own.image}`, own.size, t.games[game.id].band] : [text.image, text.size, text.alt];
+  const image = `<img src="${up}${file}" width="${width}" height="${height}"${heading === 'h2' ? ' loading="lazy"' : ''} alt="${esc(alt)}">`;
   return `<section class="game" data-game="${game.id}"><div class="wrap">
 <div class="picture">${heading === 'h1' ? zoom(`${up}${text.image}`, text.alt, image, t) : image}</div>
 <div class="words">${prototype(game, t)}<${heading}>${esc(text.title)}</${heading}><p>${esc(text.text)}</p>
@@ -145,19 +159,19 @@ function gamePage(game, t) {
   const own = game.content[t.code];
   const image = ({ file, width, height }, alt = '') => `<img src="../../images/${game.id}/${file}" width="${width}" height="${height}" loading="lazy" alt="${esc(alt)}">`;
   // With a title, it stands on its own above the text. In large, src/viewer.js shows the caption.
-  const captionOf = ({ caption, title, text, tag }) =>
-    title ? `<figcaption data-caption="${esc(caption)}">${tag ? `<span class="tag">${esc(tag)}</span>` : ''}<h3>${esc(title)}</h3><p>${esc(text)}</p></figcaption>` : caption ? `<figcaption>${esc(caption)}</figcaption>` : '';
-  const figure = (picture) => `<figure>${zoom(`../../images/${game.id}/${picture.file}`, picture.alt, image(picture, picture.alt === picture.caption ? '' : picture.alt), t)}${captionOf(picture)}</figure>`;
+  const captionOf = ({ caption, title, text, tag, emblem, facts }) =>
+    title ? `<figcaption data-caption="${esc(caption)}">${tag ? `<span class="tag">${esc(tag)}</span>` : ''}<h3>${emblem ? image(emblem) : ''}${esc(title)}</h3><p>${esc(text)}</p>${facts ? `<ul>${facts.map((fact) => `<li>${esc(fact)}</li>`).join('')}</ul>` : ''}</figcaption>` : caption ? `<figcaption>${esc(caption)}</figcaption>` : '';
+  const figure = (picture) => `<figure${picture.colour ? ` data-colour="${esc(picture.colour)}"` : ''}>${zoom(`../../images/${game.id}/${picture.file}`, picture.alt, image(picture, picture.alt === picture.caption ? '' : picture.alt), t)}${captionOf(picture)}</figure>`;
   const part = (name, content) => `<section class="${name}"><div class="wrap">${content}</div></section>`;
-  const { features, screens, events, gallery, garden, looks, highlights, titles = {} } = own;
+  const { table, features, screens, events, gallery, garden, looks, highlights, notice, titles = {} } = own;
   const level = titles.features ? 'h3' : 'h2';
-  const picturesOf = (list) => `<div class="pictures${list.every(({ width, height }) => width > height * 1.3) ? ' wide' : ''}">${list.map(figure).join('')}</div>`;
-  const pictures = (name, { title, text, pictures: list }) => part(name, `<h2>${esc(title)}</h2><p>${esc(text)}</p>${picturesOf(list)}`);
-  const news = `${highlights.length ? `<h2>${esc(t.page.highlights)}</h2><ul>${highlights.map(({ time, title, text }) => `<li>${date(time, t)}<h3>${esc(title)}</h3><p>${esc(text)}</p></li>`).join('')}</ul>` : ''}<p class="updated">${updated(game, t)}</p>
-<p class="actions"><a class="button" href="../#games">${esc(t.page.all)}</a><a class="more" href="#top">${esc(t.controls.top)}</a></p>`;
+  const picturesOf = (list, more) => `<div class="pictures${list.every(({ width, height }) => width > height * 1.3) ? ' wide' : ''}">${list.map(figure).join('')}${more ? `<p class="more-there">${esc(more)}</p>` : ''}</div>`;
+  const pictures = (name, { title, text, more, pictures: list }) => part(name, `<h2>${esc(title)}</h2><p>${esc(text)}</p>${picturesOf(list, more)}`);
+  const news = `${highlights.length ? `<h2>${esc(titles.news ?? t.page.highlights)}</h2><ul>${highlights.map(({ time, title, text }) => `<li>${date(time, t)}<h3>${esc(title)}</h3><p>${esc(text)}</p></li>`).join('')}</ul>` : ''}<p class="updated">${updated(game, t)}</p>
+<p class="actions"><a class="button" href="../#games">${esc(t.page.all)}</a><a class="more" href="#top">${esc(t.controls.top)}</a></p>${notice ? `<p class="notice">${esc(notice)}</p>` : ''}`;
   const doors = hasDoors(own);
-  const parts = () => `${own.scene ? gameScene(game, t) : gameBand(game, t, { up: '../../', heading: 'h1', more: allGames(t) })}
-${part('features', `${titles.features ? `<h2>${esc(titles.features)}</h2>` : ''}<ul>${features.map(({ title, text, picture, colour }) => `<li${colour ? ` data-colour="${esc(colour)}"` : ''}>${picture ? image(picture) : ''}<${level}>${esc(title)}</${level}><p>${esc(text)}</p></li>`).join('')}</ul>`)}
+  const parts = () => `${own.scene ? gameScene(game, t) : table ? gameTable(game, t) : gameBand(game, t, { up: '../../', heading: 'h1', more: allGames(t) })}
+${part('features', `${table ? `<p class="seat">${esc(table.you)}</p>` : ''}${titles.features ? `<h2>${esc(titles.features)}</h2>` : ''}<ul>${features.map(({ title, text, picture, colour, tag, value }) => `<li${colour ? ` data-colour="${esc(colour)}"` : ''}>${picture ? image(picture) : ''}<${level}>${esc(title)}</${level}>${tag ? `<p class="tag">${esc(tag)}</p>` : ''}<p>${esc(text)}</p>${value ? `<p class="value">${esc(value)}</p>` : ''}</li>`).join('')}</ul>`)}
 ${screens.length ? part('screens', titles.screens ? `<h2>${esc(titles.screens)}</h2><div class="pictures">${screens.map(figure).join('')}</div>` : screens.map(figure).join('')) : ''}
 ${events ? pictures('gallery events', events) : ''}
 ${gallery.pictures.length ? pictures('gallery', gallery) : ''}
@@ -178,10 +192,16 @@ ${part('news', news)}`;
 function thumb(game, text, t) {
   const image = game.tile?.image.replace('{language}', t.code);
   const [folder, file] = image?.split('/') ?? [];
-  const pictures = file && game.content ? [game.content[t.code].picture, ...game.content[t.code].screens, ...game.content[t.code].gallery.pictures] : [];
+  const pictures = file && game.content ? [game.content[t.code].picture, ...game.content[t.code].screens, ...game.content[t.code].gallery.pictures, game.content[t.code].scene ?? [], ...(game.content[t.code].looks?.pictures ?? []).map(({ door }) => door ?? [])].flat() : [];
   if (!image || (file && !(folder === game.id && pictures.some((picture) => picture.file === file))))
     return `<img src="../${text.image}" width="${text.size[0]}" height="${text.size[1]}" loading="lazy" alt="">`;
   return `<div class="crop"><img src="../images/${image}" loading="lazy" alt=""></div>`;
+}
+
+// The name on a tile. "stolen" in src/games.json is a letter of which only the outline is left, the last one in the name.
+function tileName(game, title) {
+  const at = game.tile?.stolen ? title.lastIndexOf(game.tile.stolen) : -1;
+  return at < 0 ? esc(title) : `${esc(title.slice(0, at))}<span class="stolen">${esc(title[at])}</span>${esc(title.slice(at + 1))}`;
 }
 
 // One tile per game, in the list it also shows the details. src/site.js reads from it what the cap and the fixed bar show.
@@ -190,9 +210,9 @@ function tile(game, t) {
   const action = actionOf(game, t);
   const players = t.overview[game.players.length > 1 ? 'both' : game.players[0]];
   const hint = game.prototype ? t.overview.prototype : game.selfHosted && t.overview.selfHosted;
-  return `<li class="tile" id="${game.id}" data-game="${game.id}" data-players="${game.players.join(' ')}" data-short="${esc(text.short)}" data-kind="${esc(text.facts[0])}" data-url="${esc(game.url)}" data-action-text="${esc(action)}" data-more="${moreOf(game)}" data-image="../${text.image}">
+  return `<li class="tile" id="${game.id}" data-game="${game.id}" data-players="${game.players.join(' ')}" data-short="${esc(text.short)}" data-kind="${esc(text.facts[0])}" data-url="${esc(game.url)}" data-action-text="${esc(action)}" data-more="${moreOf(game)}">
 <div class="thumb">${thumb(game, text, t)}</div>
-<div class="about-tile"><h3><a ${game.content ? `href="${moreOf(game)}"` : toGame(game)}>${esc(text.title)}</a></h3><p>${esc(text.facts[0])}</p><p class="players">${esc(players)}${hint ? ` <span${game.prototype ? ' class="badge-prototype"' : ''}>${esc(hint)}</span>` : ''}</p></div>
+<div class="about-tile"><h3><a ${game.content ? `href="${moreOf(game)}"` : toGame(game)}>${tileName(game, text.title)}</a></h3><p>${esc(text.facts[0])}</p><p class="players">${esc(players)}${hint ? ` <span${game.prototype ? ' class="badge-prototype"' : ''}>${esc(hint)}</span>` : ''}</p></div>
 <div class="details"><p>${esc(text.text)}</p>${text.note ? `<p class="note">${esc(text.note)}</p>` : ''}
 <ul>${[...text.facts.slice(2).map(esc), speaks(text, t), ...(game.content ? [updated(game, t)] : [])].map((info) => `<li><span>${info}</span></li>`).join('')}</ul></div>
 ${game.selfHosted ? '' : `<a class="start" ${toGame(game)} aria-label="${esc(`${action}: ${text.title}`)}" title="${esc(action)}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5L15.5 10L7 15.5Z"/></svg></a>`}</li>`;
@@ -325,8 +345,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   await rm(dist, { recursive: true, force: true });
   await cp(new URL('public/', root), dist, { recursive: true });
   for (const file of ['style.css', 'start.js', 'imprint.js', 'contact.js', 'site.js', 'viewer.js', 'effects.js', 'secret.js', 'secret.css']) await cp(new URL(`src/${file}`, root), new URL(file, dist));
+  // With page.json, so that fetch.mjs can take it from the website if the game has a problem
   for (const { id, page } of JSON.parse(await read('src/games.json')))
-    if (page) await cp(new URL(`content/${id}/`, root), new URL(`images/${id}/`, dist), { recursive: true, filter: (file) => !file.endsWith('.json') });
+    if (page) await cp(new URL(`content/${id}/`, root), new URL(`images/${id}/`, dist), { recursive: true });
   for (const [path, html] of Object.entries(await pages())) {
     await mkdir(new URL('./', new URL(path, dist)), { recursive: true });
     await writeFile(new URL(path, dist), html);

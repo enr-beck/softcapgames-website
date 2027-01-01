@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { after, test } from 'node:test';
 import { pathToFileURL } from 'node:url';
 import { LANGUAGES, pages } from '../build.mjs';
-import { checkPage, fetchGame, picturesOf, summary } from '../fetch.mjs';
+import { checkPage, fetchGame, fetchOrKeep, picturesOf, summary } from '../fetch.mjs';
 
 const file = (path) => new URL(`../${path}`, import.meta.url);
 const json = (path) => JSON.parse(readFileSync(file(path), 'utf8'));
@@ -47,7 +47,7 @@ test('no page has styles or scripts of its own', () => {
 
 test('every picture of a tile has the part to show', () => {
   const css = readFileSync(file('src/style.css'), 'utf8');
-  for (const { id, tile } of games) if (tile) assert.ok(css.includes(`#${id} .crop {`), id);
+  for (const { id, tile } of games) if (tile) assert.ok(css.includes(`:is(#${id}, .preview[data-game="${id}"]) .crop {`), id);
 });
 
 test('every font is there, with its license, and named at the bottom of the page', () => {
@@ -74,7 +74,7 @@ test('every game has a tile, its link and its image, featured ones a band as wel
       assert.ok(tile.includes(`data-url="${game.url}"`), game.id);
       assert.ok(html.includes(`<li><a href="#${game.id}">`), game.id);
       assert.equal(html.includes(`<section class="game" data-game="${game.id}">`), Boolean(game.featured), game.id);
-      if (game.page) assert.ok(tile.includes(`data-image="../images/${game.id}/main-${code}.webp"`) && tile.includes(`href="${game.id}/"`), game.id);
+      if (game.page) assert.ok(tile.includes(`href="${game.id}/"`), game.id);
       else assert.ok(existsSync(file(`public/images/${game.id}${game.localImage ? `-${code}` : ''}.webp`)), game.id);
     }
   }
@@ -90,16 +90,54 @@ test('all games are in alphabetical order, in the tiles and in the fixed bar', (
 });
 
 test('a tile shows its own picture, or the main one if the game does not have it', async () => {
-  const [forge, reign] = ['forge-table', 'quadrant-reign'].map((id) => tileOf(built['de/index.html'], id));
-  assert.ok(reign.includes('src="../images/quadrant-reign-tile.webp"'));
-  assert.ok(forge.includes('src="../images/forge-table/main-de.webp"'));
+  // Any game whose tile is a picture from the game itself
+  const { id, tile } = withPage.find((game) => game.tile?.image.startsWith(`${game.id}/`));
+  const wanted = tile.image.replace('{language}', 'de');
+  assert.ok(tileOf(built['de/index.html'], 'forge-table').includes('src="../images/forge-table-tile.webp"'));
+  assert.ok(tileOf(built['de/index.html'], id).includes(`src="../images/${id}/main-de.webp"`));
   const own = sample();
-  own.de.gallery.pictures[0].file = 'text-cards.webp';
-  const path = join(work, 'forge-table/page.json');
+  own.de.gallery.pictures[0].file = wanted.split('/')[1];
+  const path = join(work, id, 'page.json');
   writeFileSync(path, JSON.stringify(own));
   const again = await pages(content);
   writeFileSync(path, JSON.stringify(sample()));
-  assert.match(tileOf(again['de/index.html'], 'forge-table'), /class="crop"><img src="..\/images\/forge-table\/text-cards.webp"/);
+  assert.ok(tileOf(again['de/index.html'], id).includes(`class="crop"><img src="../images/${wanted}"`));
+});
+
+test('a band shows its own picture, the page of the game keeps the one from the game', () => {
+  for (const game of games.filter(({ band }) => band)) {
+    const { image, size } = game.band;
+    assert.ok(existsSync(file(`public/images/${image}`)), image);
+    for (const code of LANGUAGES) {
+      const band = built[`${code}/index.html`].split(`<section class="game" data-game="${game.id}">`)[1].split('</section>')[0];
+      const { band: alt } = json(`src/lang/${code}.json`).games[game.id];
+      assert.ok(alt && band.includes(`<img src="../images/${image}" width="${size[0]}" height="${size[1]}" loading="lazy" alt="${alt}">`), code);
+      assert.ok(!built[`${code}/${game.id}/index.html`].includes(image));
+    }
+  }
+});
+
+test('the cap shows the same picture as the tile of its first game', () => {
+  const pictureIn = (html) => html.match(/<div class="thumb">.*?<img src="([^"]+)"/s)[1];
+  for (const code of LANGUAGES) {
+    const html = built[`${code}/index.html`];
+    const first = games.find((game) => game.featured).id;
+    const screen = html.split('<div class="screen">')[1].split('</p></div>')[0];
+    assert.ok(screen.includes(`<div class="preview" data-game="${first}">`));
+    assert.equal(pictureIn(screen), pictureIn(tileOf(html, first)));
+  }
+});
+
+test('the tile of Who Took the E? misses the E in its name', async () => {
+  const path = join(work, 'who-took-the-e/page.json');
+  const own = sample();
+  for (const code of LANGUAGES) own[code].title = { de: 'Wer hat das E?', en: 'Who Took the E?' }[code];
+  writeFileSync(path, JSON.stringify(own));
+  const again = await pages(content);
+  writeFileSync(path, JSON.stringify(sample()));
+  assert.match(tileOf(again['de/index.html'], 'who-took-the-e'), />Wer hat das <span class="stolen">E<\/span>\?<\/a>/);
+  assert.match(tileOf(again['en/index.html'], 'who-took-the-e'), />Who Took the <span class="stolen">E<\/span>\?<\/a>/);
+  assert.ok(existsSync(file('public/images/who-took-the-e-tile.svg')));
 });
 
 test('the list says more about every game', () => {
@@ -261,10 +299,41 @@ const rich = () => {
       looks: { title: 'Looks', text: 'Two', pictures: [{ ...picture('look.webp'), caption: 'Night: dark', title: 'Night', text: 'dark' }] },
     });
     Object.assign(t.features[0], { picture: picture('plot.webp'), colour: 'red' });
-    Object.assign(t.gallery.pictures[0], { title: 'Mole', text: 'Digs', tag: 'always <there>' });
+    Object.assign(t.gallery.pictures[0], { title: 'Mole', text: 'Digs', tag: 'always <there>', emblem: picture('paw.webp'), colour: 'brown', facts: ['+15 % <soil>'] });
   }
   return page;
 };
+
+test('a game may bring a table, with its features as cards and a notice', async () => {
+  const withTable = () => {
+    const page = sample();
+    for (const code of LANGUAGES)
+      Object.assign(page[code], {
+        table: { opponent: 'Friends <3', you: 'You', prompt: 'Your move', turn: 'Turn 1' },
+        titles: { news: 'Log' },
+        features: [{ title: 'Feature', text: 'Text', tag: 'Rule', value: '1 <link>' }],
+        gallery: { ...page[code].gallery, more: 'Or random' },
+        notice: 'Not official',
+      });
+    return page;
+  };
+  const path = join(work, 'forge-table/page.json');
+  writeFileSync(path, JSON.stringify(checkPage(withTable())));
+  const html = await pages(content);
+  writeFileSync(path, JSON.stringify(sample()));
+  for (const code of LANGUAGES) {
+    const t = json(`src/lang/${code}.json`);
+    const page = html[`${code}/forge-table/index.html`];
+    for (const text of ['<p class="seat">Friends &lt;3</p>', '<p class="seat">You</p>', '<p>Your move</p>', '<span>Turn 1</span>', '<p class="tag">Rule</p>', '<p class="value">1 &lt;link&gt;</p>', '<p class="more-there">Or random</p>', '<h2>Log</h2>', '<p class="notice">Not official</p>', `>${t.project}</a>`]) assert.ok(page.includes(text), `${code}: ${text}`);
+    assert.doesNotMatch(page, / style=|undefined/, code);
+    assert.equal(page.match(/<h1>/g).length, 1, code);
+  }
+  for (const spoil of [(t) => delete t.table.prompt, (t) => (t.notice = ' '), (t) => (t.gallery.more = ''), (t) => (t.features[0].tag = ''), (t) => (t.features[0].value = 5)]) {
+    const page = withTable();
+    spoil(page.de);
+    assert.throws(() => checkPage(page), /^Error: page.json: de\./);
+  }
+});
 
 test('a game may bring a scene, titles, pictures for its features, a garden and looks', async () => {
   const { id } = withPage.at(-1);
@@ -276,9 +345,13 @@ test('a game may bring a scene, titles, pictures for its features, a garden and 
   const html = await pages(pathToFileURL(`${folder}/`));
   for (const code of LANGUAGES) {
     const page = html[`${code}/${id}/index.html`];
-    for (const text of ['class="game scene"', `images/${id}/scene.webp`, '<h2>All &lt;features&gt;</h2>', '<li data-colour="red"><img', '<h3>Feature</h3>', '<h2>A round</h2>', '<section class="garden">', `images/${id}/designer.webp`, '<section class="looks">', '<figcaption data-caption="Night: dark"><h3>Night</h3><p>dark</p>', '<span class="tag">always &lt;there&gt;</span><h3>Mole</h3>', `Picture designer.webp`]) assert.ok(page.includes(text), `${code}: ${text}`);
+    for (const text of ['class="game scene"', `images/${id}/scene.webp`, '<h2>All &lt;features&gt;</h2>', '<li data-colour="red"><img', '<h3>Feature</h3>', '<h2>A round</h2>', '<section class="garden">', `images/${id}/designer.webp`, '<section class="looks">', '<figcaption data-caption="Night: dark"><h3>Night</h3><p>dark</p>', '<span class="tag">always &lt;there&gt;</span><h3><img', `Picture designer.webp`]) assert.ok(page.includes(text), `${code}: ${text}`);
     assert.equal(page.match(/<h1>/g).length, 1);
+    const mole = page.split('<section class="gallery">')[1].split('</figure>')[0];
+    for (const text of ['<figure data-colour="brown">', `<h3><img src="../../images/${id}/paw.webp"`, '<ul><li>+15 % &lt;soil&gt;</li></ul>']) assert.ok(mole.includes(text), text);
     assert.ok(!html[`${code}/${withPage[0].id}/index.html`].includes('scene'), code);
+    // Its tile may show the scene
+    assert.match(tileOf(html[`${code}/index.html`], 'blame-the-hedgehog'), /class="crop"><img src="..\/images\/blame-the-hedgehog\/scene.webp"/);
   }
   for (const spoil of [
     (t) => delete t.scene.alt,
@@ -289,13 +362,17 @@ test('a game may bring a scene, titles, pictures for its features, a garden and 
     (t) => delete t.garden.text,
     (t) => delete t.garden.picture,
     (t) => delete t.looks.title,
+    (t) => (t.gallery.pictures[0].emblem.file = 'paw.png'),
+    (t) => (t.gallery.pictures[0].colour = '"brown"'),
+    (t) => (t.gallery.pictures[0].facts = []),
+    (t) => (t.gallery.pictures[0].facts = [' ']),
     (t) => delete t.looks.pictures[0].text,
   ]) {
     const page = rich();
     spoil(page.en);
     assert.throws(() => checkPage(page), /page\.json/, String(spoil));
   }
-  assert.deepEqual([...new Set(picturesOf(rich()).map(({ file }) => file))].sort(), ['designer.webp', 'look.webp', 'main-de.webp', 'main-en.webp', 'plot.webp', 'scene.webp', 'screen.webp', 'style.webp']);
+  assert.deepEqual([...new Set(picturesOf(rich()).map(({ file }) => file))].sort(), ['designer.webp', 'look.webp', 'main-de.webp', 'main-en.webp', 'paw.webp', 'plot.webp', 'scene.webp', 'screen.webp', 'style.webp']);
 });
 
 test('a game with a door into each of its three looks leads through them', async () => {
@@ -327,6 +404,11 @@ test('a game with a door into each of its three looks leads through them', async
     assert.equal(page.match(/<h1>/g).length, 1);
     assert.doesNotMatch(page, /undefined/);
   }
+  // Its tile may show a door
+  const own = doors(3);
+  own.de.looks.pictures[0].door.file = 'door-light-de.webp';
+  writeFileSync(join(folder, 'i-was-here-before-me/page.json'), JSON.stringify(own));
+  assert.match(tileOf((await pages(pathToFileURL(`${folder}/`)))['de/index.html'], 'i-was-here-before-me'), /class="crop"><img src="..\/images\/i-was-here-before-me\/door-light-de.webp"/);
   // Without one of the doors, it is the usual page
   assert.ok(!(await build(doors(2)))[`de/${id}/index.html`].includes('class="detail doors"'));
   assert.ok(picturesOf(doors(3)).some(({ file }) => file === 'door-2.webp'));
@@ -383,14 +465,46 @@ test('fetching takes all pictures and changes nothing if one is missing', async 
   }
 });
 
+test('a game with a problem keeps what the website shows of it', async () => {
+  const text = (words) => JSON.stringify({ ...sample(), de: { ...about('de'), text: words } });
+  const files = { '/website/page.json': text('New'), '/images/keep/page.json': text('Old') };
+  for (const name of ['main-de', 'main-en', 'screen', 'style']) files[`/website/${name}.webp`] = files[`/images/keep/${name}.webp`] = 'RIFF1234WEBP';
+  const server = createServer((request, response) => {
+    const data = files[request.url];
+    response.writeHead(data ? 200 : 404).end(data);
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const site = `http://127.0.0.1:${server.address().port}`;
+  const shown = () => JSON.parse(readFileSync(join(work, 'keep/page.json'), 'utf8')).de.text;
+  const get = () => fetchOrKeep('keep', `${site}/`, content, site);
+  try {
+    assert.equal((await get()).error, undefined);
+    assert.equal(shown(), 'New');
+    for (const broken of ['{', text(' ')]) {
+      files['/website/page.json'] = broken;
+      const result = await get();
+      assert.ok(result.error && result.updated && result.pictures === 4);
+      assert.equal(shown(), 'Old');
+    }
+    // A new game has nothing on the website yet
+    delete files['/images/keep/page.json'];
+    await assert.rejects(get(), /de\.text is missing \(nothing to keep: .*HTTP 404\)/);
+  } finally {
+    server.close();
+  }
+});
+
 test('the summary on GitHub names the games that failed, and why', () => {
   const url = 'https://game.example/';
   const good = { id: 'good', url, pictures: 3, updated: '2026-12-31T16:24Z' };
   assert.match(summary([good]), /All 1 games are fine[^]*\| ✅ \| \[good\]\(https:\/\/game\.example\/\) \| \[DE\]\(https:\/\/www\.softcapgames\.com\/de\/good\/\) · \[EN\]\(https:\/\/www\.softcapgames\.com\/en\/good\/\) \| 3 \| 2026-12-31 16:24 UTC \|  \|\n$/);
   assert.match(summary([{ ...good, updated: '2026-12-29T12:00:05.123Z' }]), /2026-12-29 12:00 UTC/);
   const bad = summary([good, { id: 'bad', url, error: new Error('a | <b>\nc') }]);
-  assert.match(bad, /1 of 2 games failed/);
+  assert.match(bad, /1 of 2 games failed, so nothing is published/);
   assert.match(bad, /\| ❌ \| \[bad\]\(.*\) \| \[DE\]\(.*\) \|  \|  \| a &#124; &lt;b> c \|\n$/);
+  const kept = summary([good, { ...good, id: 'kept', error: new Error('HTTP 404') }]);
+  assert.match(kept, /1 of 2 games failed\. The website keeps/);
+  assert.match(kept, /\| ⚠️ \| \[kept\]\(.*\) \| .* \| 3 \| 2026-12-31 16:24 UTC \| HTTP 404 \|\n$/);
 });
 
 test('the privacy notice covers the room server of Ministry of Everything', () => {

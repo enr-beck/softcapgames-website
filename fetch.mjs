@@ -1,7 +1,8 @@
 // Fetches what the games say about themselves into content/: node fetch.mjs
 // Every game with "page" in src/games.json publishes page.json and its pictures under website/, see README.md.
 // "page" is true if that is next to the game, otherwise it is the address of the folder with website/.
-// If anything is missing or wrong, this fails, so nothing is published and the website stays as it is.
+// If anything is missing or wrong, the game keeps what the website already shows of it, and the others are updated.
+// Only if there is nothing to keep, as for a new game, this fails and nothing is published.
 // On GitHub, a table on the page of the run shows what every game brought or what is wrong with it.
 // To try a local build of a game: node fetch.mjs not-next-to-kevin=http://localhost:4175/
 import { appendFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
@@ -13,7 +14,7 @@ const MAX_SIZE = 2_000_000;
 export function picturesOf(page) {
   return LANGUAGES.flatMap((code) => {
     const { picture, scene, features, screens, events, gallery, garden, looks } = page[code];
-    return [picture, scene, ...features.map((feature) => feature.picture), ...screens, ...(events?.pictures ?? []), ...gallery.pictures, garden?.picture, ...(garden?.pictures ?? []), ...(looks?.pictures ?? []).flatMap((look) => [look, look.door])].filter(Boolean);
+    return [picture, scene, ...features.map((feature) => feature.picture), ...screens, ...(events?.pictures ?? []), ...gallery.pictures, ...gallery.pictures.map(({ emblem }) => emblem), garden?.picture, ...(garden?.pictures ?? []), ...(looks?.pictures ?? []).flatMap((look) => [look, look.door])].filter(Boolean);
   });
 }
 
@@ -44,8 +45,12 @@ export function checkPage(page) {
       need(isText(feature.title) && isText(feature.text), `${code}.features has an incomplete entry`);
       if (feature.picture) picture(feature.picture, `${code}.features: ${feature.picture.file}`);
       need(feature.colour === undefined || /^[a-z]+$/.test(feature.colour), `${code}.features has an invalid colour`);
+      for (const name of ['tag', 'value']) need(feature[name] === undefined || isText(feature[name]), `${code}.features has an empty ${name}`);
     }
     for (const title of Object.values(t.titles ?? {})) need(isText(title), `${code}.titles has an empty entry`);
+    if (t.table) for (const name of ['opponent', 'you', 'prompt', 'turn']) need(isText(t.table[name]), `${code}.table.${name} is missing`);
+    need(t.notice === undefined || isText(t.notice), `${code}.notice is empty`);
+    need(t.gallery?.more === undefined || isText(t.gallery.more), `${code}.gallery.more is empty`);
     picture(t.picture, `${code}.picture`);
     if (t.scene) picture(t.scene, `${code}.scene`);
     if (t.garden) {
@@ -57,6 +62,9 @@ export function checkPage(page) {
       picture(shot, `${code}: ${shot?.file}`);
       need(isText(shot.caption), `${code}: ${shot.file} has no caption`);
       if (shot.door) picture(shot.door, `${code}: ${shot.door.file}`);
+      if (shot.emblem) picture(shot.emblem, `${code}: ${shot.emblem.file}`);
+      need(shot.colour === undefined || /^[a-z]+$/.test(shot.colour), `${code}: ${shot.file} has an invalid colour`);
+      if (shot.facts) for (const fact of list(shot.facts, `${code}: ${shot.file}.facts`)) need(isText(fact), `${code}: ${shot.file} has an empty fact`);
       need(shot.title === undefined || (isText(shot.title) && isText(shot.text)), `${code}: ${shot.file} has a title or text missing`);
     }
     need(!t.gallery.pictures.length || (isText(t.gallery.title) && isText(t.gallery.text)), `${code}.gallery has no title or text`);
@@ -66,9 +74,10 @@ export function checkPage(page) {
   return page;
 }
 
-export async function fetchGame(id, url, content) {
+// from: where page.json and the pictures are, seen from url
+export async function fetchGame(id, url, content, from = 'website/') {
   const get = async (file) => {
-    const address = new URL(`website/${file}`, url);
+    const address = new URL(`${from}${file}`, url);
     // The game may just be switching over to a new version
     for (let attempt = 1; ; attempt++) {
       try {
@@ -98,18 +107,33 @@ export async function fetchGame(id, url, content) {
   return { pictures: files.length, updated: page.updated };
 }
 
-// Table for the page of the run. results: what fetchGame returned, or the error, with the id and the address of the game
+// Like fetchGame, but takes what the website already shows if the game has a problem, which is then in "error".
+// build.mjs publishes page.json next to the pictures for this.
+export async function fetchOrKeep(id, url, content, site = SITE) {
+  try {
+    return await fetchGame(id, url, content);
+  } catch (error) {
+    try {
+      return { ...(await fetchGame(id, `${site}/images/${id}/`, content, '')), error };
+    } catch (nothing) {
+      throw new Error(`${error.message} (nothing to keep: ${nothing.message})`);
+    }
+  }
+}
+
+// Table for the page of the run. results: what fetchOrKeep returned or threw, with the id and the address of the game
 export function summary(results) {
   const plain = (text) => String(text).replace(/\s+/g, ' ').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('|', '&#124;');
   const failed = results.filter(({ error }) => error).length;
+  const blocked = results.some(({ error, updated }) => error && !updated);
   return [
     '## Pages of the games',
     '',
-    failed ? `**${failed} of ${results.length} games failed, so nothing is published.**` : `All ${results.length} games are fine.`,
+    failed ? `**${failed} of ${results.length} games failed${blocked ? ', so nothing is published' : '. The website keeps what it shows of them'}.**` : `All ${results.length} games are fine.`,
     '',
     '| | Game | Page | Pictures | Updated | Problem |',
     '|---|---|---|---:|---|---|',
-    ...results.map(({ id, url, pictures = '', updated, error }) => `| ${error ? '❌' : '✅'} | [${id}](${url}) | ${LANGUAGES.map((code) => `[${code.toUpperCase()}](${SITE}/${code}/${id}/)`).join(' · ')} | ${pictures} | ${updated ? `${updated.slice(0, 16).replace('T', ' ')} UTC` : ''} | ${error ? plain(error.message) : ''} |`),
+    ...results.map(({ id, url, pictures = '', updated, error }) => `| ${!error ? '✅' : updated ? '⚠️' : '❌'} | [${id}](${url}) | ${LANGUAGES.map((code) => `[${code.toUpperCase()}](${SITE}/${code}/${id}/)`).join(' · ')} | ${pictures} | ${updated ? `${updated.slice(0, 16).replace('T', ' ')} UTC` : ''} | ${error ? plain(error.message) : ''} |`),
     '',
   ].join('\n');
 }
@@ -121,17 +145,23 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   // Also looks at the other games if one fails, so that all problems show at once
   for (const { id, url, page } of JSON.parse(await readFile(new URL('src/games.json', root), 'utf8'))) {
     if (!page) continue;
+    const content = new URL('content/', root);
+    let result;
     try {
-      const result = await fetchGame(id, local[id] ?? (page === true ? url : page), new URL('content/', root));
+      // Whoever tries a local build wants to see its problems
+      result = local[id] ? await fetchGame(id, local[id], content) : await fetchOrKeep(id, page === true ? url : page, content);
       console.log(`${id}: ${result.pictures} pictures, updated ${result.updated}`);
-      results.push({ id, url, ...result });
     } catch (error) {
-      const message = `${id}: ${error.message}`;
-      if (process.env.GITHUB_ACTIONS) console.log(`::error title=Page of a game::${message.replaceAll('%', '%25').replaceAll('\r', '%0D').replaceAll('\n', '%0A')}`);
-      else console.error(message);
-      results.push({ id, url, error });
+      result = { error };
       process.exitCode = 1;
     }
+    results.push({ id, url, ...result });
+    if (!result.error) continue;
+    const message = `${id}: ${result.error.message}${result.updated ? '. The website keeps what it shows of this game.' : ''}`;
+    if (process.env.GITHUB_ACTIONS) console.log(`::${result.updated ? 'warning' : 'error'} title=Page of a game::${message.replaceAll('%', '%25').replaceAll('\r', '%0D').replaceAll('\n', '%0A')}`);
+    else console.error(message);
   }
+  // For the job "games" in .github/workflows/ci.yml
+  if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, `failed=${results.filter(({ error }) => error).map(({ id }) => id).join(', ')}\n`);
   if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, summary(results));
 }
