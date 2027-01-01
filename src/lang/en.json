@@ -29,7 +29,8 @@
         "shadow-side": "Kevin Side",
         "i-was-here-before-me": "Kevin Was Here Before Me",
         "who-took-the-e": "Who Took the Kevin?",
-        "blame-the-hedgehog": "Blame Kevin"
+        "blame-the-hedgehog": "Blame Kevin",
+        "ebb-and-toll": "Ebb & Kevin"
       }
     },
     "night": {
@@ -88,6 +89,10 @@
     "blame-the-hedgehog": {
       "short": "Blame the Hedgehog",
       "title": "Blame the Hedgehog"
+    },
+    "ebb-and-toll": {
+      "short": "Ebb & Toll",
+      "title": "Ebb & Toll"
     }
   },
   "about": {
@@ -110,7 +115,7 @@
   },
   "privacy": {
     "title": "Privacy",
-    "updated": "Last updated: 31 December 2026",
+    "updated": "Last updated: 1 January 2027",
     "sections": [
       { "title": "In short", "text": "This website sets no cookies, stores nothing in your browser outside the games and does not analyse what you do. The person named in the imprint is responsible." },
       { "title": "Visiting the website", "text": "Your browser sends data that is technically necessary, above all your IP address, so that the page can be delivered. The web server keeps no access logs. The legal basis is the legitimate interest in delivering the page (Art. 6(1)(f) GDPR)." },
@@ -120,7 +125,7 @@
       { "title": "Rounds in Blame the Hedgehog", "text": "You play Blame the Hedgehog with others through our server. Your device sends the name you enter, the garden you design, the code of the round, your moves, statements and votes, a random key for your seat and, for technical reasons, your IP address. The others in the round see your name, your garden, your statements and everything that becomes known under the rules of the game. You can use a made-up name. The server keeps the round only in memory and deletes it about an hour after everyone has left. It keeps no logs. Your browser remembers the name, code and key so that you can come back after an interruption, and your garden for the next round. The legal basis is the legitimate interest in making it possible to play together (Art. 6(1)(f) GDPR)." },
       { "title": "Feierabend: Cubicle Survivors", "text": "The game at cubicle-survivors.softcapgames.com is on the same server. It has a voluntary leaderboard, which stores your name and your results, and therefore a privacy notice of its own. You can find it on the start screen of the game." },
       { "title": "Quadrant Reign", "text": "The game at quadrant-reign.softcapgames.com is on the same server. Online play uses accounts, so the game has a privacy notice of its own. You can find it on the start page of the game." },
-      { "title": "Other games and links", "text": "Fonts and images come from this server, and reading this page contacts no other provider. Once you open another game or GitHub, the privacy notice of that site applies. The old addresses of the games are on GitHub Pages, a service of GitHub Inc. in the USA." },
+      { "title": "Other games and links", "text": "Fonts and images come from this server, and reading this page contacts no other provider. Once you open another game or GitHub, the privacy notice of that site applies. Ebb & Toll and the old addresses of the other games are on GitHub Pages, a service of GitHub Inc. in the USA." },
       { "title": "Your rights", "text": "You can ask for access, correction, deletion, restriction and transfer of your data, and object to its processing. Please write to the address in the imprint. You can also complain to a data protection authority." }
     ]
   }

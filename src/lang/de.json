@@ -29,7 +29,8 @@
         "shadow-side": "Kevinseite",
         "i-was-here-before-me": "Kevin war schon hier",
         "who-took-the-e": "Wer hat den Kevin?",
-        "blame-the-hedgehog": "Kevin war’s"
+        "blame-the-hedgehog": "Kevin war’s",
+        "ebb-and-toll": "Ebb & Kevin"
       }
     },
     "night": {
@@ -88,6 +89,10 @@
     "blame-the-hedgehog": {
       "short": "Der Igel war’s",
       "title": "Der Igel war’s"
+    },
+    "ebb-and-toll": {
+      "short": "Ebb & Toll",
+      "title": "Ebb & Toll"
     }
   },
   "about": {
@@ -110,7 +115,7 @@
   },
   "privacy": {
     "title": "Datenschutz",
-    "updated": "Stand: 31. Dezember 2026",
+    "updated": "Stand: 1. Januar 2027",
     "sections": [
       { "title": "Kurz gesagt", "text": "Diese Website setzt keine Cookies, speichert außerhalb der Spiele nichts in deinem Browser und wertet dein Verhalten nicht aus. Verantwortlich ist, wer im Impressum steht." },
       { "title": "Aufruf der Website", "text": "Dein Browser überträgt technisch nötige Daten, vor allem deine IP-Adresse, damit die Seite ausgeliefert werden kann. Der Webserver speichert dazu keine Zugriffsprotokolle. Grundlage ist das berechtigte Interesse an der Auslieferung der Seite (Art. 6 Abs. 1 lit. f DSGVO)." },
@@ -120,7 +125,7 @@
       { "title": "Runden in Der Igel war’s", "text": "„Der Igel war’s“ spielst du mit anderen über unseren Server. Übertragen werden der Name, den du eingibst, der Garten, den du gestaltest, der Code der Runde, deine Spielzüge, Aussagen und Stimmen, ein zufälliger Schlüssel für deinen Platz und technisch bedingt deine IP-Adresse. Die anderen in der Runde sehen deinen Namen, deinen Garten, deine Aussagen und alles, was nach den Spielregeln bekannt wird. Du kannst einen erfundenen Namen nehmen. Der Server hält die Runde nur im Arbeitsspeicher und löscht sie etwa eine Stunde, nachdem alle weg sind. Protokolle führt er nicht. Dein Browser merkt sich Name, Code und Schlüssel, damit du nach einer Unterbrechung zurückkommst, und deinen Garten für die nächste Runde. Grundlage ist das berechtigte Interesse, das gemeinsame Spiel zu ermöglichen (Art. 6 Abs. 1 lit. f DSGVO)." },
       { "title": "Feierabend: Cubicle Survivors", "text": "Das Spiel unter cubicle-survivors.softcapgames.com liegt auf demselben Server. Es hat eine freiwillige Rangliste, für die dein Name und deine Ergebnisse gespeichert werden, und deshalb einen eigenen Datenschutzhinweis. Du findest ihn auf dem Startbildschirm des Spiels." },
       { "title": "Quadrant Reign", "text": "Das Spiel unter quadrant-reign.softcapgames.com liegt auf demselben Server. Für das Online-Spiel gibt es Konten, deshalb hat es einen eigenen Datenschutzhinweis. Du findest ihn auf der Startseite des Spiels." },
-      { "title": "Andere Spiele und Links", "text": "Schriften und Bilder kommen von diesem Server, beim Lesen dieser Seite wird kein anderer Anbieter aufgerufen. Erst wenn du ein anderes Spiel oder GitHub öffnest, gelten die Datenschutzhinweise der jeweiligen Seite. Die alten Adressen der Spiele liegen bei GitHub Pages, einem Dienst der GitHub Inc. in den USA." },
+      { "title": "Andere Spiele und Links", "text": "Schriften und Bilder kommen von diesem Server, beim Lesen dieser Seite wird kein anderer Anbieter aufgerufen. Erst wenn du ein anderes Spiel oder GitHub öffnest, gelten die Datenschutzhinweise der jeweiligen Seite. Ebb & Toll und die alten Adressen der anderen Spiele liegen bei GitHub Pages, einem Dienst der GitHub Inc. in den USA." },
       { "title": "Deine Rechte", "text": "Du kannst Auskunft, Berichtigung, Löschung, Einschränkung und Übertragung deiner Daten verlangen und der Verarbeitung widersprechen. Schreib dafür an die Adresse im Impressum. Außerdem kannst du dich bei einer Datenschutzbehörde beschweren." }
     ]
   }

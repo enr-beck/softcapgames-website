@@ -13,8 +13,8 @@ const MAX_SIZE = 2_000_000;
 
 export function picturesOf(page) {
   return LANGUAGES.flatMap((code) => {
-    const { picture, scene, features, screens, events, gallery, garden, looks } = page[code];
-    return [picture, scene, ...features.map((feature) => feature.picture), ...screens, ...(events?.pictures ?? []), ...gallery.pictures, ...gallery.pictures.map(({ emblem }) => emblem), garden?.picture, ...(garden?.pictures ?? []), ...(looks?.pictures ?? []).flatMap((look) => [look, look.door])].filter(Boolean);
+    const { picture, scene, tide, features, screens, events, gallery, garden, looks } = page[code];
+    return [picture, scene, tide?.party, tide?.picture, ...(tide?.cards ?? []), ...features.map((feature) => feature.picture), ...screens, ...(events?.pictures ?? []), ...gallery.pictures, ...gallery.pictures.map(({ emblem }) => emblem), garden?.picture, ...(garden?.pictures ?? []), ...(looks?.pictures ?? []).flatMap((look) => [look, look.door])].filter(Boolean);
   });
 }
 
@@ -48,6 +48,13 @@ export function checkPage(page) {
       for (const name of ['tag', 'value']) need(feature[name] === undefined || isText(feature[name]), `${code}.features has an empty ${name}`);
     }
     for (const title of Object.values(t.titles ?? {})) need(isText(title), `${code}.titles has an empty entry`);
+    need(t.subtitle === undefined || isText(t.subtitle), `${code}.subtitle is empty`);
+    if (t.tide) {
+      need(t.scene, `${code}.tide needs a scene`);
+      for (const name of ['ebb', 'flood', 'title', 'text']) need(isText(t.tide[name]), `${code}.tide.${name} is missing`);
+      for (const name of ['party', 'picture']) picture(t.tide[name], `${code}.tide.${name}`);
+      for (const card of list(t.tide.cards, `${code}.tide.cards`)) picture(card, `${code}.tide: ${card?.file}`);
+    }
     if (t.table) for (const name of ['opponent', 'you', 'prompt', 'turn']) need(isText(t.table[name]), `${code}.table.${name} is missing`);
     need(t.notice === undefined || isText(t.notice), `${code}.notice is empty`);
     need(t.gallery?.more === undefined || isText(t.gallery.more), `${code}.gallery.more is empty`);
