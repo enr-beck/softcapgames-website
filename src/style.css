@@ -120,8 +120,6 @@ img, svg { display: block; max-width: 100%; }
 [data-game="i-was-here-before-me"] { --ground: #ffd9c7; --ink: #3d0c12; --button: #1f3fc4; --button-ink: #fff; }
 [data-game="who-took-the-e"] { --ground: #1b1713; --ink: #f8ecd0; --button: #f2b51d; --button-ink: #1b1713; }
 [data-game="blame-the-hedgehog"] { --ground: #1b2c62; --ink: #fff8e4; --button: #ffcf45; --button-ink: #2b1a30; }
-/* Among all games in the yellow of its light scheme, its page stays dark */
-.tile[data-game="who-took-the-e"] { --ground: #f2b51d; --ink: #1b1713; --button: #1b1713; --button-ink: #ffd050; }
 
 .badge-prototype { padding: 4px 16px; border: 2px dashed currentColor; border-radius: 99px; font: 600 1rem/1.4 Fredoka, Nunito, system-ui, sans-serif; }
 
@@ -150,7 +148,7 @@ img, svg { display: block; max-width: 100%; }
 #quadrant-reign .crop { --x: 12%; --y: 0%; --width: 208%; }
 #forge-table .crop { --x: 17%; --y: 53%; --width: 250%; }
 #blame-the-hedgehog .crop { --x: 32.4%; --y: 0%; --width: 239%; left: 50%; translate: -50%; }
-#who-took-the-e .crop { --x: 1%; --y: 2%; --width: 196%; }
+#who-took-the-e .crop { --x: 0%; --y: 0%; --width: 100%; left: 50%; translate: -50%; }
 /* The door is cut out, so the floor and the wall are here, as on its page. In a narrow frame, the door stays in the middle. */
 #i-was-here-before-me .crop { --x: 22%; --y: 0%; --width: 178.8%; left: 50%; translate: -50%; background: linear-gradient(90deg, #8f3f38, #c56a58 50%, #8f3f38) bottom / 100% 37.5% no-repeat, url(images/bricks-i-was-here-before-me.svg) 50% 0 / 130px 56px, radial-gradient(circle at 50% 60%, #b8342c, #641219 75%); }
 .thumb { overflow: hidden; }
@@ -386,7 +384,8 @@ img, svg { display: block; max-width: 100%; }
 
 /* Printed dots, wooden letters and the line below a word */
 [data-game="who-took-the-e"] { --head: 'Alfa Slab One'; --weight: 400; --scale: .95; background-image: radial-gradient(circle, var(--dots, #f8ecd012) 1.8px, #0000 2.3px), radial-gradient(circle, var(--dots, #f8ecd012) 1.8px, #0000 2.3px); background-position: 0 0, 7px 7px; background-size: 14px 14px; }
-.tile[data-game="who-took-the-e"] { --dots: #1b17131c; }
+/* The stolen E in its name, as an outline in chalk */
+[data-game="who-took-the-e"] .stolen { color: #0000; -webkit-text-stroke: .05em #f0d9b0; }
 [data-game="who-took-the-e"] :is(.tile h3, .words h1, .words h2) { padding-bottom: .14em; border-bottom: .12em solid; }
 [data-game="who-took-the-e"] ul { counter-reset: letter; }
 [data-game="who-took-the-e"] :is(.facts, .details) li::before { counter-increment: letter; content: counter(letter, upper-alpha) / ''; border-radius: 3px; background: #f1efe9; box-shadow: 0 0 0 1px #1b1713, 1.5px 2.5px #1b1713; color: #1b1713; font: 400 12px/18px 'Alfa Slab One', Georgia, serif; text-align: center; }
