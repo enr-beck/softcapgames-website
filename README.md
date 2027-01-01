@@ -75,6 +75,8 @@ The website runs behind the Caddy of [quadrant-reign](https://github.com/enr-bec
 
 Every change on `main` is published once the tests pass (`.github/workflows/ci.yml`), and every night the website is built again. GitHub turns the nightly run off after 60 days without a change in this repository. Then enable it again under Actions → CI. Until the following steps are done, publishing is skipped.
 
+Only files that differ from the last upload are sent, with `rsync`. The summary of the run says how many, how much and how long it took. That last upload stays on the server in `/home/deploy-website/incoming/site`. If the folder is missing, everything is sent once. The server needs `rsync`, `setup.sh` installs it if it is missing.
+
 1. **DNS:** `softcapgames.com` and `softcapgames.de` get an A record with the address of the server, `www` follows them. Remove AAAA records that point elsewhere, otherwise the certificates can fail.
 2. **Server:** once, from a copy of this repository. The key belongs only to GitHub Actions and may only publish this website.
 
