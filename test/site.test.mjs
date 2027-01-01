@@ -104,6 +104,19 @@ test('a tile shows its own picture, or the main one if the game does not have it
   assert.ok(tileOf(again['de/index.html'], id).includes(`class="crop"><img src="../images/${wanted}"`));
 });
 
+test('a band shows its own picture, the page of the game keeps the one from the game', () => {
+  for (const game of games.filter(({ band }) => band)) {
+    const { image, size } = game.band;
+    assert.ok(existsSync(file(`public/images/${image}`)), image);
+    for (const code of LANGUAGES) {
+      const band = built[`${code}/index.html`].split(`<section class="game" data-game="${game.id}">`)[1].split('</section>')[0];
+      const { band: alt } = json(`src/lang/${code}.json`).games[game.id];
+      assert.ok(alt && band.includes(`<img src="../images/${image}" width="${size[0]}" height="${size[1]}" loading="lazy" alt="${alt}">`), code);
+      assert.ok(!built[`${code}/${game.id}/index.html`].includes(image));
+    }
+  }
+});
+
 test('the cap shows the same picture as the tile of its first game', () => {
   const pictureIn = (html) => html.match(/<div class="thumb">.*?<img src="([^"]+)"/s)[1];
   for (const code of LANGUAGES) {

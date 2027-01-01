@@ -131,10 +131,13 @@ const facts = (text) => `<ul class="facts">${text.facts.map((fact) => `<li>${esc
 const allGames = (t) => `<a class="more" href="../">${esc(t.page.all)}</a>`;
 const actions = (game, text, t, more) => `<p class="actions"><a class="button" ${toGame(game)} aria-label="${esc(`${actionOf(game, t)}: ${text.title}`)}">${esc(actionOf(game, t))}</a>${more}</p>`;
 
-// Heading, facts and button, on the home page (up: '../') and on top of the page of a game
+// Heading, facts and button, on the home page (up: '../') and on top of the page of a game. On the home page, "band" in
+// src/games.json can name another picture under images/, with its description in src/lang/.
 function gameBand(game, t, { up = '../', heading = 'h2', more = '' } = {}) {
   const text = aboutGame(game, t);
-  const image = `<img src="${up}${text.image}" width="${text.size[0]}" height="${text.size[1]}"${heading === 'h2' ? ' loading="lazy"' : ''} alt="${esc(text.alt)}">`;
+  const own = heading === 'h2' && game.band;
+  const [file, [width, height], alt] = own ? [`images/${own.image}`, own.size, t.games[game.id].band] : [text.image, text.size, text.alt];
+  const image = `<img src="${up}${file}" width="${width}" height="${height}"${heading === 'h2' ? ' loading="lazy"' : ''} alt="${esc(alt)}">`;
   return `<section class="game" data-game="${game.id}"><div class="wrap">
 <div class="picture">${heading === 'h1' ? zoom(`${up}${text.image}`, text.alt, image, t) : image}</div>
 <div class="words">${prototype(game, t)}<${heading}>${esc(text.title)}</${heading}><p>${esc(text.text)}</p>
