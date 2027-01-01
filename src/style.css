@@ -149,6 +149,7 @@ img, svg { display: block; max-width: 100%; }
 /* Part of a picture, always filling the tile: left and top in percent of the picture, and how much it is enlarged */
 #quadrant-reign .crop { --x: 12%; --y: 0%; --width: 208%; }
 #forge-table .crop { --x: 17%; --y: 53%; --width: 250%; }
+#blame-the-hedgehog .crop { --x: 32.4%; --y: 0%; --width: 239%; left: 50%; translate: -50%; }
 #who-took-the-e .crop { --x: 1%; --y: 2%; --width: 196%; }
 /* The door is cut out, so the floor and the wall are here, as on its page. In a narrow frame, the door stays in the middle. */
 #i-was-here-before-me .crop { --x: 22%; --y: 0%; --width: 178.8%; left: 50%; translate: -50%; background: linear-gradient(90deg, #8f3f38, #c56a58 50%, #8f3f38) bottom / 100% 37.5% no-repeat, url(images/bricks-i-was-here-before-me.svg) 50% 0 / 130px 56px, radial-gradient(circle at 50% 60%, #b8342c, #641219 75%); }

@@ -279,6 +279,8 @@ test('a game may bring a scene, titles, pictures for its features, a garden and 
     for (const text of ['class="game scene"', `images/${id}/scene.webp`, '<h2>All &lt;features&gt;</h2>', '<li data-colour="red"><img', '<h3>Feature</h3>', '<h2>A round</h2>', '<section class="garden">', `images/${id}/designer.webp`, '<section class="looks">', '<figcaption data-caption="Night: dark"><h3>Night</h3><p>dark</p>', '<span class="tag">always &lt;there&gt;</span><h3>Mole</h3>', `Picture designer.webp`]) assert.ok(page.includes(text), `${code}: ${text}`);
     assert.equal(page.match(/<h1>/g).length, 1);
     assert.ok(!html[`${code}/${withPage[0].id}/index.html`].includes('scene'), code);
+    // Its tile may show the scene
+    assert.match(tileOf(html[`${code}/index.html`], 'blame-the-hedgehog'), /class="crop"><img src="..\/images\/blame-the-hedgehog\/scene.webp"/);
   }
   for (const spoil of [
     (t) => delete t.scene.alt,
