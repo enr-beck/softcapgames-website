@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { after, test } from 'node:test';
 import { pathToFileURL } from 'node:url';
 import { LANGUAGES, pages } from '../build.mjs';
-import { checkPage, fetchGame, picturesOf, summary } from '../fetch.mjs';
+import { checkPage, fetchGame, fetchOrKeep, picturesOf, summary } from '../fetch.mjs';
 
 const file = (path) => new URL(`../${path}`, import.meta.url);
 const json = (path) => JSON.parse(readFileSync(file(path), 'utf8'));
@@ -465,14 +465,46 @@ test('fetching takes all pictures and changes nothing if one is missing', async 
   }
 });
 
+test('a game with a problem keeps what the website shows of it', async () => {
+  const text = (words) => JSON.stringify({ ...sample(), de: { ...about('de'), text: words } });
+  const files = { '/website/page.json': text('New'), '/images/keep/page.json': text('Old') };
+  for (const name of ['main-de', 'main-en', 'screen', 'style']) files[`/website/${name}.webp`] = files[`/images/keep/${name}.webp`] = 'RIFF1234WEBP';
+  const server = createServer((request, response) => {
+    const data = files[request.url];
+    response.writeHead(data ? 200 : 404).end(data);
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const site = `http://127.0.0.1:${server.address().port}`;
+  const shown = () => JSON.parse(readFileSync(join(work, 'keep/page.json'), 'utf8')).de.text;
+  const get = () => fetchOrKeep('keep', `${site}/`, content, site);
+  try {
+    assert.equal((await get()).error, undefined);
+    assert.equal(shown(), 'New');
+    for (const broken of ['{', text(' ')]) {
+      files['/website/page.json'] = broken;
+      const result = await get();
+      assert.ok(result.error && result.updated && result.pictures === 4);
+      assert.equal(shown(), 'Old');
+    }
+    // A new game has nothing on the website yet
+    delete files['/images/keep/page.json'];
+    await assert.rejects(get(), /de\.text is missing \(nothing to keep: .*HTTP 404\)/);
+  } finally {
+    server.close();
+  }
+});
+
 test('the summary on GitHub names the games that failed, and why', () => {
   const url = 'https://game.example/';
   const good = { id: 'good', url, pictures: 3, updated: '2026-12-31T16:24Z' };
   assert.match(summary([good]), /All 1 games are fine[^]*\| ✅ \| \[good\]\(https:\/\/game\.example\/\) \| \[DE\]\(https:\/\/www\.softcapgames\.com\/de\/good\/\) · \[EN\]\(https:\/\/www\.softcapgames\.com\/en\/good\/\) \| 3 \| 2026-12-31 16:24 UTC \|  \|\n$/);
   assert.match(summary([{ ...good, updated: '2026-12-29T12:00:05.123Z' }]), /2026-12-29 12:00 UTC/);
   const bad = summary([good, { id: 'bad', url, error: new Error('a | <b>\nc') }]);
-  assert.match(bad, /1 of 2 games failed/);
+  assert.match(bad, /1 of 2 games failed, so nothing is published/);
   assert.match(bad, /\| ❌ \| \[bad\]\(.*\) \| \[DE\]\(.*\) \|  \|  \| a &#124; &lt;b> c \|\n$/);
+  const kept = summary([good, { ...good, id: 'kept', error: new Error('HTTP 404') }]);
+  assert.match(kept, /1 of 2 games failed\. The website keeps/);
+  assert.match(kept, /\| ⚠️ \| \[kept\]\(.*\) \| .* \| 3 \| 2026-12-31 16:24 UTC \| HTTP 404 \|\n$/);
 });
 
 test('the privacy notice covers the room server of Ministry of Everything', () => {

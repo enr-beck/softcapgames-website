@@ -18,7 +18,7 @@ Website of Soft Cap Games: an overview of the games in German and English, with 
 
 What the website says about a game with `page` comes from the game, on its page as well as on the home page. Its tile shows the first of the `facts`, which should be the genre. That way it changes together with the game. Only the name stays in `src/lang/`.
 
-The game publishes `website/page.json` and its pictures (WebP) next to itself. Forge Table runs nowhere in public, so its `page` is the address of the folder in its repository instead of `true`. `npm run fetch` gets them into `content/`, `checkPage` in `fetch.mjs` describes what has to be in there. CI does so on every change, every night and when a game asks for it. If something is missing or wrong, the run fails, nothing is published and the website stays as it is. A table on the page of the run shows which game it is and what is wrong. It also links to every game and to its pages on the website, which show the new content once the job “publish” is done.
+The game publishes `website/page.json` and its pictures (WebP) next to itself. Forge Table runs nowhere in public, so its `page` is the address of the folder in its repository instead of `true`. `npm run fetch` gets them into `content/`, `checkPage` in `fetch.mjs` describes what has to be in there. CI does so on every change, every night and when a game asks for it. If something is missing or wrong, the website keeps what it already shows of this game and updates all others. For that, `page.json` is published next to the pictures, under `images/<game>/`. The job “games” is then red. Only if there is nothing to keep, as for a new game, the run fails and nothing is published. A table on the page of the run shows which game it is and what is wrong. It also links to every game and to its pages on the website, which show the new content once the job “publish” is done.
 
 | In `page.json` | Content |
 |---|---|
@@ -60,7 +60,7 @@ read -rs TOKEN && for game in cubicle-survivors not-next-to-kevin parzelle-17 qu
 
 `highlights` are the newest big additions, not every change. [not-next-to-kevin](https://github.com/enr-beck/not-next-to-kevin) is the example for other games, with `scripts/website.ts` and `scripts/website-texts.ts`.
 
-To try changes to a game, serve its build and name the address: `node fetch.mjs not-next-to-kevin=http://localhost:4175/ && node build.mjs`.
+To try changes to a game, serve its build and name the address: `node fetch.mjs not-next-to-kevin=http://localhost:4175/ && node build.mjs`. If something is wrong with it, this fails.
 
 ## Publishing
 

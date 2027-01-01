@@ -324,8 +324,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   await rm(dist, { recursive: true, force: true });
   await cp(new URL('public/', root), dist, { recursive: true });
   for (const file of ['style.css', 'start.js', 'imprint.js', 'site.js', 'viewer.js', 'effects.js', 'secret.js', 'secret.css']) await cp(new URL(`src/${file}`, root), new URL(file, dist));
+  // With page.json, so that fetch.mjs can take it from the website if the game has a problem
   for (const { id, page } of JSON.parse(await read('src/games.json')))
-    if (page) await cp(new URL(`content/${id}/`, root), new URL(`images/${id}/`, dist), { recursive: true, filter: (file) => !file.endsWith('.json') });
+    if (page) await cp(new URL(`content/${id}/`, root), new URL(`images/${id}/`, dist), { recursive: true });
   for (const [path, html] of Object.entries(await pages())) {
     await mkdir(new URL('./', new URL(path, dist)), { recursive: true });
     await writeFile(new URL(path, dist), html);
