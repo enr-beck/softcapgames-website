@@ -93,7 +93,7 @@ test('a tile shows its own picture, or the main one if the game does not have it
   // Any game whose tile is a picture from the game itself
   const { id, tile } = withPage.find((game) => game.tile?.image.startsWith(`${game.id}/`));
   const wanted = tile.image.replace('{language}', 'de');
-  assert.ok(tileOf(built['de/index.html'], 'quadrant-reign').includes('src="../images/quadrant-reign-tile.webp"'));
+  assert.ok(tileOf(built['de/index.html'], 'forge-table').includes('src="../images/forge-table-tile.webp"'));
   assert.ok(tileOf(built['de/index.html'], id).includes(`src="../images/${id}/main-de.webp"`));
   const own = sample();
   own.de.gallery.pictures[0].file = wanted.split('/')[1];
@@ -299,7 +299,7 @@ const rich = () => {
       looks: { title: 'Looks', text: 'Two', pictures: [{ ...picture('look.webp'), caption: 'Night: dark', title: 'Night', text: 'dark' }] },
     });
     Object.assign(t.features[0], { picture: picture('plot.webp'), colour: 'red' });
-    Object.assign(t.gallery.pictures[0], { title: 'Mole', text: 'Digs', tag: 'always <there>' });
+    Object.assign(t.gallery.pictures[0], { title: 'Mole', text: 'Digs', tag: 'always <there>', emblem: picture('paw.webp'), colour: 'brown', facts: ['+15 % <soil>'] });
   }
   return page;
 };
@@ -345,8 +345,10 @@ test('a game may bring a scene, titles, pictures for its features, a garden and 
   const html = await pages(pathToFileURL(`${folder}/`));
   for (const code of LANGUAGES) {
     const page = html[`${code}/${id}/index.html`];
-    for (const text of ['class="game scene"', `images/${id}/scene.webp`, '<h2>All &lt;features&gt;</h2>', '<li data-colour="red"><img', '<h3>Feature</h3>', '<h2>A round</h2>', '<section class="garden">', `images/${id}/designer.webp`, '<section class="looks">', '<figcaption data-caption="Night: dark"><h3>Night</h3><p>dark</p>', '<span class="tag">always &lt;there&gt;</span><h3>Mole</h3>', `Picture designer.webp`]) assert.ok(page.includes(text), `${code}: ${text}`);
+    for (const text of ['class="game scene"', `images/${id}/scene.webp`, '<h2>All &lt;features&gt;</h2>', '<li data-colour="red"><img', '<h3>Feature</h3>', '<h2>A round</h2>', '<section class="garden">', `images/${id}/designer.webp`, '<section class="looks">', '<figcaption data-caption="Night: dark"><h3>Night</h3><p>dark</p>', '<span class="tag">always &lt;there&gt;</span><h3><img', `Picture designer.webp`]) assert.ok(page.includes(text), `${code}: ${text}`);
     assert.equal(page.match(/<h1>/g).length, 1);
+    const mole = page.split('<section class="gallery">')[1].split('</figure>')[0];
+    for (const text of ['<figure data-colour="brown">', `<h3><img src="../../images/${id}/paw.webp"`, '<ul><li>+15 % &lt;soil&gt;</li></ul>']) assert.ok(mole.includes(text), text);
     assert.ok(!html[`${code}/${withPage[0].id}/index.html`].includes('scene'), code);
     // Its tile may show the scene
     assert.match(tileOf(html[`${code}/index.html`], 'blame-the-hedgehog'), /class="crop"><img src="..\/images\/blame-the-hedgehog\/scene.webp"/);
@@ -360,13 +362,17 @@ test('a game may bring a scene, titles, pictures for its features, a garden and 
     (t) => delete t.garden.text,
     (t) => delete t.garden.picture,
     (t) => delete t.looks.title,
+    (t) => (t.gallery.pictures[0].emblem.file = 'paw.png'),
+    (t) => (t.gallery.pictures[0].colour = '"brown"'),
+    (t) => (t.gallery.pictures[0].facts = []),
+    (t) => (t.gallery.pictures[0].facts = [' ']),
     (t) => delete t.looks.pictures[0].text,
   ]) {
     const page = rich();
     spoil(page.en);
     assert.throws(() => checkPage(page), /page\.json/, String(spoil));
   }
-  assert.deepEqual([...new Set(picturesOf(rich()).map(({ file }) => file))].sort(), ['designer.webp', 'look.webp', 'main-de.webp', 'main-en.webp', 'plot.webp', 'scene.webp', 'screen.webp', 'style.webp']);
+  assert.deepEqual([...new Set(picturesOf(rich()).map(({ file }) => file))].sort(), ['designer.webp', 'look.webp', 'main-de.webp', 'main-en.webp', 'paw.webp', 'plot.webp', 'scene.webp', 'screen.webp', 'style.webp']);
 });
 
 test('a game with a door into each of its three looks leads through them', async () => {

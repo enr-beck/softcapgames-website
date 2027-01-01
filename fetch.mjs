@@ -13,7 +13,7 @@ const MAX_SIZE = 2_000_000;
 export function picturesOf(page) {
   return LANGUAGES.flatMap((code) => {
     const { picture, scene, features, screens, events, gallery, garden, looks } = page[code];
-    return [picture, scene, ...features.map((feature) => feature.picture), ...screens, ...(events?.pictures ?? []), ...gallery.pictures, garden?.picture, ...(garden?.pictures ?? []), ...(looks?.pictures ?? []).flatMap((look) => [look, look.door])].filter(Boolean);
+    return [picture, scene, ...features.map((feature) => feature.picture), ...screens, ...(events?.pictures ?? []), ...gallery.pictures, ...gallery.pictures.map(({ emblem }) => emblem), garden?.picture, ...(garden?.pictures ?? []), ...(looks?.pictures ?? []).flatMap((look) => [look, look.door])].filter(Boolean);
   });
 }
 
@@ -61,6 +61,9 @@ export function checkPage(page) {
       picture(shot, `${code}: ${shot?.file}`);
       need(isText(shot.caption), `${code}: ${shot.file} has no caption`);
       if (shot.door) picture(shot.door, `${code}: ${shot.door.file}`);
+      if (shot.emblem) picture(shot.emblem, `${code}: ${shot.emblem.file}`);
+      need(shot.colour === undefined || /^[a-z]+$/.test(shot.colour), `${code}: ${shot.file} has an invalid colour`);
+      if (shot.facts) for (const fact of list(shot.facts, `${code}: ${shot.file}.facts`)) need(isText(fact), `${code}: ${shot.file} has an empty fact`);
       need(shot.title === undefined || (isText(shot.title) && isText(shot.text)), `${code}: ${shot.file} has a title or text missing`);
     }
     need(!t.gallery.pictures.length || (isText(t.gallery.title) && isText(t.gallery.text)), `${code}.gallery has no title or text`);
