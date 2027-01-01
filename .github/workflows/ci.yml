@@ -29,7 +29,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    # If the server does not answer, fetching waits about a minute for each game
+    # If the server does not answer, fetching waits about a minute for every four games
     timeout-minutes: 15
     outputs:
       failed: ${{ steps.build.outputs.failed }}
