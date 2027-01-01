@@ -327,6 +327,11 @@ test('a game with a door into each of its three looks leads through them', async
     assert.equal(page.match(/<h1>/g).length, 1);
     assert.doesNotMatch(page, /undefined/);
   }
+  // Its tile may show a door
+  const own = doors(3);
+  own.de.looks.pictures[0].door.file = 'door-light-de.webp';
+  writeFileSync(join(folder, 'i-was-here-before-me/page.json'), JSON.stringify(own));
+  assert.match(tileOf((await pages(pathToFileURL(`${folder}/`)))['de/index.html'], 'i-was-here-before-me'), /class="crop"><img src="..\/images\/i-was-here-before-me\/door-light-de.webp"/);
   // Without one of the doors, it is the usual page
   assert.ok(!(await build(doors(2)))[`de/${id}/index.html`].includes('class="detail doors"'));
   assert.ok(picturesOf(doors(3)).some(({ file }) => file === 'door-2.webp'));
