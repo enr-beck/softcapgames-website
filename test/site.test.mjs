@@ -90,16 +90,18 @@ test('all games are in alphabetical order, in the tiles and in the fixed bar', (
 });
 
 test('a tile shows its own picture, or the main one if the game does not have it', async () => {
-  const [theft, reign] = ['who-took-the-e', 'quadrant-reign'].map((id) => tileOf(built['de/index.html'], id));
-  assert.ok(reign.includes('src="../images/quadrant-reign-tile.webp"'));
-  assert.ok(theft.includes('src="../images/who-took-the-e/main-de.webp"'));
+  // Any game whose tile is a picture from the game itself
+  const { id, tile } = withPage.find((game) => game.tile?.image.startsWith(`${game.id}/`));
+  const wanted = tile.image.replace('{language}', 'de');
+  assert.ok(tileOf(built['de/index.html'], 'quadrant-reign').includes('src="../images/quadrant-reign-tile.webp"'));
+  assert.ok(tileOf(built['de/index.html'], id).includes(`src="../images/${id}/main-de.webp"`));
   const own = sample();
-  own.de.gallery.pictures[0].file = 'game-de.webp';
-  const path = join(work, 'who-took-the-e/page.json');
+  own.de.gallery.pictures[0].file = wanted.split('/')[1];
+  const path = join(work, id, 'page.json');
   writeFileSync(path, JSON.stringify(own));
   const again = await pages(content);
   writeFileSync(path, JSON.stringify(sample()));
-  assert.match(tileOf(again['de/index.html'], 'who-took-the-e'), /class="crop"><img src="..\/images\/who-took-the-e\/game-de.webp"/);
+  assert.ok(tileOf(again['de/index.html'], id).includes(`class="crop"><img src="../images/${wanted}"`));
 });
 
 test('the tile of Who Took the E? misses the E in its name', async () => {
