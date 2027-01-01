@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { after, test } from 'node:test';
 import { pathToFileURL } from 'node:url';
 import { LANGUAGES, pages } from '../build.mjs';
-import { checkPage, fetchGame, fetchOrKeep, picturesOf, summary } from '../fetch.mjs';
+import { checkPage, fetchAll, fetchGame, fetchOrKeep, picturesOf, summary } from '../fetch.mjs';
 
 const file = (path) => new URL(`../${path}`, import.meta.url);
 const json = (path) => JSON.parse(readFileSync(file(path), 'utf8'));
@@ -471,6 +471,24 @@ test('an incomplete page of a game is noticed', () => {
     spoil(page);
     assert.throws(() => checkPage(page), /page\.json/, String(spoil));
   }
+});
+
+test('fetching loads a few games at the same time, keeps their order and goes on if one fails', async () => {
+  const games = ['a', 'b', 'c', 'd', 'e'].map((id) => ({ id, url: `https://${id}.example/` }));
+  let running = 0;
+  let most = 0;
+  const results = await fetchAll(games, async ({ id }) => {
+    most = Math.max(most, ++running);
+    // The first one takes longest
+    await new Promise((resolve) => setTimeout(resolve, id === 'a' ? 50 : 5));
+    running--;
+    if (id === 'b') throw new Error('broken');
+    return { pictures: 1, updated: id };
+  }, 2);
+  assert.equal(most, 2);
+  assert.deepEqual(results.map(({ id }) => id), ['a', 'b', 'c', 'd', 'e']);
+  assert.equal(results[1].error.message, 'broken');
+  assert.deepEqual(results[4], { id: 'e', url: 'https://e.example/', pictures: 1, updated: 'e' });
 });
 
 test('fetching takes all pictures and changes nothing if one is missing', async () => {

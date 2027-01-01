@@ -10,6 +10,8 @@ import { fileURLToPath } from 'node:url';
 import { LANGUAGES, SITE } from './build.mjs';
 
 const MAX_SIZE = 2_000_000;
+// Most games are on the same server. All of them at once could be so slow that single pictures take too long
+const AT_ONCE = 4;
 
 export function picturesOf(page) {
   return LANGUAGES.flatMap((code) => {
@@ -128,6 +130,21 @@ export async function fetchOrKeep(id, url, content, site = SITE) {
   }
 }
 
+// Calls load for every game, a few at the same time. The results are in the order of the games. One that fails has an
+// "error" and does not stop the others, so that all problems show at once
+export async function fetchAll(games, load, atOnce = AT_ONCE) {
+  const results = [];
+  const waiting = [...games.entries()];
+  const work = async () => {
+    for (let next = waiting.shift(); next; next = waiting.shift()) {
+      const [index, game] = next;
+      results[index] = { id: game.id, url: game.url, ...(await load(game).catch((error) => ({ error }))) };
+    }
+  };
+  await Promise.all(Array.from({ length: atOnce }, work));
+  return results;
+}
+
 // Table for the page of the run. results: what fetchOrKeep returned or threw, with the id and the address of the game
 export function summary(results) {
   const plain = (text) => String(text).replace(/\s+/g, ' ').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('|', '&#124;');
@@ -148,24 +165,16 @@ export function summary(results) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const root = new URL('./', import.meta.url);
   const local = Object.fromEntries(process.argv.slice(2).map((argument) => argument.split(/=(.*)/)));
-  const results = [];
-  // Also looks at the other games if one fails, so that all problems show at once
-  for (const { id, url, page } of JSON.parse(await readFile(new URL('src/games.json', root), 'utf8'))) {
-    if (!page) continue;
-    const content = new URL('content/', root);
-    let result;
-    try {
-      // Whoever tries a local build wants to see its problems
-      result = local[id] ? await fetchGame(id, local[id], content) : await fetchOrKeep(id, page === true ? url : page, content);
-      console.log(`${id}: ${result.pictures} pictures, updated ${result.updated}`);
-    } catch (error) {
-      result = { error };
-      process.exitCode = 1;
-    }
-    results.push({ id, url, ...result });
-    if (!result.error) continue;
-    const message = `${id}: ${result.error.message}${result.updated ? '. The website keeps what it shows of this game.' : ''}`;
-    if (process.env.GITHUB_ACTIONS) console.log(`::${result.updated ? 'warning' : 'error'} title=Page of a game::${message.replaceAll('%', '%25').replaceAll('\r', '%0D').replaceAll('\n', '%0A')}`);
+  const content = new URL('content/', root);
+  const games = JSON.parse(await readFile(new URL('src/games.json', root), 'utf8')).filter(({ page }) => page);
+  // Whoever tries a local build wants to see its problems
+  const results = await fetchAll(games, ({ id, url, page }) => (local[id] ? fetchGame(id, local[id], content) : fetchOrKeep(id, page === true ? url : page, content)));
+  for (const { id, pictures, updated, error } of results) {
+    if (updated) console.log(`${id}: ${pictures} pictures, updated ${updated}`);
+    else process.exitCode = 1;
+    if (!error) continue;
+    const message = `${id}: ${error.message}${updated ? '. The website keeps what it shows of this game.' : ''}`;
+    if (process.env.GITHUB_ACTIONS) console.log(`::${updated ? 'warning' : 'error'} title=Page of a game::${message.replaceAll('%', '%25').replaceAll('\r', '%0D').replaceAll('\n', '%0A')}`);
     else console.error(message);
   }
   // For the job "games" in .github/workflows/ci.yml
